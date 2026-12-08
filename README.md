@@ -2,6 +2,8 @@
 
 两门课的复习站点，同一个仓库维护，同时在线。纯静态页面，没有构建步骤，也没有任何第三方依赖。
 
+由 **kindedit** 整理并维护，内容由 AI 协助完成。两站各自带一份自洽的授权文件：站点代码 MIT，题库与笔记 CC BY-NC-SA 4.0（不得商用）。
+
 | 站点 | 内容 | 在线地址 | 分支 |
 | --- | --- | --- | --- |
 | **线代复习簿** · 线性代数与几何 | 9 章 · 39 节 · 382 道例题 · L01–L60 考点编号 | [打开 ↗](https://kindedddddddddddit.github.io/kindedit-bupt-learning/linear-algebra/) | `linear-algebra` |
