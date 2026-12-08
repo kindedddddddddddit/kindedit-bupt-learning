@@ -10,6 +10,12 @@
   const EXAMPLES = window.LA_EXAMPLES || [];
   const TRAPS = window.LA_TRAPS || [];
   const QUIZ = window.LA_QUIZ || [];
+  const LCODES = window.LA_LCODES || [];
+  const META = window.LA_META || {};
+
+  /* 已有例题的元数据（L 编号、前置知识、页码、同题另见）由 data/la-meta.js 提供，
+     运行时合并进题目对象，不改动原题内容。 */
+  EXAMPLES.forEach((e) => { if (META[e.id]) Object.assign(e, META[e.id]); });
 
   const main = document.getElementById('main');
   const chapterNav = document.getElementById('chapter-nav');
@@ -38,6 +44,25 @@
   };
 
   const clip = (text, n) => (text.length > n ? text.slice(0, n) + '…' : text);
+
+  /* KaTeX：把补充题库里的 $...$ / $$...$$ 渲染成公式。
+     站点原创内容用手写 <span class="m">，不含 $，因此两种排版可以共存。 */
+  function typeset(root) {
+    if (!root || typeof window.renderMathInElement !== 'function') return;
+    try {
+      window.renderMathInElement(root, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false,
+        strict: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option']
+      });
+    } catch (err) {
+      /* 单条公式出错不应阻断整页渲染 */
+    }
+  }
 
   const totalTopics = CHAPTERS.reduce((n, c) => n + c.topics.length, 0);
   const flatTopics = [];
@@ -260,6 +285,50 @@
   }
 
   /* ---------------- 例题 ---------------- */
+  /* L 编号（考点分级编码）：主考点用实心标签，次考点用描边标签，点击进入该编号的题集 */
+  function lchip(code, name, kind) {
+    return `<a class="lchip ${kind}" href="#l-${code}" title="查看 ${esc(code)} ${esc(name)} 的全部题目">`
+      + `<b>${esc(code)}</b><span>${esc(name)}</span></a>`;
+  }
+
+  function exampleCard(e) {
+    const tags = [];
+    if (e.lmain) tags.push(lchip(e.lmain.code, e.lmain.name, 'main'));
+    (e.lsub || []).forEach((t) => tags.push(lchip(t.code, t.name, 'sub')));
+
+    const notes = [];
+    if (e.synth) notes.push('<span class="ex-flag synth">综合题</span>');
+    if (e.prereq && e.prereq.length) {
+      notes.push(`<span class="ex-flag">前置 §${esc(e.prereq.join('、'))}</span>`);
+    }
+    if (e.pages && e.pages.ex) {
+      const sol = e.pages.sol ? ` · 解答 P${e.pages.sol}` : '';
+      notes.push(`<span class="ex-flag">原书 P${e.pages.ex}${sol}</span>`);
+    }
+    if (e.alsoIn) notes.push(`<span class="ex-flag also">同题另见 ${esc(e.alsoIn)}</span>`);
+
+    return `
+      <article class="example">
+        <div class="example-head">
+          <span class="ex-no">${esc(e.no)}</span>
+          <h3>${esc(e.title)}</h3>
+        </div>
+        ${e.source ? `<div class="ex-source">${esc(e.source)}</div>` : ''}
+        ${tags.length ? `<div class="ex-tags">${tags.join('')}</div>` : ''}
+        ${notes.length ? `<div class="ex-meta">${notes.join('')}</div>` : ''}
+        <div class="example-body">
+          <div class="example-q">${e.question}</div>
+          <details>
+            <summary>展开答案与解析</summary>
+            <div class="answer">
+              ${e.answer ? `<div class="ans-row"><span class="ans-tag">答案</span><div class="ans-text">${e.answer}</div></div>` : ''}
+              ${e.explain ? `<div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain}</div></div>` : ''}
+            </div>
+          </details>
+        </div>
+      </article>`;
+  }
+
   function renderExamples() {
     const cards = CHAPTERS.map((ch) => {
       const list = EXAMPLES.filter((e) => e.chapter === ch.id);
@@ -289,24 +358,7 @@
     const prevCh = CHAPTERS[idx - 1];
     const nextCh = CHAPTERS[idx + 1];
 
-    const cards = list.map((e) => `
-      <article class="example">
-        <div class="example-head">
-          <span class="ex-no">${esc(e.no)}</span>
-          <h3>${esc(e.title)}</h3>
-        </div>
-        ${e.source ? `<div class="ex-source">${esc(e.source)}</div>` : ''}
-        <div class="example-body">
-          <div class="example-q">${e.question}</div>
-          <details>
-            <summary>展开答案与解析</summary>
-            <div class="answer">
-              ${e.answer ? `<div class="ans-row"><span class="ans-tag">答案</span><div class="ans-text">${e.answer}</div></div>` : ''}
-              ${e.explain ? `<div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain}</div></div>` : ''}
-            </div>
-          </details>
-        </div>
-      </article>`).join('');
+    const cards = list.map(exampleCard).join('');
 
     main.innerHTML = `
       ${crumb([{ label: '例题库', href: '#examples' }, { label: `第 ${ch.no} 章 ${ch.title}` }])}
@@ -321,6 +373,109 @@
         ${nextCh ? `<a class="pg next" href="#x-${nextCh.id}"><span>下一章</span><b>${esc(nextCh.no)} ${esc(nextCh.title)}</b></a>` : '<span class="pg is-empty"></span>'}
       </div>`;
     markChapter(ch.id);
+    markTopic('');
+  }
+
+  /* ---------------- 考点编号（L 编码） ----------------
+     主题库给每道题标了「主考点 / 次考点」，用 L1–L60 这套编码。
+     L 编号与教材主线对应，所以按章分组展示。                                   */
+  const L_GROUPS = [
+    { from: 1, to: 8, ch: 'ch1' },
+    { from: 9, to: 20, ch: 'ch2' },
+    { from: 21, to: 24, ch: 'ch3' },
+    { from: 25, to: 32, ch: 'ch4' },
+    { from: 33, to: 35, ch: 'ch5' },
+    { from: 36, to: 44, ch: 'ch6' },
+    { from: 45, to: 52, ch: 'ch7' },
+    { from: 53, to: 56, ch: 'ch8' },
+    { from: 57, to: 60, ch: 'ch9' }
+  ];
+
+  const lnum = (code) => parseInt(String(code).replace(/^L/, ''), 10) || 0;
+
+  function lCounts() {
+    const byMain = {};
+    const bySub = {};
+    EXAMPLES.forEach((e) => {
+      if (e.lmain && e.lmain.code) byMain[e.lmain.code] = (byMain[e.lmain.code] || 0) + 1;
+      (e.lsub || []).forEach((t) => { bySub[t.code] = (bySub[t.code] || 0) + 1; });
+    });
+    return { byMain, bySub };
+  }
+
+  function renderLIndex() {
+    const { byMain, bySub } = lCounts();
+    const tagged = EXAMPLES.filter((e) => e.lmain && e.lmain.code).length;
+    const named = LCODES.filter((c) => byMain[c.code]).length;
+
+    const groups = L_GROUPS.map((g) => {
+      const items = LCODES.filter((c) => lnum(c.code) >= g.from && lnum(c.code) <= g.to);
+      if (!items.length) return '';
+      const ch = findChapter(g.ch);
+      const rows = items.map((c) => {
+        const m = byMain[c.code] || 0;
+        const s = bySub[c.code] || 0;
+        const stat = (m || s)
+          ? `${m ? `<b>${m}</b> 主` : ''}${s ? `<i>${s} 次</i>` : ''}`
+          : '—';
+        return `<a class="l-row${m ? '' : ' is-quiet'}" href="#l-${c.code}">
+          <span class="l-code">${esc(c.code)}</span>
+          <span class="l-name">${esc(c.name)}</span>
+          <span class="l-stat">${stat}</span>
+        </a>`;
+      }).join('');
+      return `<section class="l-group">
+        <div class="l-group-head">
+          <span class="l-group-ch">${esc(ch ? ch.no : '')}</span>
+          <h2>${esc(ch ? ch.title : '')}</h2>
+          <span class="l-group-range">L${g.from}–L${g.to}</span>
+        </div>
+        <div class="l-rows">${rows}</div>
+      </section>`;
+    }).join('');
+
+    main.innerHTML = `
+      <div class="chapter-head">
+        <div class="ch-kicker">INDEX · L1–L60</div>
+        <h1>考点编号</h1>
+        <p>每个考点都有一个固定编号（L 加序号），从行列式一直到线性变换。题目按「主考点 / 次考点」两档标注：主考点是这道题真正在考的东西，次考点是解它时顺带用到的工具。全书 ${tagged} 道题用到了其中 ${named} 个编号，点进去就是这个考点的全部题目。</p>
+      </div>
+      ${groups}
+      <p class="l-foot">编号体系与章对应：L1–L8 行列式 · L9–L20 矩阵 · L21–L24 向量代数与几何 · L25–L32 向量组 · L33–L35 方程组 · L36–L44 特征值 · L45–L52 二次型 · L53–L56 空间曲面 · L57–L60 线性空间与线性变换。</p>`;
+    markChapter('');
+    markTopic('');
+  }
+
+  function renderLCode(code) {
+    const item = LCODES.find((c) => c.code === code);
+    if (!item) { renderLIndex(); return; }
+
+    const mains = EXAMPLES.filter((e) => e.lmain && e.lmain.code === code);
+    const subs = EXAMPLES.filter((e) =>
+      (e.lsub || []).some((t) => t.code === code) && !(e.lmain && e.lmain.code === code));
+
+    const idx = LCODES.findIndex((c) => c.code === code);
+    const prev = LCODES[idx - 1];
+    const next = LCODES[idx + 1];
+
+    main.innerHTML = `
+      ${crumb([{ label: '考点编号', href: '#l-index' }, { label: `${item.code} ${item.name}` }])}
+      <div class="chapter-head">
+        <div class="ch-kicker">${esc(item.code)} · 主考点 ${mains.length} 道 · 次考点 ${subs.length} 道</div>
+        <h1>${esc(item.name)}</h1>
+        <p>以 ${esc(item.code)} 为<b>主考点</b>的题有 ${mains.length} 道，这些是该考点的正面战场；另有 ${subs.length} 道把它当<b>次考点</b>，属于顺手用到的情形。</p>
+      </div>
+      ${mains.length
+        ? `<div class="section-head"><h2>主考点题</h2><span class="section-note">${mains.length} 道</span></div>${mains.map(exampleCard).join('')}`
+        : '<div class="tip"><b>暂无</b>这个编号目前没有题把它当主考点，先看下面的次考点题。</div>'}
+      ${subs.length
+        ? `<div class="section-head"><h2>次考点题</h2><span class="section-note">${subs.length} 道</span></div>${subs.map(exampleCard).join('')}`
+        : ''}
+      <div class="pager">
+        ${prev ? `<a class="pg prev" href="#l-${prev.code}"><span>上一编号</span><b>${esc(prev.code)} ${esc(prev.name)}</b></a>` : '<span class="pg is-empty"></span>'}
+        ${next ? `<a class="pg next" href="#l-${next.code}"><span>下一编号</span><b>${esc(next.code)} ${esc(next.name)}</b></a>` : '<span class="pg is-empty"></span>'}
+      </div>`;
+    markChapter('');
     markTopic('');
   }
 
@@ -555,6 +710,7 @@
     const q = s.items[s.idx];
     s.marks[s.idx] = { value, ok: judgeQuiz(q, value) };
     renderQuiz();
+    typeset(main);
   }
 
   function nextQuiz() {
@@ -566,6 +722,7 @@
       pushHistory({ at: s.finishedAt, score: right, total: s.items.length, ms: s.finishedAt - s.startedAt });
     }
     renderQuiz();
+    typeset(main);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -680,8 +837,11 @@
     else if (hash === 'examples') { state.view = 'examples'; setTab('examples'); renderExamples(); }
     else if (/^x-(ch\d+)$/.test(hash)) { state.view = 'examples'; setTab('examples'); renderChapterExamples(RegExp.$1); }
     else if (hash === 'traps') { state.view = 'traps'; setTab('traps'); renderTraps(); }
+    else if (hash === 'l-index') { state.view = 'lcodes'; setTab('lcodes'); renderLIndex(); }
+    else if (/^l-L\d+$/.test(hash)) { state.view = 'lcodes'; setTab('lcodes'); renderLCode(hash.slice(2)); }
     else if (hash === 'quiz' || /^q-/.test(hash)) { state.view = 'quiz'; setTab('quiz'); renderQuiz(); }
     else { state.view = 'home'; setTab('home'); renderHome(); }
+    typeset(main);
     sidebar.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }

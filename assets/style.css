@@ -768,3 +768,94 @@ a.qcard:hover { background: var(--warn-bg); }
 .qcard-h .qref-y { font-variant-numeric: tabular-nums; }
 .qcard-t { font-size: .88rem; color: var(--muted); }
 .qcard-go { font-size: .78rem; color: var(--primary); font-weight: 600; }
+
+/* ============================================================
+   KaTeX 公式（补充题库用 $...$ 编写，与原手写 .m 标记共存）
+   ============================================================ */
+.katex { font-size: 1.04em; line-height: 1.2; }
+.katex-display {
+  margin: .3rem 0;
+  padding: .1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.katex-display > .katex { white-space: normal; }
+.formula .katex-display { margin: .1rem 0; }
+/* KaTeX 默认继承文字颜色，深色主题下不用另设色，只需保证不出现写死的深色 */
+.katex .mord, .katex .mbin, .katex .mrel, .katex .mopen, .katex .mclose,
+.katex .mpunct, .katex .minner, .katex .mop { color: inherit; }
+
+/* 题库转换出来的列表 */
+.md-list { margin: .3rem 0 .7rem; padding-left: 1.35rem; }
+.md-list li { margin-bottom: .2rem; }
+
+/* ============================================================
+   考点编号（L 编码）标签与索引
+   ============================================================ */
+.ex-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 18px 0; }
+.lchip {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  max-width: 100%; padding: 0 .42rem;
+  font-size: .7rem; line-height: 1.85; text-decoration: none;
+  border-radius: 3px; border: 1px solid var(--tag-border);
+  background: var(--tag-bg); color: var(--tag-ink);
+}
+.lchip b { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .02em; }
+.lchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lchip.sub {
+  background: transparent; border-color: var(--line); color: var(--muted);
+}
+.lchip:hover { border-color: var(--primary); color: var(--primary); background: var(--paper-subtle); }
+.lchip.main:hover { background: var(--panel-active); }
+
+.ex-meta { display: flex; flex-wrap: wrap; gap: 5px 10px; margin: 6px 18px 0; }
+.ex-flag {
+  font-size: .68rem; line-height: 1.7; color: var(--muted);
+  border-left: 2px solid var(--line); padding-left: .45rem;
+}
+.ex-flag.synth {
+  color: var(--warn-ink); border-left-color: #c9863a;
+}
+.ex-flag.also { color: var(--primary); border-left-color: var(--primary); }
+
+.l-group { margin-bottom: 26px; }
+.l-group-head {
+  display: flex; align-items: baseline; gap: 8px;
+  padding-bottom: 6px; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.l-group-head h2 { margin: 0; font-size: .95rem; }
+.l-group-ch {
+  font: 700 .7rem/1.7 var(--font-mono); color: var(--accent-ink);
+  background: var(--accent); border-radius: 3px; padding: 0 .34rem;
+}
+.l-group-range {
+  margin-left: auto; font-family: var(--font-mono); font-size: .7rem;
+  color: var(--muted); letter-spacing: .04em;
+}
+.l-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 5px 14px; }
+.l-row {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 8px; align-items: baseline;
+  padding: 5px 8px; border-radius: var(--radius-sm);
+  text-decoration: none; color: var(--ink);
+  border: 1px solid transparent;
+}
+.l-row:hover { background: var(--paper-subtle); border-color: var(--line); }
+.l-row.is-quiet { color: var(--muted); }
+.l-code { font: 700 .72rem/1.7 var(--font-mono); color: var(--primary); }
+.l-name { font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.l-stat { font-size: .68rem; color: var(--muted); white-space: nowrap; text-align: right; }
+.l-stat b { color: var(--ink-strong); font-family: var(--font-mono); }
+.l-stat i { font-style: normal; margin-left: .4rem; opacity: .8; }
+.l-foot {
+  margin: 4px 0 20px; font-size: .76rem; color: var(--muted);
+  line-height: 1.9; border-top: 1px dashed var(--line); padding-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .l-rows { grid-template-columns: 1fr; }
+  .ex-tags, .ex-meta { margin-left: 14px; margin-right: 14px; }
+  .lchip span { max-width: 12rem; }
+  .katex { font-size: .98em; }
+}
