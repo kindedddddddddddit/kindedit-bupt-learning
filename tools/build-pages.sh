@@ -17,7 +17,9 @@ cd "$ROOT"
 LA_BRANCH=${LA_BRANCH:-linear-algebra}
 CF_BRANCH=${CF_BRANCH:-c-fundamentals}
 PAGES_BRANCH=${PAGES_BRANCH:-gh-pages}
-EXCLUDE_RE=${EXCLUDE_RE:-'^(README[.]md|[.]gitignore)$'}
+# 顶层的维护文件与开发脚本不进站点：README/.gitignore 是仓库说明，
+# tools/ 是内容生产脚本与来源数据，只供仓库侧复现，不需要对外提供访问。
+EXCLUDE_RE=${EXCLUDE_RE:-'^(README[.]md|[.]gitignore|tools)$'}
 
 for ref in "$LA_BRANCH" "$CF_BRANCH"; do
   git rev-parse --verify -q "$ref^{commit}" >/dev/null || { echo "错误：找不到引用 $ref" >&2; exit 1; }
