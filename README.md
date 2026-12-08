@@ -1,76 +1,88 @@
-# BUPT 课程复习资料合集
+# BUPT 期末复习合集
 
-两份独立的复习站点合并在这一个仓库里，用**分支**隔离，各自的文件与提交历史完整保留，互不覆盖。
+两门课的复习站点，同一个仓库维护，同时在线。纯静态页面，没有构建步骤，也没有任何第三方依赖。
 
-| 分支 | 内容 | 来源仓库 |
-| --- | --- | --- |
-| `linear-algebra` | 线性代数与几何复习簿（9 章 39 节 / 150 道例题） | `OnlyBUPT-FreshmanLinearAlgebraReviewSet` |
-| `c-fundamentals` | C 语言程序设计复习（8 章课件 / 284 道真题库 / 拓展区） | `C-ProgrammingLanguageFundamentals-review` |
-| `main` | 本说明文件，不含站点代码 | — |
+| 站点 | 内容 | 在线地址 | 分支 |
+| --- | --- | --- | --- |
+| **线代复习簿** · 线性代数与几何 | 9 章 · 39 节 · 150 道例题 | [打开 ↗](https://kindedddddddddddit.github.io/kindedit-bupt-learning/linear-algebra/) | `linear-algebra` |
+| **C++ 复习簿** · 程序设计语言基础 | 8 章 · 284 道真题 · 洛谷 32 讲 / STL 25 条 | [打开 ↗](https://kindedddddddddddit.github.io/kindedit-bupt-learning/c-fundamentals/) | `c-fundamentals` |
 
-## 在线访问（GitHub Pages）
+合集入口（两站任选）：<https://kindedddddddddddit.github.io/kindedit-bupt-learning/>
 
-两个站点同时在线，从同一个仓库发布：
+两者都支持浅色 / 深色主题，手机端可用，考点按章分页，例题、易错点、自测和真题都在同一个页面里串起来。
 
-- 合集入口：<https://kindedddddddddddit.github.io/kindedit-bupt-learning/>
-- 线性代数：<https://kindedddddddddddit.github.io/kindedit-bupt-learning/linear-algebra/>
-- C++ 复习簿：<https://kindedddddddddddit.github.io/kindedit-bupt-learning/c-fundamentals/>
+## 仓库结构
 
-发布源是 **`gh-pages` 分支**，两个站点分别位于该分支的 `/linear-algebra/` 和 `/c-fundamentals/` 子目录。
-`gh-pages` 是**生成物**，不要手动编辑；它由 `tools/build-pages.sh` 从两条站点分支自动拼装：
-
-```bash
-bash tools/build-pages.sh          # 生成 gh-pages 并推送
-NO_PUSH=1 bash tools/build-pages.sh  # 只生成，不推送
+```
+kindedit-bupt-learning
+├── main             本说明、构建脚本、自动发布配置（不含站点代码）
+├── linear-algebra   线代复习簿 · 完整站点 + 全部提交历史
+├── c-fundamentals   C++ 复习簿 · 完整站点 + 全部提交历史
+└── gh-pages         发布分支 · 由脚本生成，勿手改
+    ├── index.html
+    ├── linear-algebra/
+    └── c-fundamentals/
 ```
 
-也可以在 GitHub Actions 里自动完成：向 `linear-algebra` 或 `c-fundamentals` 推代码后，
-`.github/workflows/publish-pages.yml` 会重新生成 `gh-pages`。
+**`main` 分支里没有站点代码。** 这是刻意设计的：两个站点各自住在一个分支里，切分支就是换项目，互不干扰。
 
-> 因为站点里全部使用相对路径（`assets/...`、`data/...`），放进子目录无需修改任何一行代码。
-
-## 使用方式
+## 本地看
 
 ```bash
 git clone https://github.com/kindedddddddddddit/kindedit-bupt-learning.git
 cd kindedit-bupt-learning
-git branch -a                       # 查看全部分支
 
-git switch linear-algebra           # 切到线性代数
-git switch c-fundamentals           # 切到 C 语言
-git switch main                     # 回到说明页
+git switch linear-algebra     # 线代
+git switch c-fundamentals     # C++
 ```
 
-两条分支没有共同父提交（互不相关的历史），切换分支时工作区整体替换：
-
-- 两个项目都从 `index.html` 起，目录结构相同（`index.html` / `assets` / `data`），
-  如果合成一条主线会直接冲突，所以采用分支隔离。
-- 原始提交记录、提交信息与作者信息均按原样保留。
-- `main` 分支只有这份 README，因此仓库首页会显示这段说明。
-
-## 本地预览
-
-切到任一分支后，`index.html` 是纯静态页面，直接双击打开，或在分支目录下起一个静态服务器：
+切过去之后，`index.html` 直接双击就能打开；也可以起个本地服务器：
 
 ```bash
 python -m http.server 8000
 ```
 
-## 同步原仓库的后续更新
+站点目录结构都是 `index.html` + `assets/` + `data/`：样式和逻辑在 `assets`，题目与笔记数据在 `data`，按章节拆成多个文件，改某一章不用碰其他章节。
 
-原仓库仍可独立演进，改动可以拉进对应分支：
+## 改完之后怎么发布
+
+在两个站点分支上正常改、正常提交、正常 push 就行，发布是自动的：
 
 ```bash
-git remote add lin https://github.com/kindedddddddddddit/OnlyBUPT-FreshmanLinearAlgebraReviewSet.git
-git remote add cf  https://github.com/kindedddddddddddit/C-ProgrammingLanguageFundamentals-review.git
-
-git fetch lin
-git switch linear-algebra
-git merge lin/main
-
-git fetch cf
 git switch c-fundamentals
-git merge cf/main
+# ……改文件……
+git commit -am "feat: 补写第 6 章例题"
+git push
 ```
 
-> 之前的两个仓库可以保留不动，也可以归档；合并后日常开发只需在本仓库的分支上进行。
+push 之后 GitHub Actions 会重新生成 `gh-pages`，一两分钟后线上就是新版本。
+
+推送动作在 `.github/workflows/publish-pages.yml` 里被监听；生成逻辑在 `tools/build-pages.sh`，也可以手动跑：
+
+```bash
+bash tools/build-pages.sh             # 生成并推送 gh-pages
+NO_PUSH=1 bash tools/build-pages.sh   # 只生成本地分支，不推送
+```
+
+改合集入口页（`tools/pages-index.html`）也要跑一次这个脚本 —— 它在 `main` 分支上，不在站点分支机构里。
+
+> `gh-pages` 是生成物。它的内容由两条站点分支的目录树直接拼装而来，手改会在下次发布时被覆盖。
+
+## 为什么是分支，不是两个子目录
+
+两个站点是同一套骨架长出来的：顶层都是 `index.html` / `assets` / `data`，路径完全重合。放进同一条分支的不同子目录，每次改动都要处理同名文件的归属，历史和 diff 会搅在一起。
+
+用分支隔离之后：
+
+- 每个站点保留自己的完整提交历史、提交信息和作者信息
+- 切换分支时工作区整体替换，不存在"这个 assets 是谁的"这种问题
+- 站点内部全部使用相对路径（`assets/...`、`data/...`），所以发布时塞进子目录不用改任何一行代码
+
+## 来源
+
+两个站点原先各自一个仓库，现已合并到这里并归档，代码仍可 clone：
+
+- [OnlyBUPT-FreshmanLinearAlgebraReviewSet](https://github.com/kindedddddddddddit/OnlyBUPT-FreshmanLinearAlgebraReviewSet) → `linear-algebra`
+- [C-ProgrammingLanguageFundamentals-review](https://github.com/kindedddddddddddit/C-ProgrammingLanguageFundamentals-review) → `c-fundamentals`
+
+它们已停止更新，内容停在归档时的快照。后续一切改动都在本仓库的分支上进行。
