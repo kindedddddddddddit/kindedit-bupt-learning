@@ -4,7 +4,7 @@
 
 | 站点 | 内容 | 在线地址 | 分支 |
 | --- | --- | --- | --- |
-| **线代复习簿** · 线性代数与几何 | 9 章 · 39 节 · 150 道例题 | [打开 ↗](https://kindedddddddddddit.github.io/kindedit-bupt-learning/linear-algebra/) | `linear-algebra` |
+| **线代复习簿** · 线性代数与几何 | 9 章 · 39 节 · 382 道例题 · L01–L60 考点编号 | [打开 ↗](https://kindedddddddddddit.github.io/kindedit-bupt-learning/linear-algebra/) | `linear-algebra` |
 | **C++ 复习簿** · 程序设计语言基础 | 8 章 · 284 道真题 · 洛谷 32 讲 / STL 25 条 | [打开 ↗](https://kindedddddddddddit.github.io/kindedit-bupt-learning/c-fundamentals/) | `c-fundamentals` |
 
 合集入口（两站任选）：<https://kindedddddddddddit.github.io/kindedit-bupt-learning/>
