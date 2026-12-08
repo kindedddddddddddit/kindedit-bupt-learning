@@ -1,0 +1,100 @@
+DUAL LICENSING & COPYRIGHT NOTICE
+=================================
+
+本站包含两类材料，分别适用不同许可，独立授权，不构成单一作品：
+
+  站点应用代码           ── MIT
+  题库、笔记与整理成果    ── CC BY-NC-SA 4.0
+
+任一部分的许可条款不改变另一部分的条款。
+
+
+1. 站点应用代码（MIT License）
+------------------------------
+适用范围：
+
+  - index.html
+  - assets/style.css
+  - assets/app.js
+
+**不含 `data/` 目录下的任何文件。** 那里的 `.js` 文件承载的是题库与笔记内容，
+按第 2 节处理，不因扩展名为 `.js` 而适用本节的 MIT 条款。
+
+MIT License
+
+Copyright (c) 2026 Lingfengalg
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. 题库、笔记与整理成果（CC BY-NC-SA 4.0）
+-----------------------------------------
+适用范围：
+
+  - data/ch1.js … data/ch9.js            分章考点、讲解与例题
+  - data/examples-a.js … examples-h.js   例题详解
+  - data/traps.js                        易错点
+  - data/quiz.js                         自测题
+  - README.md                            的文字内容
+
+内容规模：353 道按考点分类的题目（第 1 章 45 · 第 2 章 91 · 第 3 章 11 · 第 4 章 46
+· 第 5 章 40 · 第 6 章 56 · 第 7 章 50 · 第 8 章 9 · 第 9 章 5），以及考点划分、
+频次统计、易错点组织、自测题与讲解文字。
+
+题源：本站的例题、考点频次统计与部分讲解思路，以《大邮分类集·线性代数》（Demo 1.3.1）
+为依托整理；该册以《大邮数学集》（Release 1.5.0）为题源。
+
+  - 《大邮分类集》线性代数分册（Demo 1.3.1）
+    整理者：R.P. aka "Aegleseeker"
+    https://github.com/AuroraRubbish/BuptStudyRoom/tree/main/bupt-classified
+
+  - 《大邮数学集》（Release 1.5.0）
+    整理者：fa_555 及各位贡献者
+    https://github.com/ArtveFlinaInBupt/bump-archive
+
+本站新增的分类组织、排版设计、补充讲解与自测题，与上游口径一致，同样以
+CC BY-NC-SA 4.0 发布。完整署名、致谢名单与题源说明见 README.md 的
+「题源与授权」「版权声明与来源说明」「鸣谢」三节。
+
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (CC BY-NC-SA 4.0)
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+要点：
+
+  - 署名（BY）—— 保留原作者署名、标明来源，并说明是否作了修改。
+  - 非商业性使用（NC）—— 不得用于商业目的。售卖纸质或电子版、作为付费课程的
+    配套材料、放入付费或含广告的渠道分发、用于商业培训与出版，均不在许可范围内。
+    凡涉及「库存」「印刷」「装订」「发售」的行为，都不被允许。
+  - 相同方式共享（SA）—— 基于本内容再创作，衍生作品须以相同协议发布，不得改换
+    为更宽松的许可或闭源私有。
+
+
+3. 第三方材料免责
+-----------------
+原始试题及其他第三方材料不属于第 2 节的许可内容，其权利归各自权利人所有，
+包括历年试卷命题人、北京邮电大学《线性代数与几何》课程组、教材作者与出版方
+（如 Gilbert Strang / Wellesley-Cambridge Press）等。
+
+本站对原始试题仅作分类、重排与讲解，**不主张对试题内容本身享有著作权**；
+本节说明亦不构成对第三方材料的授权。原始试题与第三方材料的再使用与再分发，
+仍须具备相应许可或其他适用依据。
+
+本站仅为非商业性的课程复习而维护。若您是相关内容的权利人并认为本站的处理不妥，
+请通过仓库 Issue 联系，我们会及时处理。
