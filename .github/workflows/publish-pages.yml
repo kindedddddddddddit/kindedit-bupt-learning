@@ -1,0 +1,40 @@
+name: 发布双站点
+
+# 任何一条站点分支有推送时，重新生成 gh-pages（两个站点各自放在子目录里）
+on:
+  push:
+    branches:
+      - linear-algebra
+      - c-fundamentals
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出主分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 同步全部分支
+        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+
+      - name: 设置提交身份
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 生成并推送 gh-pages
+        env:
+          LA_BRANCH: origin/linear-algebra
+          CF_BRANCH: origin/c-fundamentals
+        run: bash tools/build-pages.sh
