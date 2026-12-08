@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2233">
+<title>BUPT 课程复习合集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102a35'/%3E%3Ctext x='16' y='22' font-family='Menlo,monospace' font-size='11' font-weight='700' fill='%238fd8c8' text-anchor='middle'%3EBUPT%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0d2233;
+    --bg-soft: #132c3c;
+    --card: #17384a;
+    --card-hover: #1d4459;
+    --line: #24506a;
+    --fg: #e6f2f0;
+    --fg-dim: #93b3bc;
+    --accent: #8fd8c8;
+    --accent-2: #f0b27a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f8f7;
+      --bg-soft: #e7efed;
+      --card: #ffffff;
+      --card-hover: #fbfdfc;
+      --line: #d3e2de;
+      --fg: #14313c;
+      --fg-dim: #5d7b84;
+      --accent: #12796a;
+      --accent-2: #b56a25;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    background: radial-gradient(1200px 600px at 50% -10%, var(--bg-soft), var(--bg) 70%);
+    color: var(--fg);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 860px; }
+  .eyebrow {
+    font: 600 12px/1 ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4.4vw, 38px);
+    letter-spacing: -.02em;
+    font-weight: 700;
+  }
+  .lead { margin: 0 0 36px; color: var(--fg-dim); max-width: 46ch; }
+  .grid { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  a.card {
+    display: block;
+    position: relative;
+    padding: 26px 24px 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-3px);
+    background: var(--card-hover);
+    border-color: var(--accent);
+    outline: none;
+  }
+  a.card:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tag {
+    font: 700 11px/1 ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .1em;
+    padding: 5px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .tag-la { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .tag-cf { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 16%, transparent); }
+  .card h2 { margin: 0 0 6px; font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--fg-dim); font-size: 14px; }
+  .meta {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font: 12px/1.7 ui-monospace, Menlo, Consolas, monospace;
+    color: var(--fg-dim);
+  }
+  .go { color: var(--accent); font-weight: 700; }
+  footer {
+    margin-top: 34px;
+    font-size: 12.5px;
+    color: var(--fg-dim);
+  }
+  footer code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">BUPT · 期末复习</p>
+  <h1>课程复习合集</h1>
+  <p class="lead">两份复习站点，各自独立维护，通过一个入口统一访问。</p>
+
+  <div class="grid">
+    <a class="card" href="./linear-algebra/">
+      <span class="tag tag-la">LA</span>
+      <h2>线性代数与几何</h2>
+      <p>按考点读笔记、看例题、查易错点、做自测。</p>
+      <div class="meta">9 章 · 39 节 · 150 道例题</div>
+    </a>
+
+    <a class="card" href="./c-fundamentals/">
+      <span class="tag tag-cf">C++</span>
+      <h2>C++ 程序设计语言基础</h2>
+      <p>课件笔记、历年真题库、随堂测验与拓展区。</p>
+      <div class="meta">8 章 · 284 道真题 · 洛谷 32 讲 / STL 25 条</div>
+    </a>
+  </div>
+
+  <footer>
+    两个站点分别位于 <code>gh-pages</code> 的 <code>/linear-algebra/</code> 与 <code>/c-fundamentals/</code> 子目录，
+    内容由 <code>tools/build-pages.sh</code> 从 <code>linear-algebra</code>、<code>c-fundamentals</code> 两条分支自动生成，请勿直接改动本分支。
+  </footer>
+</main>
+</body>
+</html>

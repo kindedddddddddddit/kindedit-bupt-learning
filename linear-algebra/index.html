@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2233">
+  <meta name="description" content="线性代数与几何：按考点读笔记、看例题、查易错点、做自测。">
+  <title>线代复习簿 · 线性代数与几何</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('la-review-theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102a35'/%3E%3Ctext x='16' y='22' font-family='Menlo,monospace' font-size='12' font-weight='700' fill='%238fd8c8' text-anchor='middle'%3ELA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+  <script defer src="data/ch1.js?v=1"></script>
+  <script defer src="data/ch2.js?v=1"></script>
+  <script defer src="data/ch3.js?v=1"></script>
+  <script defer src="data/ch4.js?v=1"></script>
+  <script defer src="data/ch5.js?v=1"></script>
+  <script defer src="data/ch6.js?v=1"></script>
+  <script defer src="data/ch7.js?v=1"></script>
+  <script defer src="data/ch8.js?v=1"></script>
+  <script defer src="data/ch9.js?v=1"></script>
+  <script defer src="data/traps.js?v=1"></script>
+  <script defer src="data/examples-a.js?v=1"></script>
+  <script defer src="data/examples-b.js?v=1"></script>
+  <script defer src="data/examples-c.js?v=1"></script>
+  <script defer src="data/examples-d.js?v=1"></script>
+  <script defer src="data/examples-e.js?v=1"></script>
+  <script defer src="data/examples-f.js?v=1"></script>
+  <script defer src="data/examples-g.js?v=1"></script>
+  <script defer src="data/examples-h.js?v=1"></script>
+  <script defer src="data/quiz.js?v=1"></script>
+  <script defer src="assets/app.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#home">
+        <span class="brand-icon" aria-hidden="true">LA</span>
+        <span class="brand-text">
+          <span class="brand-name">线代复习簿</span>
+          <span class="brand-sub">Linear Algebra &amp; Geometry</span>
+        </span>
+      </a>
+      <nav aria-label="主导航" class="tabs">
+        <a href="#home" data-tab="home">复习首页</a>
+        <a href="#topics" data-tab="topics">考点笔记</a>
+        <a href="#examples" data-tab="examples">例题库</a>
+        <a href="#traps" data-tab="traps">易错点</a>
+        <a href="#quiz" data-tab="quiz">随堂测验</a>
+      </nav>
+      <div class="top-tools">
+        <button class="search-open" type="button" aria-label="搜索考点">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="search-label">搜索考点</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换到深色主题" title="切换浅色 / 深色主题">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label" aria-hidden="true">深色</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开目录" aria-expanded="false">
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="复习目录">
+      <a class="side-title directory-home" href="#topics">复习目录</a>
+      <nav id="chapter-nav" aria-label="考点目录"></nav>
+      <div class="side-title supplemental"><span class="side-mark" aria-hidden="true"></span>快捷入口</div>
+      <nav class="side-links" aria-label="快捷入口">
+        <a href="#examples">例题库 <span class="side-count" id="count-examples"></span></a>
+        <a href="#traps">易错点 <span class="side-count" id="count-traps"></span></a>
+        <a href="#quiz">随堂测验 <span class="side-count" id="count-quiz"></span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrap">
+      <main id="main" tabindex="-1"></main>
+      <footer class="colophon">
+        <span>线代复习簿 <span class="colophon-sep">|</span> 线性代数与几何</span>
+        <span class="colophon-hint">按 <kbd>/</kbd> 快速搜索 <kbd>Esc</kbd> 关闭</span>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-title">
+      <h2 id="search-title">搜索考点</h2>
+      <button class="button quiet" type="button" id="search-close">关闭</button>
+    </div>
+    <input id="search-query" type="search" aria-label="考点、公式或关键词" placeholder="试试「逆序数」「伴随」「惯性指数」「5-2」" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite">
+      <p class="muted">输入关键词，比如「秩」「特征值」「正定」。</p>
+    </div>
+  </dialog>
+
+  <noscript>请启用 JavaScript 以使用目录、搜索和自测。</noscript>
+</body>
+</html>

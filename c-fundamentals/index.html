@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2233">
+  <meta name="description" content="C++ 程序设计语言基础：按考点读笔记、看例题、做自测。">
+  <title>C++ 复习簿 · 程序设计语言基础</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cpp-review-theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102a35'/%3E%3Ctext x='16' y='22' font-family='Menlo,monospace' font-size='13' font-weight='700' fill='%238fd8c8' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css?v=11">
+  <script defer src="data/ch1-2.js?v=1"></script>
+  <script defer src="data/ch3-4.js?v=1"></script>
+  <script defer src="data/ch5-6.js?v=1"></script>
+  <script defer src="data/ch7-8.js?v=1"></script>
+  <script defer src="data/examples.js?v=2"></script>
+  <script defer src="data/exam.js?v=4"></script>
+  <script defer src="data/quiz.js?v=1"></script>
+  <script defer src="data/algo-base.js?v=1"></script>
+  <script defer src="data/algo-adv.js?v=1"></script>
+  <script defer src="data/stl.js?v=1"></script>
+  <script defer src="data/glossary.js?v=2"></script>
+  <script defer src="assets/app.js?v=13"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#home">
+        <span class="brand-icon" aria-hidden="true">C++</span>
+        <span class="brand-text">
+          <span class="brand-name">C++ 复习簿</span>
+          <span class="brand-sub">Programming Language Basics</span>
+        </span>
+      </a>
+      <nav aria-label="主导航" class="tabs">
+        <a href="#home" data-tab="home">复习首页</a>
+        <a href="#topics" data-tab="topics">考点笔记</a>
+        <a href="#examples" data-tab="examples">例题库</a>
+        <a href="#quiz" data-tab="quiz">随堂测验</a>
+        <a href="#extend" data-tab="extend">拓展</a>
+      </nav>
+      <div class="top-tools">
+        <button class="search-open" type="button" aria-label="搜索笔记">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="search-label">搜索考点</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换到深色主题" title="切换浅色 / 深色主题">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label" aria-hidden="true">深色</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开目录" aria-expanded="false">
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="复习目录">
+      <a class="side-title directory-home" href="#topics">复习目录</a>
+      <nav id="chapter-nav" aria-label="考点目录"></nav>
+      <div class="side-title supplemental"><span class="side-mark" aria-hidden="true"></span>快捷入口</div>
+      <nav class="side-links" aria-label="快捷入口">
+        <a href="#examples">例题库 <span class="side-count" id="count-examples"></span></a>
+        <a href="#quiz">随堂测验 <span class="side-count" id="count-quiz"></span></a>
+      </nav>
+      <div class="side-title supplemental"><span class="side-mark" aria-hidden="true"></span>拓展</div>
+      <nav class="side-links" aria-label="拓展">
+        <a href="#algo">洛谷算法 <span class="side-count" id="count-algo"></span></a>
+        <a href="#stl">STL 速查 <span class="side-count" id="count-stl"></span></a>
+        <a href="#glossary">关键字表 <span class="side-count" id="count-glossary"></span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrap">
+      <main id="main" tabindex="-1"></main>
+      <footer class="colophon">
+        <span>C++ 复习簿 <span class="colophon-sep">|</span> 程序设计语言基础</span>
+        <span class="colophon-hint"><b class="kw-legend">橙色词</b> 可点开看用法 <span class="colophon-sep">|</span> <kbd>/</kbd> 快速搜索 <kbd>Esc</kbd> 关闭</span>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-title">
+      <h2 id="search-title">搜索考点</h2>
+      <button class="button quiet" type="button" id="search-close">关闭</button>
+    </div>
+    <input id="search-query" type="search" aria-label="考点、代码或关键词" placeholder="试试「const」「虚基类」「6-3」" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite">
+      <p class="muted">输入关键词，比如「指针」「构造函数」「悬空」。</p>
+    </div>
+  </dialog>
+
+  <dialog id="kw-dialog" aria-labelledby="kw-title">
+    <div class="dialog-title">
+      <h2 id="kw-title">关键字</h2>
+      <button class="button quiet" type="button" id="kw-close">关闭</button>
+    </div>
+    <div id="kw-body"></div>
+  </dialog>
+
+  <noscript>请启用 JavaScript 以使用目录、搜索和自测。</noscript>
+</body>
+</html>
