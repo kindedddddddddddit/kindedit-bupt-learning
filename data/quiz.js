@@ -166,12 +166,12 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
     q: '用 <code>scanf("%s", str)</code> 读字符串时，<code>str</code> 前不需要加 <code>&amp;</code>，原因是：',
     options: [
       'scanf 对字符串有特殊处理，自动取地址',
-      '数组名本身表示数组首元素的地址',
+      '传参时，字符数组转换成指向首字符的指针',
       '字符串是常量，不能取地址',
       '加了 &amp; 会改变字符串内容'
     ],
     answer: 1,
-    explain: '<p>数组名就是首元素地址，本身就是“地址值”，scanf 需要地址，所以直接用数组名即可。普通变量 <code>age</code> 则必须写 <code>&amp;age</code>。</p>'
+    explain: '<p>数组表达式 <code>str</code> 在这里转换成 <code>char*</code>，指向首字符。整型变量 <code>age</code> 要用 <code>&amp;age</code> 取得供 <code>scanf</code> 写入的地址。</p>'
   },
 
   /* ---------------- 第 3 章 ---------------- */
@@ -287,12 +287,12 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
     q: '关于数组名，正确的是：',
     options: [
       '数组名是变量，可以被重新赋值',
-      '数组名是地址常量，不能赋值也不能自增',
+      '内置数组不能整体赋值，也不能自增',
       '数组名等价于数组第一个元素的值',
-      '数组名可以用 sizeof 求出元素个数'
+      'sizeof(a) 直接返回数组 a 的元素个数'
     ],
     answer: 1,
-    explain: '<p>数组名表示首元素地址，是一个<strong>地址常量</strong>，所以 <code>a = ...</code> 和 <code>a++</code> 都非法。<code>sizeof(a)/sizeof(a[0])</code> 求元素个数是可以的，但 <code>sizeof(a)</code> 本身是字节数。</p>'
+    explain: '<p>当 <code>a</code> 是内置数组时，<code>a = ...</code> 和 <code>a++</code> 都非法。<code>sizeof(a)</code> 得到整个数组的字节数，要再除以 <code>sizeof(a[0])</code> 才得到元素个数。</p>'
   },
   {
     id: 'q402', chapter: 'ch4',
@@ -375,7 +375,7 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
       '<code>str1 += "hello";</code>'
     ],
     answer: 2,
-    explain: '<p>数组名是地址常量，不能用 <code>=</code> 赋值。要用 <code>strcpy</code>（需 <code>&lt;cstring&gt;</code>），并保证 str1 空间足够。</p>'
+    explain: '<p>内置数组不能整体赋值。<code>strcpy</code> 会逐个复制字符和结尾的空字符，<code>str1</code> 至少要有 6 个位置。</p>'
   },
 
   /* ---------------- 第 5 章 ---------------- */
@@ -591,12 +591,12 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
     q: '执行 <code>int a[5]; a++;</code> 的结果是：',
     options: [
       'a 指向 a[1]',
-      '编译错误，数组名是地址常量',
+      '编译错误，数组不能自增',
       '运行期错误',
       'a 的值加 1 字节'
     ],
     answer: 1,
-    explain: '<p>数组名是指针常量，不能自增。要移动指针必须先定义指针变量：<code>int *p = a; p++;</code>。</p>'
+    explain: '<p><code>a</code> 是数组对象。用 <code>int *p = a;</code> 创建一个指向首元素的指针变量，随后 <code>p++;</code> 会让 <code>p</code> 指向 <code>a[1]</code>。</p>'
   },
   {
     id: 'q612', chapter: 'ch6',
@@ -769,15 +769,15 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
   },
   {
     id: 'q805', chapter: 'ch8',
-    q: '派生类中构成“同名覆盖”的条件是：',
+    q: '基类声明了 <code>virtual int get() const</code>，下列哪个派生类声明能覆写它？',
     options: [
-      '函数名相同即可',
-      '函数名相同且参数个数、类型都相同',
-      '返回值相同即可',
-      '函数名相同且返回值不同'
+      '<code>int get() override;</code>',
+      '<code>int get() const override;</code>',
+      '<code>int get(int i) const override;</code>',
+      '<code>double get() const override;</code>'
     ],
     answer: 1,
-    explain: '<p>成员函数的同名覆盖要求函数名、参数个数和类型都相同；参数不同则是重载而非覆盖。只改返回值类型既不构成覆盖也不构成重载。</p>'
+    explain: '<p>必须匹配基类虚函数的参数列表和尾部 const。这里返回值是 int，也必须一致。override 让编译器在签名不匹配时报告错误。</p>'
   },
   {
     id: 'q806', chapter: 'ch8',

@@ -12,6 +12,8 @@
   const CHAPTERS = window.CPP_CHAPTERS || [];
   const EXAMPLES = window.CPP_EXAMPLES || [];
   const QUIZ = window.CPP_QUIZ || [];
+  const EXAM_TOPICS = window.CPP_EXAM_TOPICS || {};
+  const PRACTICE = EXAMPLES.filter((e) => e.kind === 'practice');
   const ALGO = window.CPP_ALGO || [];
   const STL = window.CPP_STL || [];
   const GLOSSARY = window.CPP_GLOSSARY || [];
@@ -63,6 +65,15 @@
     return null;
   };
   const chapterOfExample = (e) => findChapter(e.chapter) || CHAPTERS[0];
+  const exampleTopics = (e) => e.topics || EXAM_TOPICS[e.id] || [];
+
+  function reviewLinks(ids) {
+    const topics = ids.map(findTopic).filter(Boolean);
+    if (!topics.length) return '';
+    return `<p>相关考点 · ${topics.map(({ t }) =>
+      `<a href="#t-${t.id}">${esc(t.no)} ${esc(t.title)}</a>`).join(' · ')}</p>`;
+  }
+
 
   /* ---------------- 代码高亮（VS Code Dark+ 配色） ---------------- */
   const KW = new Set(['if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break',
@@ -323,7 +334,7 @@
       <section class="hero">
         <p class="hero-eyebrow">Programming Language Basics / C++</p>
         <h1>C++ 程序设计语言基础 · 考点复习簿</h1>
-        <p>把课件拆成 ${CHAPTERS.length} 章、${totalTopics} 个独立考点的短页面：一次只读一节，看完就用例题和自测验收。整册按“基本知识 → 编程技能 → 刨根问底”三层组织，与课件章节一一对应。</p>
+        <p>把课件拆成 ${CHAPTERS.length} 章、${totalTopics} 个独立考点的短页面：一次只读一节，看完就用例题和自测验收。笔记按课程章节组织，编程训练把有关的规则串成推演、改错和编写任务。</p>
         <div class="hero-stats">
           <div class="hero-stat"><b>${CHAPTERS.length}</b><span>章</span></div>
           <div class="hero-stat"><b>${totalTopics}</b><span>个考点</span></div>
@@ -353,10 +364,10 @@
           <b>随机抽 20 题开测</b>
           <p>每轮题目都不一样，做完记成绩，可反复测。</p>
         </a>
-        <a class="route-card" href="#t-6-6">
-          <span class="route-kicker">04 / TRAPS</span>
-          <b>直接查易错点</b>
-          <p>const 三态、悬空指针、切片、悬空 else 都在这里。</p>
+        <a class="route-card" href="#practice">
+          <span class="route-kicker">04 / PRACTICE</span>
+          <b>按题型练代码</b>
+          <p>推演结果，补全或改错，再独立写一个变式。</p>
         </a>
         <a class="route-card" href="#extend">
           <span class="route-kicker">05 / EXTEND</span>
@@ -374,13 +385,8 @@
       <div class="section-head"><h2>复习建议</h2></div>
       <div class="topic">
         <div class="topic-body">
-          <p>课件把每章都切成“基本知识 / 编程技能 / 刨根问底”三块，考试的重心通常落在前两块，而“刨根问底”决定了你能不能解释清楚<em>为什么</em>。建议按下面顺序推进：</p>
-          <ol>
-            <li><strong>先铺底（第 1–2 章）</strong>：数制与补码、类型与求值规则。这部分是后面所有“输出是什么”型题目的判据。</li>
-            <li><strong>再练流程（第 3–4 章）</strong>：控制语句、数组与结构。把 <code>for</code> 的三种变形、<code>switch</code> 贯穿、二维数组行优先地址算熟。</li>
-            <li><strong>攻硬骨头（第 5–6 章）</strong>：函数传参、作用域与生存期、指针与引用。这里丢分最多，务必把“值传递改不了实参”和 <code>const</code> 三种写法区分清楚。</li>
-            <li><strong>收口（第 7–8 章）</strong>：类、构造/析构、复制构造、继承与虚基类。按“谁先构造、谁先析构”的时间线记忆。</li>
-          </ol>
+          <p>读程序时先判断能否编译，再按顺序记录变量变化或函数调用。做编程题时先写清输入、输出和边界，再用小样例验证。</p>
+          <p><a href="#practice">打开编程训练</a>，选一组完成推演、补全和独立编写。做完还可以回到对应考点，或继续做章末真题。</p>
           <div class="tip"><b>用法提示</b>按 <kbd>/</kbd> 可以直接搜“补码”“深拷贝”“行指针”这类关键词，搜索结果会跳到对应考点。</div>
         </div>
       </div>`;
@@ -456,6 +462,9 @@
     const pos = flatTopics.findIndex((x) => x.t.id === topicId);
     const prev = flatTopics[pos - 1];
     const next = flatTopics[pos + 1];
+    const related = [...PRACTICE, ...EXAMPLES.filter((e) => e.kind !== 'practice')]
+      .filter((e) => exampleTopics(e).includes(topicId));
+
 
     main.innerHTML = `
       ${crumb([
@@ -469,7 +478,11 @@
           <h1>${esc(t.title)}</h1>
           <div class="topics-tags">${(t.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>
         </div>
-        <div class="topic-body">${t.html}</div>
+        <div class="topic-body">
+          ${t.html}
+          ${related.length ? `<h4>从这一节去做题</h4><ul>${related.map((e) =>
+            `<li><a href="#e-${e.id}">${esc(e.no)} · ${esc(e.title)}</a></li>`).join('')}</ul>` : ''}
+        </div>
       </article>
       ${pager(
         prev ? { href: `#t-${prev.t.id}`, label: `${prev.t.no} ${prev.t.title}` } : null,
@@ -479,6 +492,19 @@
     applyHighlight(main);
     markChapter(ch.id);
     markTopic(t.id);
+  }
+
+  function renderPractice() {
+    main.innerHTML = `
+      <div class="chapter-head">
+        <h1>编程训练</h1>
+        <p>每组先手推一段程序，再补全或改错，最后为新的要求独立写代码。做完一步打开对应解析，再开始下一步。</p>
+      </div>
+      <div class="chapter-board">${PRACTICE.map((e) => `
+        <a class="chapter-card" href="#e-${e.id}">
+          <h3>${esc(e.title)}</h3>
+          <p>${esc(e.summary)}</p>
+        </a>`).join('')}</div>`;
   }
 
   /* ---------------- 例题：总览 ---------------- */
@@ -501,7 +527,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">EXAMPLES · ${EXAMPLES.length} 道</div>
         <h1>例题库</h1>
-        <p>按章分页，每章一页。课件示例与历年期末考试真题混排，题下都标了出处；每题都配了简答与解析，先自己算一遍再展开核对。</p>
+        <p>按章查阅课件例题和历年真题，或到 <a href="#practice">编程训练</a> 连着做推演、补全和编写。</p>
       </div>
       <div class="chapter-board">${cards}</div>`;
   }
@@ -515,7 +541,8 @@
     const prevCh = CHAPTERS[idx - 1];
     const nextCh = CHAPTERS[idx + 1];
 
-    const cards = list.map((e) => `
+    const ordered = [...list.filter((e) => e.kind === 'practice'), ...list.filter((e) => e.kind !== 'practice')];
+    const cards = ordered.map((e) => `
       <article class="example" id="e-${e.id}">
         <div class="example-head">
           <span class="ex-no">${esc(e.no)}</span>
@@ -524,7 +551,7 @@
         ${e.source ? `<div class="ex-source">${esc(e.source)}</div>` : ''}
         <div class="example-body">
           <div class="example-q">${e.question}</div>
-          <details>
+          ${e.kind === 'practice' ? '' : `<details>
             <summary>展开答案与解析</summary>
             <div class="answer">${
               e.kind === 'exam'
@@ -532,7 +559,8 @@
                    <div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain || ''}</div></div>`
                 : `${e.answer}${e.explain ? `<div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain}</div></div>` : ''}`
             }</div>
-          </details>
+          </details>`}
+          ${reviewLinks(exampleTopics(e))}
         </div>
       </article>`).join('');
 
@@ -573,6 +601,7 @@
         id: e.id,
         kind: z.type,
         chapter: e.chapter,
+        topics: exampleTopics(e),
         source: e.source || '例题库',
         // 选择题的选项会单独渲染成按钮，题干里自带的选项列表要摘掉
         html: e.question.replace(/<ol class="opt-list">[\s\S]*?<\/ol>/g, ''),
@@ -749,7 +778,7 @@
           <button class="btn-start" type="button" id="quiz-start">开始测试</button>
           ${rounds ? `<span class="qh-avg">历史平均正确率 <b>${avg}%</b></span>` : '<span class="qh-avg">还没有记录，这一轮就是第 1 次。</span>'}
         </div>
-        <p class="qh-tip">选择题、判断题点一下立刻判分；填空题按关键词比对，判错但你有道理，可以在答案框里点「我答的也算对」把分改回来。</p>
+        <p class="qh-tip">这里练选择、判断和短填空。想练完整程序的推演、补全和编写，可以打开 <a href="#practice">编程训练</a>。</p>
       </section>
 
       <div class="section-head">
@@ -949,6 +978,7 @@
             <span>${esc(q.source)}</span>
             ${/^ex-/.test(q.id) ? `<a href="#e-${q.id}">看原文</a>` : ''}
           </p>
+          ${reviewLinks(q.topics || [])}
         </div>
       </li>`;
     }).join('');
@@ -1310,7 +1340,7 @@
       }));
     });
     EXAMPLES.forEach((e) => items.push({
-      kind: e.kind === 'exam' ? '真题' : '例题', title: `${e.no} ${e.title}`,
+      kind: { exam: '真题', practice: '训练' }[e.kind] || '例题', title: `${e.no} ${e.title}`,
       href: `#e-${e.id}`,
       meta: e.source || '例题库', text: `${plain(e.question)} ${plain(e.answer)} ${plain(e.explain || '')}`
     }));
@@ -1424,6 +1454,7 @@
     if (hash === 'topics') { state.view = 'topics'; renderTopics(); }
     else if (/^c-(ch\d+)$/.test(hash)) { state.view = 'topics'; renderChapter(RegExp.$1); }
     else if (/^t-/.test(hash)) { state.view = 'topics'; renderTopic(hash.slice(2)); }
+    else if (hash === 'practice') { state.view = 'examples'; renderPractice(); }
     else if (hash === 'examples') { state.view = 'examples'; renderExamples(); }
     else if (/^x-(ch\d+)$/.test(hash)) { state.view = 'examples'; renderChapterExamples(RegExp.$1); }
     else if (/^e-/.test(hash)) {
@@ -1451,7 +1482,7 @@
         window.scrollTo({ top, behavior: 'auto' });
         el.classList.add('is-flash');
         setTimeout(() => el.classList.remove('is-flash'), 1400);
-        const det = el.querySelector('details');
+        const det = el.querySelector('.example-body > details');
         if (det) det.open = true;
       }));
     } else {

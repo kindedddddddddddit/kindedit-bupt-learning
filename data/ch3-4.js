@@ -342,7 +342,7 @@ int score[5];        // 5 个 int，连续存放</code></pre>
 <h4>四条性质</h4>
 <ul>
   <li>定义时系统保留一定数量的连续内存单元；</li>
-  <li><strong>数组名是地址常量</strong>，代表首地址，禁止给数组名赋值；</li>
+  <li>内置数组不能整体赋值；在 <code>int *p = a;</code> 这样的表达式中，数组 <code>a</code> 会转换成指向首元素的指针；</li>
   <li>元素用下标标识，<strong>下标从 0 开始</strong>，最大下标 = 元素个数 − 1；</li>
   <li>每个元素可当作同类型变量使用；整个数组占 <code>N * sizeof(元素类型)</code> 字节。</li>
 </ul>
@@ -382,7 +382,7 @@ char c[10] = {'h', 'e', 'l', 'l', 'o', '\\0'};   // 逐个字符初始化，要�
 <h4>赋值：不能直接 =</h4>
 <pre class="code" data-lang="cpp"><code>char str1[10], str2[] = "hello";
 
-str1 = "hello";        // 错！数组名是地址常量
+str1 = "hello";        // 错！不能给内置数组整体赋值
 str1 = str2;           // 错！同上
 
 strcpy(str1, str2);    // 对，需要 &lt;cstring&gt;
@@ -399,7 +399,7 @@ cout &lt;&lt; buffer;                   // 输出到 '\\0' 为止
 
 for (int k = 0; k &lt; 10; k++) cin &gt;&gt; buffer[k];   // 逐元素输入
 buffer[10] = '\\0';                              // 别忘了补结束符</code></pre>
-<div class="note"><b>只有字符数组能用数组名直接输出</b><code>cout &lt;&lt; buffer</code> 会输出整个字符串，因为 <code>cout</code> 对 <code>char*</code> 有特殊处理；其他类型的数组名只代表地址，必须用循环逐个输出元素。</div>
+<div class="note"><b>只有字符数组能用数组名直接输出</b><code>cout &lt;&lt; buffer</code> 会输出整个字符串，因为 <code>cout</code> 对 <code>char*</code> 有特殊处理；整型数组传给 <code>cout</code> 时会转换为首元素指针；要输出元素的值，可以用循环逐个输出。</div>
 <h4>常用字符串函数（&lt;cstring&gt;）</h4>
 <table class="tbl">
   <thead><tr><th>功能</th><th>原型</th><th>说明</th></tr></thead>
@@ -560,7 +560,7 @@ strcpy(s1.name, "Li Li");   // 字符数组成员不能用 = 赋值</code></pre>
 <h4>结构变量可以整体赋值</h4>
 <pre class="code" data-lang="cpp"><code>student a, b;
 b = a;                 // 对：同类型结构变量可整体赋值（逐成员拷贝）
-// 数组不行：数组名是常量，不能赋值</code></pre>
+// 内置数组不能直接整体赋值</code></pre>
 <div class="note"><b>但不同类型的结构不能互赋</b>即使两个结构的成员长得一模一样，只要类型名不同就不允许赋值——类型系统认的是“名字”，不是“结构”。</div>
 <h4>内存大小与对齐</h4>
 <p>结构变量占的总空间是<strong>所有成员之和，并按 4 字节对齐补齐</strong>。以上面的 <code>student</code> 为例：</p>
@@ -636,10 +636,10 @@ p[i].classes;                     // 不需要写 p[i].someUnion.classes</code><
     <tr><td>大小</td><td><code>N*sizeof(元素)</code></td><td>4 字节</td><td>成员和，按 4 对齐</td><td><code>max(成员)</code>，按 4 对齐</td></tr>
     <tr><td>访问</td><td><code>数组名[下标]</code></td><td>变量名</td><td><code>变量.成员</code></td><td><code>变量.成员</code></td></tr>
     <tr><td>赋值</td><td>不能整体赋值</td><td>需强制类型转换</td><td>同类型可整体赋值</td><td>同变量，不能整体赋值</td></tr>
-    <tr><td>地址</td><td>数组名是首地址</td><td>变量地址</td><td>变量名是首地址</td><td>与首成员同地址</td></tr>
+    <tr><td>地址</td><td>数组表达式常转换为首元素指针</td><td>变量地址</td><td>变量名是首地址</td><td>与首成员同地址</td></tr>
   </tbody>
 </table>
-<div class="warn"><b>三个易错点</b>① 数组名是<strong>地址常量</strong>，不能赋值、不能自增；② 枚举变量占 4 字节，不是 1 字节；③ 结构大小要考虑<strong>对齐</strong>，不是简单相加。</div>
+<div class="warn"><b>三个易错点</b>① 内置数组不能整体赋值或自增；② 枚举变量占 4 字节，不是 1 字节；③ 结构大小要考虑<strong>对齐</strong>，不是简单相加。</div>
 <h4>选择建议</h4>
 <ul>
   <li>一批同类型数据 → <strong>数组</strong>；</li>

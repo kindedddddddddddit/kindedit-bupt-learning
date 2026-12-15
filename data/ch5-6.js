@@ -4,7 +4,7 @@ window.CPP_CHAPTERS = (window.CPP_CHAPTERS || []).concat([
     id: 'ch5',
     no: '05',
     title: '函数',
-    summary: '函数的定义与调用、作用域与生存期、三种传参机制，以及递归、重载、内联与多文件。',
+    summary: '函数的定义与调用、作用域与生存期、三种传参机制，以及递归、重载、模板与多文件。',
     topics: [
       {
         id: '5-1',
@@ -187,14 +187,10 @@ float CircleArea(float r) {
         title: '参数传递（一）：值传递',
         tags: ['必考', '传参'],
         html: `
-<p>函数没被调用时，形参<strong>不占实际内存、也没有值</strong>；调用时才分配空间并用实参初始化。C++ 的参数传递分<strong>值传递</strong>和<strong>地址传递</strong>两类。</p>
-<p>值传递：形参是普通变量，系统为形参<strong>另分配</strong>空间，并把实参的值<strong>复制</strong>进去。</p>
-<ul>
-  <li>实参与形参各占各的内存；</li>
-  <li>传递方向<strong>只能由实参到形参</strong>（单向）；</li>
-  <li>函数内对形参的任何修改，都<strong>不影响</strong>实参。</li>
-</ul>
-<pre class="code" data-lang="cpp"><code>void swap(int a, int b) {
+<p>先预测：调用 <code>swap_copy(x, y)</code> 之后，为什么屏幕上还是 <code>5 10</code>？</p>
+<pre class="code" data-lang="cpp"><code>#include &lt;iostream&gt;
+
+void swap_copy(int a, int b) {
     int t = a;
     a = b;
     b = t;
@@ -202,18 +198,23 @@ float CircleArea(float r) {
 
 int main() {
     int x = 5, y = 10;
-    swap(x, y);
-    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y;   // 5 10 —— 根本没换
-    return 0;
+    swap_copy(x, y);
+    std::cout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; y &lt;&lt; '\\n';
 }</code></pre>
-<div class="warn"><b>最经典的错题</b>这段代码输出 <code>5 10</code>。swap 里换的只是 a、b 两个副本，函数一结束它们就消失了。想真正交换，必须传地址（指针或引用），见 5.7。</div>
-<h4>什么时候值传递反而好</h4>
-<ul>
-  <li>数据量小（int、double、指针），复制开销可忽略；</li>
-  <li>函数不应该修改实参时，值传递天然安全；</li>
-  <li>需要保护原始数据时，值传递是最省心的选择。</li>
-</ul>
-<div class="tip"><b>一句话记忆</b>值传递 = 复印一份给你改，原件不动。</div>`
+<p>调用时，<code>x</code> 的值初始化形参 <code>a</code>，<code>y</code> 的值初始化 <code>b</code>。沿着每条赋值语句，检查等号左边是哪一个变量。</p>
+<table class="tbl">
+  <thead><tr><th>执行到哪一步</th><th>a</th><th>b</th><th>t</th><th>x</th><th>y</th></tr></thead>
+  <tbody>
+    <tr><td>进入函数</td><td>5</td><td>10</td><td>尚未定义</td><td>5</td><td>10</td></tr>
+    <tr><td><code>int t = a;</code></td><td>5</td><td>10</td><td>5</td><td>5</td><td>10</td></tr>
+    <tr><td><code>a = b;</code></td><td>10</td><td>10</td><td>5</td><td>5</td><td>10</td></tr>
+    <tr><td><code>b = t;</code></td><td>10</td><td>5</td><td>5</td><td>5</td><td>10</td></tr>
+  </tbody>
+</table>
+<p><code>a</code> 和 <code>b</code> 是各自独立的形参。函数返回后，<code>main</code> 打印的是仍为 <code>5</code> 和 <code>10</code> 的 <code>x</code>、<code>y</code>。</p>
+<p><strong>改一处再判断。</strong> 把形参改成 <code>int &amp;a, int &amp;b</code>，调用不变。此时 <code>a</code> 绑定到 <code>x</code>，<code>b</code> 绑定到 <code>y</code>，两次赋值直接改变原来的变量，输出变成 <code>10 5</code>。<a href="#t-5-7">下一节继续看指针和引用的写法。</a></p>
+<h4>什么时候选值传递？</h4>
+<p>像 <code>int</code>、<code>double</code> 这样的简单类型，如果函数只需要用到数值，可以直接按值传入。要区分复制的是什么：复制一个指针会得到另一个指针变量，它们仍指向同一个对象。</p>`
       },
       {
         id: '5-7',
@@ -221,45 +222,41 @@ int main() {
         title: '参数传递（二）：地址传递',
         tags: ['必考', '传参'],
         html: `
-<p>地址传递把<strong>变量的地址</strong>传进去，形参通过地址间接访问实参。三种常见形式：数组名、指针变量、引用。</p>
+<p>需要修改调用方的对象时，可以用引用形参给原对象起一个别名，也可以按值传入指针，再用指针访问原对象。传入数组时，常见写法是传入首元素指针和元素个数。</p>
 <table class="tbl">
-  <thead><tr><th>形式</th><th>形参写法</th><th>调用写法</th></tr></thead>
+  <thead><tr><th>需求</th><th>形参写法</th><th>调用写法</th><th>函数中修改</th></tr></thead>
   <tbody>
-    <tr><td>数组名</td><td><code>void f(int a[])</code></td><td><code>f(arr)</code></td></tr>
-    <tr><td>指针</td><td><code>void f(int *p)</code></td><td><code>f(&amp;x)</code></td></tr>
-    <tr><td>引用</td><td><code>void f(int &amp;r)</code></td><td><code>f(x)</code></td></tr>
+    <tr><td>通过引用修改变量</td><td><code>void f(int &amp;r)</code></td><td><code>f(x)</code></td><td><code>++r</code></td></tr>
+    <tr><td>通过指针修改变量</td><td><code>void f(int *p)</code></td><td><code>f(&amp;x)</code></td><td><code>++(*p)</code></td></tr>
+    <tr><td>逐个修改数组元素</td><td><code>void f(int a[], std::size_t n)</code></td><td><code>f(arr, n)</code></td><td><code>++a[i]</code></td></tr>
   </tbody>
 </table>
-<pre class="code" data-lang="cpp"><code>// 用数组名：形参 a 和实参 arr 指向同一块内存
-void swap1(int a[]) {
-    int t = a[0];
-    a[0] = a[1];
-    a[1] = t;
+<h4>为什么函数能改原数组，却需要单独传长度？</h4>
+<p>给定 <code>{10, 20, 30}</code>，写一个函数把每个元素加一。先猜输出，再跟踪两处 <code>a</code> 的类型。</p>
+<pre class="code" data-lang="cpp"><code>#include &lt;cstddef&gt;
+#include &lt;iostream&gt;
+
+void add_one(int a[], std::size_t n) {
+    for (std::size_t i = 0; i &lt; n; ++i) {
+        ++a[i];
+    }
 }
+
 int main() {
-    int arr[] = {5, 10};
-    swap1(arr);
-    cout &lt;&lt; arr[0] &lt;&lt; " " &lt;&lt; arr[1];   // 10 5，真的换了
+    int a[] = {10, 20, 30};
+    std::size_t n = sizeof(a) / sizeof(a[0]);
+
+    add_one(a, n);
+    std::cout &lt;&lt; n &lt;&lt; ' ' &lt;&lt; a[0] &lt;&lt; '\\n';
 }</code></pre>
-<div class="note"><b>数组传递的几个等价写法</b><code>void f(int a[])</code>、<code>void f(int a[10])</code>、<code>void f(int *a)</code> 在形参位置上完全等价——数组名退化为指针，长度信息丢失，所以通常要额外传一个 size。</div>
-<pre class="code" data-lang="cpp"><code>void printArray(int arr[], int size) {
-    for (int i = 0; i &lt; size; ++i) cout &lt;&lt; arr[i] &lt;&lt; " ";
-}
-int main() {
-    int myArray[] = {1, 2, 3, 4, 5};
-    int size = sizeof(myArray) / sizeof(myArray[0]);   // 只在定义数组的这里能算对
-    printArray(myArray, size);
-}</code></pre>
-<div class="warn"><b>sizeof 在函数里失效</b>形参 <code>int arr[]</code> 实际上是指针，函数内 <code>sizeof(arr)</code> 得到的是指针大小（4 或 8），不是数组总字节数。所以长度必须由调用方算好传进来。</div>
-<h4>优缺点对照</h4>
-<table class="tbl">
-  <thead><tr><th></th><th>值传递</th><th>地址传递</th></tr></thead>
-  <tbody>
-    <tr><td>能否修改实参</td><td>不能</td><td>能</td></tr>
-    <tr><td>大对象开销</td><td>要整体复制</td><td>只传地址，省时省空间</td></tr>
-    <tr><td>风险</td><td>安全</td><td>可能误改原始数据</td></tr>
-  </tbody>
-</table>`
+<ol>
+  <li>在 <code>main</code> 中，<code>a</code> 是 <code>int[3]</code>。<code>sizeof(a)</code> 取整个数组的字节数，除以一个元素的字节数就得到 <code>3</code>。</li>
+  <li>调用 <code>add_one(a, n)</code> 时，数组表达式 <code>a</code> 转成指向首元素的指针。形参声明里的 <code>int a[]</code> 会被调整为 <code>int* a</code>。函数收到这个指针值和单独传入的 <code>n</code>。</li>
+  <li>循环中，<code>a[i]</code> 通过这个指针访问 <code>main</code> 里的元素。第一次迭代把 <code>10</code> 改成 <code>11</code>，后两次分别把 <code>20</code>、<code>30</code> 加一。程序输出 <code>3 11</code>。</li>
+</ol>
+<div class="tip"><b>自己写时怎么选</b>在数组仍具有数组类型的位置算出元素个数，再将首元素指针和个数一起传入。调用方要保证从指针所指的位置起有足够的元素供函数访问。</div>
+<div class="note"><b>改一处再判断</b>如果把形参改成 <code>int a[3]</code>，函数里的 <code>sizeof(a)</code> 能算出数组的大小吗？形参依然会调整为 <code>int*</code>，所以它得到的是指针的字节数。<a href="#t-6-2">继续看数组表达式什么时候会转换成指针。</a></div>
+<p><strong>用同样的规则看指针变量。</strong> 如果形参是 <code>int *p</code>，写 <code>p = nullptr;</code> 只改变函数自己的指针副本。写 <code>*p = 7;</code>（前提是 <code>p</code> 指向有效的 <code>int</code>）则通过指针改变它指向的对象。</p>`
       },
       {
         id: '5-8',
@@ -466,6 +463,40 @@ d = MUL(a + b, c);      // 展开成 a + b * c = 1 + 2*3 = 7，不是 9！
 void printMonth(int year, int month);
 #endif</code></pre>
 <p>防止同一个头文件被重复包含导致的“重复定义”。现代写法是 <code>#pragma once</code>。</p>`
+      },
+      {
+        id: '5-13',
+        no: '5.13',
+        title: '函数模板、类模板与类型推断',
+        tags: ['编程技能', '模板'],
+        html: `
+<p>当整数数组和浮点数组的处理步骤相同，可以用一个类型参数 <code>T</code> 写出共同算法。先确定哪些地方随元素类型改变，再写具体操作。</p>
+<h4>从实参推断函数模板的类型</h4>
+<pre class="code" data-lang="cpp"><code>template&lt;class T&gt;
+T sum(const T a[], int n) {
+    T total{};
+    for (int i = 0; i &lt; n; ++i) total += a[i];
+    return total;
+}</code></pre>
+<p>传入 <code>int</code> 数组时，<code>T</code> 是 <code>int</code>；传入 <code>double</code> 数组时，<code>T</code> 是 <code>double</code>。返回值和累加变量都跟随元素类型，元素个数仍用 <code>int</code>。在这里 <code>T{}</code> 给两种数值类型都提供了零初值。</p>
+<p>如果接口写作 <code>template&lt;class T&gt; T pick(T a, T b)</code>，调用 <code>pick(3.5, 5)</code> 会从两处推断出不同的 <code>T</code>。可以把调用写成 <code>pick&lt;double&gt;(3.5, 5)</code>，也可以设计两个独立的类型参数，并另外确定返回类型。</p>
+<h4>读类模板时先替换类型</h4>
+<pre class="code" data-lang="cpp"><code>template&lt;class T&gt;
+class View {
+    const T* data;
+    int count;
+public:
+    View(const T* a, int n) : data(a), count(n) {}
+    int size() const { return count; }
+    T front() const { return data[0]; } // 要求 count &gt; 0
+};</code></pre>
+<p>如果 <code>int scores[] = {3, 8};</code>，那么 <code>View&lt;int&gt; v(scores, 2);</code> 的 <code>data</code> 类型是 <code>const int*</code>，<code>v.front()</code> 得到整数 <code>3</code>。构造函数保存指针和个数，原数组需要在视图使用期间保持有效。</p>
+<h4>答题时按这三步检查</h4>
+<ol>
+  <li>写出每次调用推断或显式指定的模板参数。</li>
+  <li>把类型代入形参、成员、局部变量和返回值，逐行推演。数组的个数仍需由接口提供。</li>
+  <li>如果题目要求写代码，至少用两种元素类型测试，再加一个边界样例。</li>
+</ol>`
       }
     ]
   },
@@ -521,33 +552,34 @@ y = *px++;        // 取 *px 给 y，然后 px 自增（指向下一个 int）</
         title: '指针与数组',
         tags: ['必考', '指针运算'],
         html: `
-<p>数组名本身就是一个指针（地址），代表数组的<strong>首元素地址</strong>，数组元素在内存中连续存放。对数组 <code>a</code>，有 <code>a == &amp;a[0]</code>。</p>
+<p>给定 <code>int a[5]</code>，<code>a</code> 的类型是 <code>int[5]</code>。数组的元素连续存放。在 <code>int *p = a;</code> 这样的表达式中，<code>a</code> 会转换成指向首元素的指针，得到的指针值就是 <code>&amp;a[0]</code>。</p>
 <pre class="code" data-lang="cpp"><code>int a[5] = {1, 2, 3, 4, 5};
-int *p = a;               // 等价于 p = &amp;a[0]
+int *p = a;  // p 初始指向 a[0]
 
-a[0]   ≡  *a    ≡  *p    ≡  p[0]
-a[2]   ≡  *(a+2) ≡  *(p+2) ≡  p[2]</code></pre>
-<h4>数组名是常量，指针是变量</h4>
+int first = *p;       // 读取 a[0]，得到 1
+int third = *(p + 2); // 跳过两个元素，读取 a[2]，得到 3
+++p;                 // 修改指针 p，使它指向 a[1]
+int second = *p;     // 读取 a[1]，得到 2</code></pre>
+<h4>怎么根据类型判断一个表达式？</h4>
 <table class="tbl">
-  <thead><tr><th></th><th>能否改变</th><th>能否 ++ / --</th></tr></thead>
+  <thead><tr><th>表达式</th><th>规则</th><th>结果</th></tr></thead>
   <tbody>
-    <tr><td>数组名</td><td>不可变，是<strong>指针常量</strong></td><td>不能</td></tr>
-    <tr><td>指针变量</td><td>可变</td><td>可以</td></tr>
+    <tr><td><code>sizeof(a)</code></td><td>数组在 <code>sizeof</code> 中保留数组类型</td><td><code>5 * sizeof(int)</code></td></tr>
+    <tr><td><code>sizeof(p)</code></td><td><code>p</code> 的类型是 <code>int*</code></td><td><code>sizeof(int*)</code></td></tr>
+    <tr><td><code>&amp;a</code></td><td>对整个数组取地址</td><td>类型是 <code>int (*)[5]</code></td></tr>
+    <tr><td><code>++a</code></td><td>自增要求能更新一个算术对象或指针对象</td><td>数组对象不能自增，编译报错</td></tr>
   </tbody>
 </table>
-<pre class="code" data-lang="cpp"><code>int a[5] = {1,2,3,4,5};
-a++;          // 错！数组名是常量，编译报错
-int *p = a;
-p++;          // 对，p 现在指向 a[1]</code></pre>
+<p><strong>改一处再判断。</strong> 在上面的 <code>++p</code> 之后，<code>p[1]</code> 等于几？下标从 <code>p</code> 当前指向的 <code>a[1]</code> 算起，再前进一步到 <code>a[2]</code>，所以结果是 <code>3</code>。</p>
 <h4>指针算术：加 1 加的是一个元素</h4>
 <pre class="code" data-lang="cpp"><code>int a[5] = {1,2,3,4,5};
 int *p = a;
 cout &lt;&lt; *p;        // 1
-p++;               // 地址增加 sizeof(int) = 4 字节
+p++;               // 前进一个 int 元素
 cout &lt;&lt; *p;        // 2
 p += 2;            // 一次跳两个 int
 cout &lt;&lt; *p;        // 4</code></pre>
-<div class="note"><b>为什么不是加 1 字节</b>指针的加法按<strong>所指类型的大小</strong>缩放：<code>int*</code> 加 1 移 4 字节，<code>char*</code> 加 1 移 1 字节，<code>double*</code> 加 1 移 8 字节。这就是“指针类型必须匹配”的第二个理由。</div>
+<div class="note"><b>为什么不是加 1 字节</b>指针加 1 前进一个元素，跨过的字节数等于<strong>所指类型的大小</strong>。例如 <code>int*</code> 跨过 <code>sizeof(int)</code> 个字节。指针可以移到同一数组的尾后一位用于比较，访问元素时则需要指向数组内有效的位置。</div>
 <h4>用指针遍历数组</h4>
 <pre class="code" data-lang="cpp"><code>int k[10], i;
 int *p = k;
@@ -556,7 +588,7 @@ for (i = 0; i &lt; 10; i++) cout &lt;&lt; p[i] &lt;&lt; " ";
 
 // 或者
 for (int *q = k; q &lt; k + 10; q++) cout &lt;&lt; *q &lt;&lt; " ";</code></pre>
-<div class="warn"><b>两个数组名相减</b><code>&amp;a[5] - &amp;a[0]</code> 得到的是元素个数 5，不是字节数。这是指针减法的定义：两个同类型指针相减，结果是相隔的元素数。</div>`
+<div class="warn"><b>两个指针相减</b>对于上面的五元素数组，<code>(a + 5) - a</code> 得到 <code>5</code>。两个指针指向同一数组内的位置（包括尾后一位）时，差值按元素个数计算。</div>`
       },
       {
         id: '6-3',
@@ -586,7 +618,7 @@ while (*temp != '\\0') {
 
 // 写法三：while (*temp) cout &lt;&lt; *temp++;
 </code></pre>
-<div class="note"><b>为什么不能写 buffer++</b><code>buffer</code> 是数组名，是<strong>指针常量</strong>，自增会报错。所以要先定义一个指针变量指向它，再移动这个指针。这也解释了为什么遍历未知长度的字符串适合用 <code>while</code> 而不是 <code>for</code>。</div>
+<div class="note"><b>为什么不能写 buffer++</b><code>buffer</code> 是数组，自增会报错。先用 <code>char *p = buffer;</code> 取得首元素指针，再移动 <code>p</code>。循环可以用 <code>*p != 0</code> 判断是否到达字符串末尾。</div>
 <h4>字符指针 vs 字符数组</h4>
 <table class="tbl">
   <thead><tr><th></th><th><code>char s[] = "hello"</code></th><th><code>char *p = "hello"</code></th></tr></thead>
@@ -621,9 +653,9 @@ while (*temp != '\\0') {
 char *b[5];             // 字符型指针数组
 const char *names[] = {"Merry", "John", "Hill"};
 
-names[0]        // "Merry"（char*，输出整个串）
+names[0]        // 指向 "Merry" 首字符的 const char*
 *names[0]       // 'M'
-names           // 数组名，是 char** 
+                // names 是数组，转换后得到 const char**
 *(names + 1)    // "John"
 *(*(names + 1)) // 'J'</code></pre>
 <div class="note"><b>指针数组的常见用途</b>存一组长度不一的字符串。用二维 <code>char[3][10]</code> 要按最长的那条浪费空间，用指针数组只存地址，灵活且省内存。</div>
@@ -633,8 +665,8 @@ names           // 数组名，是 char**
 int (*p)[4] = B;     // p 指向 B[0]，即一整行
 
 p++;                 // p 前进一行，指向 B[1]
-*(*(p + i) + j)      // 访问 B[i][j]
-p[i][j]              // 同样访问 B[i][j]</code></pre>
+*(*(p + i) + j)      // 从当前行 B[1] 起，访问 B[1 + i][j]
+p[i][j]              // 同一个元素，前提是行列下标有效</code></pre>
 <table class="tbl">
   <thead><tr><th>写法</th><th>名称</th><th>本质</th><th>典型用途</th></tr></thead>
   <tbody>
@@ -644,7 +676,7 @@ p[i][j]              // 同样访问 B[i][j]</code></pre>
     <tr><td><code>int (*f)(int)</code></td><td>函数指针</td><td>指针，指向函数</td><td>回调、策略切换</td></tr>
   </tbody>
 </table>
-<div class="warn"><b>二维数组名不是二级指针</b><code>int B[3][4]</code> 的 <code>B</code> 类型是 <code>int (*)[4]</code>，不是 <code>int**</code>。<code>int **p = B;</code> 编译不过，这是新手最常见的错误之一。</div>`
+<div class="warn"><b>二维数组名不是二级指针</b><code>int B[3][4]</code> 的 <code>B</code> 的类型是 <code>int[3][4]</code>，转换后指向首行，得到 <code>int (*)[4]</code>。<code>int **p = B;</code> 编译不过，这是新手最常见的错误之一。</div>`
       },
       {
         id: '6-5',
@@ -722,7 +754,7 @@ p2 = &amp;chips;     // 错
 const int * const p3 = &amp;gorp;
 *p3 = 20;        // 错
 p3 = &amp;chips;     // 错</code></pre>
-<div class="note"><b>数组名就是指针常量</b><code>int a[10]</code> 中的 <code>a</code> 相当于 <code>int * const</code>：指向不能改（不能 <code>a++</code>），但元素值可以改（<code>a[0]=1</code> 合法）。</div>
+<div class="note"><b>数组与常量指针</b><code>int a[10]</code> 声明了数组，<code>int * const p = a;</code> 声明了保存首元素地址的常量指针。<code>sizeof(a)</code> 取整个数组的大小，<code>sizeof(p)</code> 取指针的大小。</div>
 <h4>const 形参：保护实参</h4>
 <pre class="code" data-lang="cpp"><code>// 只读，不复制，也不许改
 void printArray(const int *plist, const int size) {

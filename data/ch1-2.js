@@ -326,7 +326,7 @@ j = i++;    // 先把 1 给 j，i 再变 2   → i=2, j=1
 int a = 6;
 int b = (a = 6, a++, --a, a + 6);   // 逗号表达式，b 取最后一个 a+6
 // a: 6 → 6 → 7 → 6，最后 a+6 = 12，所以 b = 12，a = 6</code></pre>
-<div class="warn"><b>不要在同一个表达式里多次修改同一变量</b><code>i++ + i++</code>、<code>f(i++, i++)</code> 这类写法在 C++ 中属于<strong>未定义行为</strong>，不同编译器结果不同，考试也不会让你算这种题。</div>
+<div class="warn"><b>先检查同一变量的读写有没有定序</b><code>i++ + i++</code> 的两次修改没有定序，属于未定义行为。C++17 中 <code>f(i++, i++)</code> 的两个实参各自完成求值，但哪个先求值未指定。要固定先后顺序，可以把修改拆成独立语句。</div>
 <h4>赋值 vs 相等</h4>
 <pre class="code" data-lang="cpp"><code>int x = 10, y = 1;
 if (x = y)  cout &lt;&lt; "相等";    // 把 y 赋给 x，x 变成 1，非 0 为真 → 输出“相等”
@@ -430,8 +430,8 @@ int main() {
 <pre class="code" data-lang="cpp"><code>int age; float weight;
 scanf("%d %f", &amp;age, &amp;weight);   // 少了 &amp; 会崩溃
 char str[50];
-scanf("%s", str);                  // 数组名本身是地址，不加 &amp;</code></pre>
-<div class="note"><b>思考题：为什么数组名不用 &amp;</b>数组名表示数组首元素的地址，本身就是地址；而 <code>age</code> 是普通变量，要用 <code>&amp;</code> 取它的地址，scanf 才知道往哪写。</div>
+scanf("%s", str);                  // str 转换成指向首字符的指针</code></pre>
+<div class="note"><b>思考题：为什么数组名不用 &amp;</b>传给 <code>scanf</code> 时，字符数组 <code>str</code> 转换成指向首字符的指针。整型变量 <code>age</code> 则要用 <code>&amp;age</code> 取得地址，<code>scanf</code> 才知道往哪里写入。</div>
 <h4>输入缓冲区的坑</h4>
 <pre class="code" data-lang="cpp"><code>int num; char c;
 scanf("%d", &amp;num);      // 用户输入 123abc 回车
@@ -515,7 +515,7 @@ if (s5 != s4) cout &lt;&lt; "不等";
 for (char ch : s5) cout &lt;&lt; ch;     // 范围 for
 for (int i = 0; i &lt; (int)s5.size(); i++) cout &lt;&lt; s5[i];</code></pre>
 <p>读入一整行：<code>getline(cin, s)</code>。它会把空格也读进来，只在遇到换行时停止，这是 <code>cin &gt;&gt; s</code> 做不到的。</p>
-<div class="tip"><b>和字符数组的分工</b>课件第 4 章仍以 <code>char[]</code> 讲字符串的存储与 <code>strcpy</code>，因为考试要考“地址常量”和 <code>'\\0'</code>；实际写程序优先用 <code>string</code>。</div>`
+<div class="tip"><b>和字符数组的分工</b>课件第 4 章仍以 <code>char[]</code> 讲字符串的存储与 <code>strcpy</code>，因为考试要考数组转指针、数组不能整体赋值和 <code>'\\0'</code>；实际写程序优先用 <code>string</code>。</div>`
       },
       {
         id: '2-9',
