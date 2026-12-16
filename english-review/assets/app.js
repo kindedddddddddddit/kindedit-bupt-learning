@@ -97,7 +97,7 @@
         <a class="route-card" href="#topics">
           <span class="route-kicker">02 / UNITS</span>
           <b>按单元背课内</b>
-          <p>词汇、短语、两篇课文概览、汉译英段落与参考译文。</p>
+          <p>词汇、短语、Reading 1 / Reading 2 课文概览（每单元 2 篇）、汉译英段落与参考译文。</p>
         </a>
         <a class="route-card" href="#cet4">
           <span class="route-kicker">03 / CET-4</span>
@@ -280,7 +280,7 @@
       <div class="section-head"><h2>二、短语与搭配</h2><span class="section-note">翻译、选词填空的高频考点</span></div>
       <div class="topic"><div class="topic-body">${phraseTable(u.phrases || [])}</div></div>
 
-      <div class="section-head"><h2>三、课文概览</h2><span class="section-note">先知道每篇讲什么</span></div>
+      <div class="section-head"><h2>三、课文概览</h2><span class="section-note">每单元 Reading 1 / Reading 2 各一篇，共 16 篇</span></div>
       ${(u.readings || []).map((r) => `
         <div class="topic">
           <div class="topic-head"><span class="topic-no">${esc(r.kind || '读')}</span><h3>${esc(r.title)}</h3></div>
