@@ -97,7 +97,7 @@
         <a class="route-card" href="#topics">
           <span class="route-kicker">02 / UNITS</span>
           <b>按单元背课内</b>
-          <p>词汇、短语、Reading 1 / Reading 2 课文概览（每单元 2 篇）、汉译英段落与参考译文。</p>
+          <p>词汇、短语、课文概览（每单元 Reading 1 + Reading 2 各 1 篇，8 个单元共 16 篇）、汉译英段落与参考译文。</p>
         </a>
         <a class="route-card" href="#cet4">
           <span class="route-kicker">03 / CET-4</span>
@@ -112,7 +112,7 @@
         <a class="route-card" href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">
           <span class="route-kicker">05 / PDF</span>
           <b>打印/离线复习 PDF</b>
-          <p>题型策略 + 八单元词汇 + 翻译段落 + 写作话题 + 模拟卷，一册带走。</p>
+          <p>题型策略 + 八单元词汇/短语/16 篇课文概览 + 翻译段落 + 写作话题 + 四级答案速查，一册带走。</p>
         </a>
       </div>
 
@@ -138,7 +138,7 @@
           <p><b>第一步</b>：背八个单元的 Viewing / Reading 1 词汇与短语，这是词汇结构、选词填空、翻译三块共用的词源。</p>
           <p><b>第二步</b>：逐单元过汉译英段落，先自己翻译再对照参考译文，重点记「中文→英文」的固定搭配，因为考试不给提示词。</p>
           <p><b>第三步</b>：用<a href="#quiz">随堂测验</a>抽 20 题验收，错题回到对应单元。</p>
-          <p><b>第四步</b>：考前一周做 <a href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">复习 PDF</a> 里的模拟卷与<a href="#cet4">四级真题</a>听力，练节奏。</p>
+          <p><b>第四步</b>：考前一周过一遍 <a href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">复习 PDF</a> 里的四级答案速查与写作范文，再到<a href="#cet4">四级专区</a>听真题听力，练节奏。</p>
           <div class="tip"><b>用法提示</b>按 <kbd>/</kbd> 搜单词或中文释义，比如「可持续」「adhere」，会直接跳到所在单元。</div>
         </div>
       </div>`;
