@@ -55,8 +55,10 @@ ROOT_TREE=$(printf '%s\n' "$ROOT_TREE" | git mktree)
 # 本地可能有 gh-pages 分支；在 CI 的干净检出里没有，就退回用 origin/gh-pages 作父提交，
 # 否则会在远端已有历史时造出孤儿提交、push 被拒。
 OLD=""
+LOCAL_REF=0
 if git rev-parse --verify -q "refs/heads/$PAGES_BRANCH" >/dev/null; then
   OLD=$(git rev-parse "refs/heads/$PAGES_BRANCH")
+  LOCAL_REF=1
 elif git rev-parse --verify -q "refs/remotes/origin/$PAGES_BRANCH" >/dev/null; then
   OLD=$(git rev-parse "refs/remotes/origin/$PAGES_BRANCH")
 fi
@@ -68,7 +70,12 @@ fi
 MSG="build: 由 $LA_BRANCH / $CF_BRANCH / $EN_BRANCH 生成三站点（$(date '+%Y-%m-%d %H:%M')）"
 if [ -n "$OLD" ]; then
   NEW=$(git commit-tree "$ROOT_TREE" -p "$OLD" -m "$MSG")
-  git update-ref -m "build-pages" "refs/heads/$PAGES_BRANCH" "$NEW" "$OLD"
+  if [ "$LOCAL_REF" = "1" ]; then
+    git update-ref -m "build-pages" "refs/heads/$PAGES_BRANCH" "$NEW" "$OLD"
+  else
+    # 本地还没有这条分支（CI 场景），直接以远端 gh-pages 的提交为父新建本地引用
+    git update-ref -m "build-pages" "refs/heads/$PAGES_BRANCH" "$NEW"
+  fi
 else
   NEW=$(git commit-tree "$ROOT_TREE" -m "$MSG")
   git update-ref -m "build-pages" "refs/heads/$PAGES_BRANCH" "$NEW"
