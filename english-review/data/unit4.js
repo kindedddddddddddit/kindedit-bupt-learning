@@ -525,6 +525,13 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
     "part": "R2"
    },
    {
+    "w": "onboard carbon capture and storage (OCCS)",
+    "pos": "n. [U]",
+    "zh": "船载碳捕集与封存",
+    "lv": "",
+    "part": "R2"
+   },
+   {
     "w": "point source",
     "pos": "n. [C]",
     "zh": "局部点污染源",

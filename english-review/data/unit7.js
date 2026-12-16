@@ -35,13 +35,6 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
     "part": "V"
    },
    {
-    "w": "Hubble Space Telescope",
-    "pos": "",
-    "zh": "哈勃太空望远镜",
-    "lv": "",
-    "part": "V"
-   },
-   {
     "w": "drone",
     "pos": "n.",
     "zh": "无人驾驶飞机",
@@ -260,7 +253,7 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
    },
    {
     "w": "maneuver",
-    "pos": "",
+    "pos": "n. / v.",
     "zh": "巧妙地移动或转动（尤指大而重的物体） n；细致巧妙的移动；机动动作",
     "lv": "★",
     "part": "R1"

@@ -427,6 +427,13 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
     "part": "R2"
    },
    {
+    "w": "CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats)",
+    "pos": "n. [C, U]",
+    "zh": "成簇规律间隔短回文重复（技术）",
+    "lv": "",
+    "part": "R2"
+   },
+   {
     "w": "double-strand break",
     "pos": "n. [C]",
     "zh": "双链断裂",
