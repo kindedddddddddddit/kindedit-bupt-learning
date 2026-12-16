@@ -52,16 +52,17 @@ ROOT_TREE=$(
 ) 
 ROOT_TREE=$(printf '%s\n' "$ROOT_TREE" | git mktree)
 
+# 本地可能有 gh-pages 分支；在 CI 的干净检出里没有，就退回用 origin/gh-pages 作父提交，
+# 否则会在远端已有历史时造出孤儿提交、push 被拒。
 OLD=""
 if git rev-parse --verify -q "refs/heads/$PAGES_BRANCH" >/dev/null; then
   OLD=$(git rev-parse "refs/heads/$PAGES_BRANCH")
-  if [ "$(git rev-parse "$OLD^{tree}")" = "$ROOT_TREE" ]; then
-    echo "==> 内容无变化（$PAGES_BRANCH 已是最新）"
-    if [ "${NO_PUSH:-0}" != "1" ]; then
-      git push -q origin "refs/heads/$PAGES_BRANCH" && echo "==> origin/$PAGES_BRANCH 已同步"
-    fi
-    exit 0
-  fi
+elif git rev-parse --verify -q "refs/remotes/origin/$PAGES_BRANCH" >/dev/null; then
+  OLD=$(git rev-parse "refs/remotes/origin/$PAGES_BRANCH")
+fi
+if [ -n "$OLD" ] && [ "$(git rev-parse "$OLD^{tree}")" = "$ROOT_TREE" ]; then
+  echo "==> 内容无变化（$PAGES_BRANCH 已是最新）"
+  exit 0
 fi
 
 MSG="build: 由 $LA_BRANCH / $CF_BRANCH / $EN_BRANCH 生成三站点（$(date '+%Y-%m-%d %H:%M')）"
