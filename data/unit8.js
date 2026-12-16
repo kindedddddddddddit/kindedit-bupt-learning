@@ -14,59 +14,101 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
   "theme": "大科学装置的价值：北京正负电子对撞机、LHC 的发现与“副产品”，以及江门中微子实验（JUNO）的探测原理与科研意义；翻译段讲中国大科学装置。",
   "vocab": [
    {
-    "w": "distort",
+    "w": "activate",
+    "pos": "vt.",
+    "zh": "激活；使活动化",
+    "lv": "▲",
+    "part": "V"
+   },
+   {
+    "w": "dangle",
     "pos": "v.",
-    "zh": "使变形",
+    "zh": "（使）悬垂；（使）悬挂；（使）悬荡",
     "lv": "",
     "part": "V"
    },
    {
+    "w": "distort",
+    "pos": "v.",
+    "zh": "（使）变形；（使）失真；（使）反常",
+    "lv": "▲",
+    "part": "V"
+   },
+   {
+    "w": "exquisite",
+    "pos": "a.",
+    "zh": "精确的；准确的；精美的；精致的",
+    "lv": "▲",
+    "part": "V"
+   },
+   {
+    "w": "flying saucer",
+    "pos": "n. [C]",
+    "zh": "飞碟",
+    "lv": "",
+    "part": "V"
+   },
+   {
+    "w": "galaxy",
+    "pos": "n. [C]",
+    "zh": "星系",
+    "lv": "▲",
+    "part": "V"
+   },
+   {
     "w": "paraboloid",
-    "pos": "n.",
+    "pos": "n. [C]",
     "zh": "抛物面",
     "lv": "",
     "part": "V"
    },
    {
-    "w": "steel cable",
-    "pos": "n.",
-    "zh": "钢缆",
+    "w": "perimeter",
+    "pos": "n. [C]",
+    "zh": "周边；边缘",
     "lv": "",
     "part": "V"
    },
    {
-    "w": "perimeter",
-    "pos": "n.",
-    "zh": "周边",
+    "w": "quest",
+    "pos": "n. [C]",
+    "zh": "（长期的）寻求，探索，追求",
+    "lv": "▲",
+    "part": "V"
+   },
+   {
+    "w": "reflector",
+    "pos": "n. [C]",
+    "zh": "反射器；反射物；反光镜",
     "lv": "",
     "part": "V"
    },
    {
     "w": "servomechanism",
-    "pos": "n.",
-    "zh": "伺服机构",
+    "pos": "n. [C]",
+    "zh": "伺服机构（或系统）",
+    "lv": "",
+    "part": "V"
+   },
+   {
+    "w": "steel cable",
+    "pos": "n. [C]",
+    "zh": "钢缆",
     "lv": "",
     "part": "V"
    },
    {
     "w": "trajectory",
-    "pos": "n.",
-    "zh": "轨迹",
+    "pos": "n. [C]",
+    "zh": "（物体射向或抛向空中形成的）轨道，轨迹",
     "lv": "",
     "part": "V"
    },
    {
-    "w": "reflector",
-    "pos": "n.",
-    "zh": "反射器",
-    "lv": "",
-    "part": "V"
-   },
-   {
-    "w": "activate",
-    "pos": "vt.",
-    "zh": "激活",
-    "lv": "",
+    "w": "tug",
+    "pos": "v.",
+    "zh": "（用力）拉，拖，拽",
+    "lv": "▲",
     "part": "V"
    },
    {
@@ -248,6 +290,13 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
     "w": "spin-off",
     "pos": "n. [C]",
     "zh": "意料之外的副产品，衍生产品；附带的结果",
+    "lv": "",
+    "part": "R1"
+   },
+   {
+    "w": "staid",
+    "pos": "a.",
+    "zh": "刻板的；古板的；枯燥的",
     "lv": "",
     "part": "R1"
    },

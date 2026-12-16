@@ -357,6 +357,13 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
     "part": "R1"
    },
    {
+    "w": "reading",
+    "pos": "n. [C]",
+    "zh": "（仪表的）读数",
+    "lv": "★",
+    "part": "R1"
+   },
+   {
     "w": "replumb",
     "pos": "v",
     "zh": "重新铺设（房屋等的）管道（或线路）",
