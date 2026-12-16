@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 从 linear-algebra / c-fundamentals 两条分支生成 gh-pages 分支（子目录部署）
+# 从 linear-algebra / c-fundamentals / english-review 三条分支生成 gh-pages 分支（子目录部署）
 #
 # 用法：
 #   bash tools/build-pages.sh              # 生成并推送到 origin/gh-pages
@@ -16,12 +16,13 @@ cd "$ROOT"
 
 LA_BRANCH=${LA_BRANCH:-linear-algebra}
 CF_BRANCH=${CF_BRANCH:-c-fundamentals}
+EN_BRANCH=${EN_BRANCH:-english-review}
 PAGES_BRANCH=${PAGES_BRANCH:-gh-pages}
 # 顶层的维护文件与开发脚本不进站点：README/.gitignore 是仓库说明，
 # tools/ 是内容生产脚本与来源数据，只供仓库侧复现，不需要对外提供访问。
 EXCLUDE_RE=${EXCLUDE_RE:-'^(README[.]md|[.]gitignore|tools)$'}
 
-for ref in "$LA_BRANCH" "$CF_BRANCH"; do
+for ref in "$LA_BRANCH" "$CF_BRANCH" "$EN_BRANCH"; do
   git rev-parse --verify -q "$ref^{commit}" >/dev/null || { echo "错误：找不到引用 $ref" >&2; exit 1; }
 done
 [ -f tools/pages-index.html ] || { echo "错误：缺少 tools/pages-index.html" >&2; exit 1; }
@@ -35,6 +36,8 @@ echo "==> 读取 $LA_BRANCH"
 LA_TREE=$(subtree "$LA_BRANCH")
 echo "==> 读取 $CF_BRANCH"
 CF_TREE=$(subtree "$CF_BRANCH")
+echo "==> 读取 $EN_BRANCH"
+EN_TREE=$(subtree "$EN_BRANCH")
 
 INDEX_BLOB=$(git hash-object -w tools/pages-index.html)
 NOJEKYLL_BLOB=$(printf '' | git hash-object -w --stdin)
@@ -43,6 +46,7 @@ NOJEKYLL_BLOB=$(printf '' | git hash-object -w --stdin)
 ROOT_TREE=$(
   printf '040000 tree %s\t%s\n' "$LA_TREE" linear-algebra
   printf '040000 tree %s\t%s\n' "$CF_TREE" c-fundamentals
+  printf '040000 tree %s\t%s\n' "$EN_TREE" english-review
   printf '100644 blob %s\t%s\n' "$INDEX_BLOB" index.html
   printf '100644 blob %s\t%s\n' "$NOJEKYLL_BLOB" .nojekyll
 ) 
@@ -60,7 +64,7 @@ if git rev-parse --verify -q "refs/heads/$PAGES_BRANCH" >/dev/null; then
   fi
 fi
 
-MSG="build: 由 $LA_BRANCH / $CF_BRANCH 生成双站点（$(date '+%Y-%m-%d %H:%M')）"
+MSG="build: 由 $LA_BRANCH / $CF_BRANCH / $EN_BRANCH 生成三站点（$(date '+%Y-%m-%d %H:%M')）"
 if [ -n "$OLD" ]; then
   NEW=$(git commit-tree "$ROOT_TREE" -p "$OLD" -m "$MSG")
   git update-ref -m "build-pages" "refs/heads/$PAGES_BRANCH" "$NEW" "$OLD"

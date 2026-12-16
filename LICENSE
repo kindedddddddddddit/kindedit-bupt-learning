@@ -7,12 +7,14 @@ DUAL LICENSING & COPYRIGHT NOTICE
   main              说明文档、构建脚本、发布配置（本文件所在分支）
   linear-algebra     线代复习簿站点     ── 完整授权见该分支的 LICENSE
   c-fundamentals     C++ 复习簿站点     ── 完整授权见该分支的 LICENSE
+  english-review     大英复习簿站点     ── 完整授权见该分支的 LICENSE
   gh-pages           发布分支（生成物，不单独主张授权）
 
-两条站点分支各自带有自洽的授权文件，单独 clone 任一分支即可读到完整条款：
+三条站点分支各自带有自洽的授权文件，单独 clone 任一分支即可读到完整条款：
 
   https://github.com/kindedddddddddddit/kindedit-bupt-learning/blob/linear-algebra/LICENSE
   https://github.com/kindedddddddddddit/kindedit-bupt-learning/blob/c-fundamentals/LICENSE
+  https://github.com/kindedddddddddddit/kindedit-bupt-learning/blob/english-review/LICENSE
 
 
 1. 构建与发布脚本（MIT License）

@@ -1,11 +1,13 @@
-name: 发布双站点
+name: 发布多站点
 
-# 任何一条站点分支有推送时，重新生成 gh-pages（两个站点各自放在子目录里）
+# 任一条站点分支（或 main 的配置改动）有推送时，重新生成 gh-pages（三个站点各自放在子目录里）
 on:
   push:
     branches:
       - linear-algebra
       - c-fundamentals
+      - english-review
+      - main
   workflow_dispatch:
 
 permissions:
@@ -37,4 +39,5 @@ jobs:
         env:
           LA_BRANCH: origin/linear-algebra
           CF_BRANCH: origin/c-fundamentals
+          EN_BRANCH: origin/english-review
         run: bash tools/build-pages.sh
