@@ -4,10 +4,10 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-25', no: '真 1', chapter: 'ch2', kind: 'exam',
     source: "2022–2023 期末 · 一、填空题",
     title: "假设 int a=1, b=2;则表达式 (++…",
-    quiz: {"type": "fill", "answer": "2", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "未定义行为", "qtype": "填空"},
     question: "<p>假设 int a=1, b=2;则表达式 (++a/b)*b-- 的值为<b class=\"blank\">____</b>。</p>",
-    answer: "<p>2</p>",
-    explain: "<p>先算 ++a：a 变 2，2/2 得 1（整数除法）；b-- 取 b 的原值 2 参与乘法，1×2=2，之后 b 才减为 1。</p>"
+    answer: "<p>标准 C++ 中是未定义行为。</p>",
+    explain: "<p>乘法没有规定两个操作数的求值顺序。左侧除法读取 b，右侧 b-- 修改同一个 b，这两项之间没有定序关系。若题目本意是先做除法，需要将除法单独写在前一条语句中，再在下一条语句里乘以 b--，该改写的结果才是 2。</p>"
   },
   {
     id: 'ex-26', no: '真 2', chapter: 'ch7', kind: 'exam',
@@ -2295,8 +2295,8 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     source: "2022–2023 期末 · 四、程序分析题",
     title: "阅读下面程序，写出输出结果。",
     question: "<p>阅读下面程序，写出输出结果。</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\n\ntemplate &lt;class Type&gt;\nclass CTest\n{\npublic:\n    CTest(Type m_tArray[], int iSize):m_pArray(m_tArray)      //构造函数\n    {\n        m_iSize = iSize;\n    }\nvoid Print() const\n    {\n        for (int i = 0; i &lt; m_iSize; i++)\n        {\n            cout &lt;&lt; m_pArray[i] &lt;&lt; \"  \";\n        }\n    }\nprivate:\n    Type *m_pArray;\n    int m_iSize;\n};\nint main(void)\n{\n    int a[] = {1, 0, 8};\n    double b[] = {1.6, 1.8};\n    CTest&lt;int&gt; oTest1(a, 3);\n    oTest1.Print();\n    CTest&lt;double&gt; oTest2(b, sizeof(b) / sizeof(double));\n    oTest2.Print();\n    cout &lt;&lt; endl;\n    return 0;\n}</code></pre>\n<p>请写出上面程序的输出结果：</p>",
-    answer: "<p>1 0 8 1.6 1.8</p>",
-    explain: "<p>类模板分别用 int、double 实例化；Print 循环输出数组元素，元素之间以空格分隔。</p>"
+    answer: "<p>转录代码按原样编译会报错。删掉模板参数列表后的分号后，输出的数值依次是 1、0、8、1.6、1.8。</p>",
+    explain: "<p><code>template &lt;class Type&gt;</code> 应当紧接类声明。改正后两个对象分别用 int、double 实例化；Print 按顺序输出元素，每个元素后有两个空格。</p>"
   },
   {
     id: 'ex-287', no: '真 261', chapter: 'ch5', kind: 'exam',

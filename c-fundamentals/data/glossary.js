@@ -478,7 +478,7 @@ window.CPP_GLOSSARY = [
     key: 'scanf', kind: '标准库', auto: true, link: '#stl-io',
     brief: 'C 风格格式化输入，比 cin 快，但要自己写对占位符。',
     syntax: 'scanf("%d", &x);\nscanf("%d%d", &n, &m);',
-    example: 'int n; double d;\nscanf("%d %lf", &n, &d);\n// 数组名本身是指针，不用取地址：scanf("%s", s);',
+    example: 'int n; double d;\nscanf("%d %lf", &n, &d);\n// 传参时字符数组转换成指向首字符的指针：scanf("%s", s);',
     note: '忘了 & 是最常见的错；读 double 必须 %lf，读 long long 用 %lld。'
   },
 

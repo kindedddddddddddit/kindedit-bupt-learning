@@ -4,7 +4,7 @@ window.CPP_CHAPTERS = (window.CPP_CHAPTERS || []).concat([
     id: 'ch7',
     no: '07',
     title: '类与对象',
-    summary: '封装、访问控制、构造与析构、复制构造、this 指针，从面向过程跨到面向对象。',
+    summary: '封装、访问控制、构造与析构、复制构造、this 指针、常成员函数、静态成员与友元。',
     topics: [
       {
         id: '7-1',
@@ -416,6 +416,42 @@ int main() {
 <pre class="code" data-lang="cpp"><code>std::cout &lt;&lt; 1;            // 完全限定，最安全
 using std::cout;          // 只引入一个名字
 using namespace std;      // 引入全部，最方便也最容易冲突</code></pre>`
+      },
+      {
+        id: '7-10',
+        no: '7.10',
+        title: 'const 成员函数、静态成员与友元',
+        tags: ['必考', '类'],
+        html: `
+<p>这类题先问两个问题：调用时有没有隐含的对象？如果有，能不能通过它修改对象成员？</p>
+<table class="tbl">
+  <thead><tr><th>写法</th><th>调用示例</th><th>判断规则</th></tr></thead>
+  <tbody>
+    <tr><td>普通成员函数 <code>void set(int n)</code></td><td><code>x.set(5)</code></td><td>有 <code>this</code>，可修改当前对象的成员</td></tr>
+    <tr><td>常成员函数 <code>int get() const</code></td><td><code>x.get()</code></td><td>可以在常对象上调用，不能通过 <code>this</code> 修改普通数据成员</td></tr>
+    <tr><td>静态成员函数 <code>static int count()</code></td><td><code>Score::count()</code></td><td>没有 <code>this</code>，直接访问的是类的静态成员；访问非静态成员需要一个明确的对象</td></tr>
+    <tr><td>非成员友元 <code>friend bool less(...)</code></td><td><code>less(a, b)</code></td><td>通过参数取得对象，类授予它访问私有成员的权限</td></tr>
+  </tbody>
+</table>
+<pre class="code" data-lang="cpp"><code>class Score {
+    int value;
+    static int created;
+public:
+    explicit Score(int v) : value(v) { ++created; }
+    int get() const { return value; }
+    static int count() { return created; }
+    friend bool less(const Score&amp; a, const Score&amp; b) {
+        return a.value &lt; b.value;
+    }
+};
+int Score::created = 0;
+
+// 在 main 中
+const Score a(3), b(8);
+int v = b.get();         // 8
+int n = Score::count();  // 2
+bool lt = less(a, b);    // true</code></pre>
+<p>每个对象各有一个 <code>value</code>，整个类共享一个 <code>created</code>。若把 <code>get</code> 的尾部 <code>const</code> 去掉，<code>b.get()</code> 就无法在常对象上调用。类外定义成员函数时，声明和定义都要保留同样的尾部 <code>const</code>。</p>`
       }
     ]
   },
@@ -423,7 +459,7 @@ using namespace std;      // 引入全部，最方便也最容易冲突</code></
     id: 'ch8',
     no: '08',
     title: '继承',
-    summary: '派生类的定义、三种继承方式、同名覆盖、构造析构顺序、多继承与虚基类、类型转换。',
+    summary: '派生类的定义、三种继承方式、同名覆盖、构造析构顺序、多继承与虚基类、类型转换和运行时多态。',
     topics: [
       {
         id: '8-1',
@@ -517,50 +553,33 @@ obj.m_data = 5;       // 错：私有成员，类外不可访问</code></pre>
         title: '同名覆盖与重载',
         tags: ['必考', '易混'],
         html: `
-<h4>同名覆盖（override）</h4>
-<p>派生类中声明了一个与基类<strong>同名、同参数</strong>的成员函数，就把基类的那个“盖住”了。通过派生类对象访问，得到的是派生类的版本。</p>
-<pre class="code" data-lang="cpp"><code>class base {
-public:
-    void f() { cout &lt;&lt; "base" &lt;&lt; endl; }
-};
-class deriver : public base {
-public:
-    void f() { cout &lt;&lt; "deriver" &lt;&lt; endl; }   // 同名覆盖
-};
-
-deriver d;
-d.f();              // deriver</code></pre>
-<p>想调用被覆盖的基类版本，必须加类名限定：</p>
-<pre class="code" data-lang="cpp"><code>d.base::f();        // base
-d.deriver::f();     // deriver</code></pre>
-<div class="warn"><b>注意：覆盖要求参数也相同</b>对于成员函数，只有<strong>函数名相同、参数个数和类型都相同</strong>才构成覆盖。如果参数不同，那是重载而不是覆盖，基类的版本依然可以通过派生类对象访问（但会被名字隐藏，见下）。</div>
-<h4>重载（overload）</h4>
-<p>同一作用域内，函数名相同但<strong>参数个数/类型/顺序不同</strong>的多个函数构成重载。重载可以单独出现，也可以和覆盖同时出现。</p>
-<pre class="code" data-lang="cpp"><code>class base {
-public:
-    void func() { cout &lt;&lt; "base::func()" &lt;&lt; endl; }
-};
-class deriver : public base {
-public:
-    void func() { cout &lt;&lt; "deriver::func()" &lt;&lt; endl; }        // 与 base::func 构成覆盖
-    void func(int x) { cout &lt;&lt; "deriver::func(" &lt;&lt; x &lt;&lt; ")" &lt;&lt; endl; }  // 与本类 func 构成重载
-};
-
-base m_base; deriver m_deriver;
-m_base.func();       // base::func()
-m_deriver.func();    // deriver::func()   —— 覆盖
-m_deriver.func(10);  // deriver::func(10) —— 重载</code></pre>
+<p>先看函数所在的作用域和基类声明。名字查找、重载决议和虚函数分派是不同的步骤。</p>
 <table class="tbl">
-  <thead><tr><th></th><th>覆盖 override</th><th>重载 overload</th></tr></thead>
+  <thead><tr><th>现象</th><th>判断条件</th><th>怎么用</th></tr></thead>
   <tbody>
-    <tr><td>出现位置</td><td>基类与派生类之间</td><td>同一作用域内</td></tr>
-    <tr><td>函数名</td><td>相同</td><td>相同</td></tr>
-    <tr><td>参数</td><td><strong>必须相同</strong></td><td><strong>必须不同</strong></td></tr>
-    <tr><td>返回值</td><td>通常相同</td><td>可同可不同</td></tr>
+    <tr><td>名字隐藏</td><td>派生类出现同名成员，查找派生类作用域时会遮住基类的同名成员</td><td>用 <code>using Base::f;</code> 将基类重载引入，或用 <code>d.Base::f()</code> 指定基类版本</td></tr>
+    <tr><td>重载</td><td>同一作用域内可根据参数列表等区分的同名函数</td><td>根据实参匹配选择合适的候选函数</td></tr>
+    <tr><td>虚函数覆写</td><td>基类函数是虚函数，派生类提供匹配的声明</td><td>使用 <code>override</code> 让编译器检查匹配，按实际对象决定虚调用版本</td></tr>
   </tbody>
 </table>
-<h4>名字隐藏</h4>
-<div class="warn"><b>一旦派生类出现同名函数，基类的所有同名重载版本都被隐藏</b>即使参数不同，<code>d.func(1,2)</code> 也找不到基类的版本。解决办法：<code>using base::func;</code> 把基类的名字引进来。</div>`
+<pre class="code" data-lang="cpp"><code>struct Base {
+    int f() const { return 1; }
+    virtual int g() const { return 2; }
+};
+struct Derived : Base {
+    int f(int n) const { return n; }
+    int g() const override { return 3; }
+};
+
+// 在 main 中
+Derived d;
+const Base&amp; b = d;
+int x = b.f();         // 1
+int y = b.g();         // 3
+int z = d.f(4);        // 4
+int w = d.Base::f();   // 1
+// d.f();              // 名字查找在 Derived 找到 f(int)，此调用没有合适候选</code></pre>
+<p>在 <code>Derived</code> 中加上 <code>using Base::f;</code>，基类的无参版本就会加入重载集合。题干中的“同名覆盖”有时泛指隐藏，判断实际调用时以声明和表达式为准。<a href="#t-8-8">继续练习基类引用和虚函数。</a></p>`
       },
       {
         id: '8-4',
@@ -721,7 +740,7 @@ TCircle &amp;rc = s;     // 错</code></pre>
 <pre class="code" data-lang="cpp"><code>TShape *ps = &amp;c;
 ps-&gt;Show();          // 调用的是 TShape::Show，看不到 r
 // ps-&gt;r = 5;        错：TShape 里没有 r</code></pre>
-<div class="tip"><b>这就是多态的起点</b>基类指针指向派生类对象，却调用了基类的函数——因为默认是<strong>静态绑定</strong>。把基类函数声明为 <code>virtual</code> 之后，才会根据实际对象类型调用派生类版本，这就是第 10 章的多态。</div>`
+<div class="tip"><b>这就是多态的起点</b>基类指针指向派生类对象，却调用了基类的函数——因为默认是<strong>静态绑定</strong>。把基类函数声明为 <code>virtual</code> 之后，才会根据实际对象类型调用派生类版本，这就是<a href="#t-8-8">运行时多态</a>。</div>`
       },
       {
         id: '8-7',
@@ -751,6 +770,41 @@ public:
 <pre class="code" data-lang="cpp"><code>cout &lt;&lt; __FILE__ &lt;&lt; ":" &lt;&lt; __LINE__ &lt;&lt; " ";</code></pre>
 <p>这两个是编译器提供的宏，分别展开成<strong>当前文件名</strong>和<strong>当前行号</strong>。写在一堆输出语句里，一眼就能看出是哪一行打印的，不用数 cout。</p>
 <div class="warn"><b>别忘了删</b>调试输出上线前要清掉，否则既影响性能又暴露内部信息。可以用条件编译包起来：<code>#ifdef DEBUG ... #endif</code>。</div>`
+      },
+      {
+        id: '8-8',
+        no: '8.8',
+        title: '虚函数、运行时多态与抽象类',
+        tags: ['必考', '编程技能'],
+        html: `
+<p>读调用表达式时，先根据左侧表达式的<strong>静态类型</strong>查找成员，再检查找到的函数是否为虚函数。虚调用通常根据<strong>实际对象类型</strong>选中最终覆写版本；普通调用直接使用已经找到的成员函数。</p>
+<pre class="code" data-lang="cpp"><code>class Shape {
+public:
+    int dim() const { return 2; }
+    virtual double area() const = 0;
+    virtual ~Shape() = default;
+};
+
+class Square : public Shape {
+    double side;
+public:
+    explicit Square(double s) : side(s) {}
+    int dim() const { return 4; }
+    double area() const override { return side * side; }
+};
+
+// 在 main 中
+Square s(3);
+const Shape&amp; ref = s;
+int d = ref.dim();          // 2，静态类型是 Shape
+double a = ref.area();      // 9，实际对象是 Square</code></pre>
+<h4>写一个可通过基类使用的类</h4>
+<ol>
+  <li>在基类中写出公共接口。<code>virtual double area() const = 0;</code> 声明纯虚函数，使 <code>Shape</code> 成为抽象类；可以声明它的指针和引用。</li>
+  <li>在派生类中用相同的参数和尾部限定实现接口，并写 <code>override</code>。如果漏掉尾部 <code>const</code>，编译器会指出覆写失败。</li>
+  <li>用基类指针或引用调用各个派生类。若要通过基类指针删除派生类对象，基类应提供公开的虚析构函数。</li>
+</ol>
+<p><strong>改一处再判断。</strong> 若基类的 <code>dim</code> 也声明为 <code>virtual</code>，<code>ref.dim()</code> 会调用 <code>Square::dim</code>，结果变为 4。只在派生类里给 <code>dim</code> 加 <code>virtual</code>，<code>Shape</code> 中的函数仍是普通成员。</p>`
       }
     ]
   }

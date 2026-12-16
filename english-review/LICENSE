@@ -1,0 +1,80 @@
+DUAL LICENSING & COPYRIGHT NOTICE — english-review
+==================================================
+
+本分支（大英复习簿）的代码、内容与第三方材料**分别授权**，不构成单一作品。
+任一部分的许可条款不改变其他部分的条款。仓库整体（main / linear-algebra /
+c-fundamentals / english-review / gh-pages 等分支）的关系见 main 分支的 LICENSE，
+本文件只约定本分支。
+
+
+1. 站点应用代码（MIT License）
+------------------------------
+适用范围：
+
+  - index.html
+  - assets/style.css
+  - assets/app.js
+
+不含 `data/` 目录下的任何文件，也不含 `assets/pdf/` 里的讲义。那里的内容性
+文件按第 2 节处理，不因扩展名为 `.js` 或 PDF 而适用本节的 MIT 条款。
+
+MIT License
+
+Copyright (c) 2026 kindedit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. 讲义、词汇表、题库与整理成果（CC BY-NC-SA 4.0）
+------------------------------------------------
+适用范围：
+
+  - data/exam.js                 题型攻略与策略
+  - data/unit1.js … unit8.js     八单元词汇、短语、课文概览与参考译文
+  - data/quiz.js                 随堂测验题库
+  - data/cet4.js                 四级真题整理、译文、解析与写作句式汇编
+  - assets/pdf/english-review.pdf  可打印复习讲义
+  - README.md                    的文字内容
+  - LICENSE（即本文的文字内容）
+
+这些内容属于整理性质的知识产出，不随第 1 节的代码许可一同授权，按：
+
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (CC BY-NC-SA 4.0)
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+要点：保留署名与来源、不得用于商业目的、衍生作品须以相同协议共享。
+
+
+3. 第三方材料免责
+-----------------
+本分支收录的教材词汇与课文内容、四级真题与听力录音、翻译与写作参考资料，
+其权利归各自权利人（教材编者与出版方、命题机构、原资料作者等）所有。
+本站对这些材料只做转录、分类、重排、翻译与讲解，不主张对原始词汇表、
+课文、试题与录音本身的著作权；本文件的说明亦不构成对第三方材料的授权。
+
+四级真题与听力音频整理自公开仓库 Aron0525/English-past-papers，并与公开的
+答案速查与解析页面交叉核对；四级写作句式与作文语料摘录自使用者提供的两份
+PDF 资料，已在 `data/cet4.js` 与复习 PDF 中标注出处。
+
+原始试题与第三方材料的再使用与再分发，仍须具备相应许可或其他适用依据。
+本仓库仅为非商业性的课程复习而维护，与课程官方无关。
+
+若您是相关内容的权利人并认为本仓库的处理不妥，请通过仓库 Issue 联系，
+我们会及时处理。
