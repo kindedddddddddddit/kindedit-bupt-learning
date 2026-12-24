@@ -1093,3 +1093,63 @@ table.tbl .td-code code { white-space: pre-wrap; }
 }
 
 
+
+/* ============================================================
+   Reading 2 精读（点词查音标 / 释义 / 发音）
+   ============================================================ */
+.r2-text { font-size: 1.02rem; line-height: 1.95; }
+.r2-p { position: relative; margin: 0 0 1.05em; padding-left: 2.15em; }
+.r2-n {
+  position: absolute; left: 0; top: .3em;
+  width: 1.65em; height: 1.65em; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 600 .7rem/1 var(--font-mono);
+  color: var(--tag-ink); background: var(--tag-bg); border: 1px solid var(--tag-border);
+}
+.r2-sub { margin: .7em 0 .5em; font-size: 1rem; color: var(--ink-strong); }
+.r2w {
+  appearance: none; -webkit-appearance: none;
+  font: inherit; color: inherit; background: transparent;
+  border: 0; border-bottom: 1px dashed var(--line);
+  padding: 0 .02em; margin: 0; cursor: pointer; border-radius: 2px;
+  text-align: inherit; line-height: inherit;
+}
+.r2w:hover, .r2w:focus-visible { background: var(--kw-bg); border-bottom-color: var(--kw-line); outline: none; }
+.r2w.is-active { background: var(--kw-bg-hover); border-bottom: 1px solid var(--kw-line); color: var(--ink-strong); }
+.r2-say {
+  appearance: none; -webkit-appearance: none; font: inherit; cursor: pointer;
+  background: transparent; border: 1px solid transparent; border-radius: 999px;
+  color: var(--muted); padding: 0 .25em; line-height: 1;
+}
+.r2-say:hover, .r2-say:focus-visible { color: var(--primary); background: var(--panel-soft); border-color: var(--line); outline: none; }
+.r2-say-p { font-size: .82rem; margin-left: .35em; vertical-align: baseline; opacity: .5; }
+.r2-p:hover .r2-say-p, .r2-say-p:focus-visible { opacity: 1; }
+.r2-pop {
+  position: fixed; z-index: 90; max-width: min(360px, calc(100vw - 16px)); min-width: 210px;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow-hover); padding: 10px 12px 11px;
+}
+.r2-pop[hidden] { display: none; }
+.r2-pop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.r2-pop-word { font-size: 1.08rem; color: var(--ink-strong); letter-spacing: .01em; }
+.r2-pop-ipa { font-family: var(--font-mono); font-size: .86rem; color: var(--primary); }
+.r2-pop-ipa.is-empty { font-family: var(--font-sans); color: var(--muted); font-size: .78rem; }
+.r2-pop-say { margin-left: auto; font-size: .95rem; padding: .15em .35em; }
+.r2-pop-close { appearance: none; background: transparent; border: 0; color: var(--muted); font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 0 .15em; }
+.r2-pop-close:hover { color: var(--ink-strong); }
+.r2-pop-base { margin-top: 5px; font-size: .8rem; color: var(--muted); }
+.r2-pop-zh { margin-top: 6px; font-size: .92rem; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.r2-list-wrap { margin-top: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-subtle); padding: 10px 14px; }
+.r2-list-wrap summary { cursor: pointer; font-weight: 600; color: var(--ink-strong); }
+.r2-list { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 12px; max-height: 420px; overflow: auto; }
+.r2-list-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; width: 100%; text-align: left; appearance: none; -webkit-appearance: none; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 6px 9px; font: inherit; color: var(--ink); cursor: pointer; }
+.r2-list-item:hover, .r2-list-item:focus-visible { border-color: var(--line-strong); background: var(--panel-soft); outline: none; }
+.r2-list-item.is-active { border-color: var(--kw-line); background: var(--kw-bg); }
+.r2-list-item b { color: var(--ink-strong); }
+.r2-li-ipa { font-family: var(--font-mono); font-size: .78rem; color: var(--primary); }
+.r2-li-zh { flex-basis: 100%; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 620px) {
+  .r2-p { padding-left: 1.8em; }
+  .r2-list { grid-template-columns: 1fr; }
+}

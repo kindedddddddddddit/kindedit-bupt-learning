@@ -10,6 +10,8 @@
   const EXAM = window.EN_EXAM || { sections: [], plan: [], tips: [] };
   const QUIZ = window.EN_QUIZ || [];
   const CET4 = window.EN_CET4 || null;
+  const R2 = window.EN_R2 || [];
+  const GLOSS = window.EN_GLOSS || {};
   const main = $('#main');
 
   const unitById = (id) => UNITS.find((u) => u.id === id);
@@ -67,7 +69,7 @@
           <h3>${esc(u.titleZh || u.title)}</h3>
         </div>
         <p>${esc(u.title)} · ${esc(u.summary || '')}</p>
-        <span class="cc-foot">${(u.vocab || []).length} 词 · ${(u.phrases || []).length} 短语 · 翻译 1 段</span>
+        <span class="cc-foot">${(u.vocab || []).length} 词 · ${(u.phrases || []).length} 短语 · 精读 1 篇 · 翻译 1 段</span>
       </a>`).join('');
 
     main.innerHTML = `
@@ -97,7 +99,7 @@
         <a class="route-card" href="#topics">
           <span class="route-kicker">02 / UNITS</span>
           <b>按单元背课内</b>
-          <p>词汇、短语、课文概览（每单元 Reading 1 + Reading 2 各 1 篇，8 个单元共 16 篇）、汉译英段落与参考译文。</p>
+          <p>词汇、短语、课文概览、Reading 2 精读原文（点词看音标/释义/发音）、汉译英段落与参考译文。</p>
         </a>
         <a class="route-card" href="#cet4">
           <span class="route-kicker">03 / CET-4</span>
@@ -112,7 +114,7 @@
         <a class="route-card" href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">
           <span class="route-kicker">05 / PDF</span>
           <b>打印/离线复习 PDF</b>
-          <p>题型策略 + 八单元词汇/短语/16 篇课文概览 + 翻译段落 + 写作话题 + 四级答案速查，一册带走。</p>
+          <p>题型策略 + 八单元词汇/短语/16 篇课文概览 + 翻译 + 写作 + 四级速查 + Reading 2 精读原文，一册带走。</p>
         </a>
       </div>
 
@@ -231,7 +233,7 @@
   function renderTopics() {
     main.innerHTML = `
       <div class="crumb"><a href="#home">复习首页</a><span class="crumb-sep">/</span><span aria-current="page">单元笔记</span></div>
-      <div class="section-head"><h2>八个单元 · 课内范围</h2><span class="section-note">点单元进入词汇、短语、课文概览与翻译</span></div>
+      <div class="section-head"><h2>八个单元 · 课内范围</h2><span class="section-note">点单元进入词汇、短语、课文概览、精读与翻译</span></div>
       <div class="chapter-board">
         ${UNITS.map((u) => `
           <a class="chapter-card" href="#u-${esc(u.id)}">
@@ -240,8 +242,144 @@
             <ul class="cc-list">
               ${(u.readings || []).slice(0, 2).map((r) => `<li>${esc(r.title)}</li>`).join('')}
             </ul>
-            <span class="cc-foot">${(u.vocab || []).length} 词 · ${(u.phrases || []).length} 短语 · 翻译</span>
+            <span class="cc-foot">${(u.vocab || []).length} 词 · ${(u.phrases || []).length} 短语 · 精读 · 翻译</span>
           </a>`).join('')}
+      </div>`;
+  }
+
+  /* ---------------- Reading 2 精读 ---------------- */
+  const R2_TOKEN = /(CO₂|(?:[A-Za-z]\.){2,}|[A-Za-z][A-Za-z'’\-]*)/g;
+  const r2Key = (raw) => String(raw || '').toLowerCase().replace(/’/g, "'").replace(/[-'’]+$/, '');
+
+  function r2Annotate(text) {
+    const parts = String(text || '').split(R2_TOKEN);
+    return parts.map((seg, i) => {
+      if (i % 2 === 0) return esc(seg);
+      const key = r2Key(seg);
+      if (key && GLOSS[key]) return `<button type="button" class="r2w" data-w="${esc(key)}">${esc(seg)}</button>`;
+      return esc(seg);
+    }).join('');
+  }
+
+  let r2Pop = null;
+  function ensureR2Pop() {
+    if (r2Pop) return r2Pop;
+    r2Pop = document.createElement('div');
+    r2Pop.className = 'r2-pop';
+    r2Pop.setAttribute('role', 'dialog');
+    r2Pop.setAttribute('aria-label', '单词音标与释义');
+    r2Pop.hidden = true;
+    document.body.appendChild(r2Pop);
+    return r2Pop;
+  }
+  function positionR2Pop(anchor) {
+    if (!r2Pop || !anchor) return;
+    const r = anchor.getBoundingClientRect();
+    const pw = r2Pop.offsetWidth, ph = r2Pop.offsetHeight;
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    let left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(8, Math.min(vw - pw - 8, left));
+    let top = r.bottom + 8;
+    if (top + ph > vh - 8) top = Math.max(8, r.top - ph - 8);
+    r2Pop.style.left = Math.round(left) + 'px';
+    r2Pop.style.top = Math.round(top) + 'px';
+  }
+  function closeR2Pop() {
+    if (!r2Pop || r2Pop.hidden) return;
+    r2Pop.hidden = true;
+    $$('.r2w.is-active, .r2-list-item.is-active').forEach((x) => x.classList.remove('is-active'));
+    r2Pop._anchor = null;
+  }
+  function openR2Pop(btn) {
+    const key = btn.dataset.w;
+    const g = GLOSS[key];
+    if (!g) return;
+    const pop = ensureR2Pop();
+    const [ipa, zh, base] = g;
+    const surface = btn.classList.contains('r2-list-item') ? key : btn.textContent;
+    const baseLine = base && base !== key ? `<div class="r2-pop-base">原型：<b>${esc(base)}</b>${GLOSS[base] && GLOSS[base][1] && GLOSS[base][1] !== zh ? '（' + esc(clip(GLOSS[base][1], 26)) + '）' : ''}</div>` : '';
+    pop.innerHTML = `
+      <div class="r2-pop-head">
+        <b class="r2-pop-word">${esc(surface)}</b>
+        ${ipa ? `<span class="r2-pop-ipa">/${esc(ipa)}/</span>` : '<span class="r2-pop-ipa is-empty">（暂无音标）</span>'}
+        <button type="button" class="r2-say r2-pop-say" data-say="${esc(key)}" title="朗读单词" aria-label="朗读 ${esc(surface)}">🔊</button>
+        <button type="button" class="r2-pop-close" aria-label="关闭">×</button>
+      </div>
+      ${baseLine}
+      <div class="r2-pop-zh">${esc(zh || '（暂无释义）')}</div>`;
+    pop.hidden = false;
+    pop._anchor = btn;
+    $$('.r2w.is-active, .r2-list-item.is-active').forEach((x) => x.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    positionR2Pop(btn);
+  }
+
+  let r2VoicePicked = false;
+  function pickR2Voice() {
+    if (!('speechSynthesis' in window)) return null;
+    const vs = window.speechSynthesis.getVoices() || [];
+    const en = vs.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
+    if (!en.length) return null;
+    return en.find((v) => /en-US/i.test(v.lang) && /Google|Microsoft|Samantha|Zira|Aria|Jenny/i.test(v.name))
+      || en.find((v) => /en-US/i.test(v.lang)) || en.find((v) => /en-GB/i.test(v.lang)) || en[0];
+  }
+  function speakEn(text, rate) {
+    const clean = String(text || '').replace(/[¶]/g, '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'en-US';
+        u.rate = rate || 0.92;
+        const v = pickR2Voice();
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (e) { /* 回退到在线发音 */ }
+    }
+    try {
+      const a = new Audio('https://dict.youdao.com/dictvoice?type=1&audio=' + encodeURIComponent(clean));
+      a.play();
+    } catch (e) {}
+  }
+  function speakPara(uid, n) {
+    const r = R2.find((x) => x.id === uid || Number(x.no) === Number(uid));
+    if (!r) return;
+    const p = (r.paras || []).find((x) => x.n === Number(n));
+    if (p) speakEn(p.text, 0.95);
+  }
+
+  function renderR2Section(u) {
+    const r = R2.find((x) => Number(x.no) === Number(u.no));
+    if (!r) return '';
+    const keys = new Set();
+    r.paras.forEach((p) => {
+      (p.text.match(R2_TOKEN) || []).forEach((t) => {
+        const k = r2Key(t);
+        if (GLOSS[k]) keys.add(k);
+      });
+    });
+    const wordList = Array.from(keys).sort().map((k) => {
+      const g = GLOSS[k];
+      return `<button type="button" class="r2-list-item" data-w="${esc(k)}"><b>${esc(k)}</b><span class="r2-li-ipa">${g[0] ? '/' + esc(g[0]) + '/' : ''}</span><span class="r2-li-zh">${esc(g[1])}</span></button>`;
+    }).join('');
+    return `
+      <div class="section-head"><h2>四、Reading 2 精读</h2><span class="section-note">全文 ${r.words} 词 · 标注 ${keys.size} 个重点词 · 点虚线下划线词看音标、释义与发音</span></div>
+      <div class="topic r2-topic">
+        <div class="topic-head"><span class="topic-no">精读</span><h3>${esc(r.title)}</h3><div class="topics-tags"><span class="tag">${r.paras.length} 段</span><span class="tag">${keys.size} 重点词</span><span class="tag">${r.words} 词</span></div></div>
+        <div class="topic-body">
+          <div class="note"><b>怎么用</b><p>除最基础的虚词（a / the / of / and 等）外全文标注，宁多勿漏：<b>虚线下划线</b>的词都能点，弹出音标、中文释义和 🔊 朗读；每段末尾的 🔊 可朗读整段。词表见文末「本单元精读重点词表」。</p></div>
+          <div class="r2-text">
+            ${r.paras.map((p) => `
+              ${p.h ? `<h4 class="r2-sub">${esc(p.h)}</h4>` : ''}
+              <p class="r2-p"><span class="r2-n" aria-hidden="true">${p.n}</span>${r2Annotate(p.text)}<button type="button" class="r2-say r2-say-p" data-say-para="${esc(r.no)}:${p.n}" title="朗读本段" aria-label="朗读第 ${p.n} 段">🔊</button></p>`).join('')}
+          </div>
+          <details class="r2-list-wrap">
+            <summary>本单元精读重点词表（${keys.size} 词，点词看音标、听发音）</summary>
+            <div class="r2-list">${wordList}</div>
+          </details>
+        </div>
       </div>`;
   }
 
@@ -287,8 +425,10 @@
           <div class="topic-body"><p>${esc(r.zh || '')}</p></div>
         </div>`).join('')}
 
+      ${renderR2Section(u)}
+
       ${u.translation ? `
-      <div class="section-head"><h2>四、汉译英段落</h2><span class="section-note">考试翻译题源 · 不给提示词</span></div>
+      <div class="section-head"><h2>五、汉译英段落</h2><span class="section-note">考试翻译题源 · 不给提示词</span></div>
       <div class="topic">
         <div class="topic-head"><span class="topic-no">译</span><h3>${esc(u.translation.title || 'Translating technical materials')}</h3></div>
         <div class="topic-body">
@@ -302,7 +442,7 @@
       </div>` : ''}
 
       ${u.writing ? `
-      <div class="section-head"><h2>五、写作话题</h2></div>
+      <div class="section-head"><h2>六、写作话题</h2></div>
       <div class="topic"><div class="topic-body">
         <p><b>话题：</b>${esc(u.writing.topic)}</p>
         ${(u.writing.frame || []).length ? `<p><b>写作提纲：</b></p><ul>${u.writing.frame.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -635,6 +775,17 @@
       (u.vocab || []).forEach((v) => searchIndex.push({ kind: '词汇', title: v.w, sub: (v.pos ? v.pos + ' · ' : '') + (v.zh || ''), text: v.w + ' ' + (v.zh || ''), href: '#u-' + u.id, where: 'Unit ' + u.no + ' ' + (u.titleZh || u.title) }));
       (u.phrases || []).forEach((p) => searchIndex.push({ kind: '短语', title: p.en, sub: p.zh || '', text: p.en + ' ' + (p.zh || ''), href: '#u-' + u.id, where: 'Unit ' + u.no + ' ' + (u.titleZh || u.title) }));
       if (u.translation) searchIndex.push({ kind: '翻译', title: '汉译英 · ' + (u.translation.title || u.title), sub: (u.translation.zh || '').slice(0, 40) + '…', text: (u.translation.zh || '') + ' ' + (u.translation.en || ''), href: '#u-' + u.id, where: 'Unit ' + u.no });
+      const r = R2.find((x) => Number(x.no) === Number(u.no));
+      if (r) {
+        const seen = new Set();
+        r.paras.forEach((p) => (p.text.match(R2_TOKEN) || []).forEach((t) => {
+          const k = r2Key(t);
+          if (!seen.has(k) && GLOSS[k]) {
+            seen.add(k);
+            searchIndex.push({ kind: '精读词', title: k, sub: (GLOSS[k][0] ? '/' + GLOSS[k][0] + '/ ' : '') + GLOSS[k][1], text: k + ' ' + GLOSS[k][1], href: '#u-' + u.id, where: 'Unit ' + u.no + ' 精读' });
+          }
+        }));
+      }
     });
     (EXAM.sections || []).forEach((s) => searchIndex.push({ kind: '题型', title: s.name, sub: s.score + ' 分 · ' + s.minutes + ' 分钟 · ' + s.scope, text: s.name + ' ' + s.en + ' ' + s.detail + ' ' + (s.tips || []).join(' '), href: '#exam', where: '题型攻略' }));
   }
@@ -667,6 +818,7 @@
     $$('.tabs a').forEach((a) => a.classList.toggle('is-active', a.dataset.tab === name));
   }
   function route() {
+    closeR2Pop();
     const hash = (location.hash || '#home').slice(1);
     const [head, arg] = hash.split('/');
     const sidebar = $('#sidebar');
@@ -688,14 +840,29 @@
     if (t.closest('.search-open')) openSearch();
     if (t.closest('#search-close')) closeSearch();
     if (t.closest('#menu-toggle')) { const s = $('#sidebar'); if (s) { s.classList.toggle('is-open'); const b = $('#menu-toggle'); if (b) b.setAttribute('aria-expanded', String(s.classList.contains('is-open'))); } }
+    const sayBtn = t.closest('.r2-say');
+    if (sayBtn) {
+      e.preventDefault();
+      if (sayBtn.dataset.say) { speakEn(sayBtn.dataset.say, 0.9); return; }
+      if (sayBtn.dataset.sayPara) { const parts = sayBtn.dataset.sayPara.split(':'); speakPara(parts[0], parts[1]); return; }
+    }
+    const wBtn = t.closest('.r2w, .r2-list-item');
+    if (wBtn) { e.preventDefault(); openR2Pop(wBtn); return; }
+    if (t.closest('.r2-pop-close')) { closeR2Pop(); return; }
+    if (r2Pop && !r2Pop.hidden && !t.closest('.r2-pop')) closeR2Pop();
   });
+  window.addEventListener('scroll', () => closeR2Pop(), true);
+  window.addEventListener('resize', () => closeR2Pop());
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => { r2VoicePicked = true; };
+  }
   document.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'search-query') runSearch(e.target.value);
   });
   document.addEventListener('keydown', (e) => {
     const dlg = $('#search-dialog');
     if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || ''))) { e.preventDefault(); openSearch(); return; }
-    if (e.key === 'Escape') { if (dlg && dlg.hasAttribute('open')) closeSearch(); return; }
+    if (e.key === 'Escape') { if (r2Pop && !r2Pop.hidden) closeR2Pop(); if (dlg && dlg.hasAttribute('open')) closeSearch(); return; }
     if (location.hash === '#quiz' && quiz) {
       const q = quiz.items[quiz.i];
       if (!quiz.answered && q && q.type !== 'fill') {
