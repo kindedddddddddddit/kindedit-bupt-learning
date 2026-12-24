@@ -7,43 +7,53 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "From bionic law enforcers to mechanical warriors, the movie industry has produced a pantheon of memorable cyborgs. These hybrids fascinate us for the same reason: They blur the lines between humans and robots in ways that have never happened in our history – but just might be part of our future."
+    "text": "From bionic law enforcers to mechanical warriors, the movie industry has produced a pantheon of memorable cyborgs. These hybrids fascinate us for the same reason: They blur the lines between humans and robots in ways that have never happened in our history – but just might be part of our future.",
+    "zh": "从仿生执法者到机械战士，电影业塑造了一大批令人难忘的赛博格（半人半机器人）。这些混合体之所以令我们着迷，原因如出一辙：它们以我们历史上从未有过、却完全可能成为我们未来一部分的方式，模糊了人类与机器人之间的界限。"
    },
    {
     "n": 2,
-    "text": "Fully functional cyborgs are still quite a way off, but scientists are pioneering a new way to combine humans and machines. A Japanese team has designed a robotic finger that's covered with living skin grown from actual human skin cells. The process gives the robotic appendage an extremely lifelike look, not least because the skin can move and flex naturally as the three-joint digit does. To the touch, the skin also feels far more like human skin than silicone robot skins do, and can even heal when cut or split."
+    "text": "Fully functional cyborgs are still quite a way off, but scientists are pioneering a new way to combine humans and machines. A Japanese team has designed a robotic finger that's covered with living skin grown from actual human skin cells. The process gives the robotic appendage an extremely lifelike look, not least because the skin can move and flex naturally as the three-joint digit does. To the touch, the skin also feels far more like human skin than silicone robot skins do, and can even heal when cut or split.",
+    "zh": "功能完备的赛博格距离我们仍相当遥远，但科学家们正在开创一种将人与机器结合起来的新途径。日本一个团队设计了一根机器人手指，其表面覆盖着由真实人类皮肤细胞培育出的活体皮肤。这一工艺让这只机械附肢看起来极为逼真，尤其是因为皮肤能随着这根三关节手指的运动而自然地移动和弯曲。触感上，这种皮肤也比硅胶机器人皮肤更像人的皮肤，甚至在割伤或裂开后还能愈合。"
    },
    {
     "n": 3,
-    "text": "To create the lifelike appendage, the team employed a two-part process. They first prepared a mixed solution of collagen and human dermal fibroblasts, the two main components in our skin's connective tissues. The finger was submerged in this solution, and while being cultured in an incubator for around three days, this artificial \"dermis\" adhered to the digit as the tissues naturally shrank to produce a solid, close-fitting coating over the finger. This coating served as a foundation for the molding and application of a second coat, an \"epidermis.\" To form the \"epidermal layer,\" a second solution containing human keratinocytes was prepared and carefully poured onto the finger, and then left to be cultured for two weeks to produce the finished product."
+    "text": "To create the lifelike appendage, the team employed a two-part process. They first prepared a mixed solution of collagen and human dermal fibroblasts, the two main components in our skin's connective tissues. The finger was submerged in this solution, and while being cultured in an incubator for around three days, this artificial \"dermis\" adhered to the digit as the tissues naturally shrank to produce a solid, close-fitting coating over the finger. This coating served as a foundation for the molding and application of a second coat, an \"epidermis.\" To form the \"epidermal layer,\" a second solution containing human keratinocytes was prepared and carefully poured onto the finger, and then left to be cultured for two weeks to produce the finished product.",
+    "zh": "为制造这只逼真的附肢，团队采用了两步工艺。他们首先配制了胶原蛋白与人类真皮成纤维细胞的混合溶液——这两者是皮肤结缔组织中的两种主要成分。手指被浸入该溶液，在培养箱中培养约三天期间，这层人造“真皮”附着在手指上，同时组织自然收缩，在手指表面形成一层坚固、紧贴的包覆层。这层包覆层又作为基底，用于塑形并施加第二层——“表皮”。为形成“表皮层”，他们配制了含有人类角质形成细胞的第二种溶液，小心地浇在手指上，然后培养两周，得到成品。"
    },
    {
     "n": 4,
-    "text": "This innovative approach addresses a key limitation of existing methods for creating artificial skin. While other methods, such as creating sheets of living human skin, face challenges in conforming to the unique shape of human anatomy, this approach achieves a form fit more easily. The finger, moved by an electric motor, is only one small part of the human anatomy, but its movements do represent a way to explore how the skin can cover moving parts in a lifelike way."
+    "text": "This innovative approach addresses a key limitation of existing methods for creating artificial skin. While other methods, such as creating sheets of living human skin, face challenges in conforming to the unique shape of human anatomy, this approach achieves a form fit more easily. The finger, moved by an electric motor, is only one small part of the human anatomy, but its movements do represent a way to explore how the skin can cover moving parts in a lifelike way.",
+    "zh": "这一创新方法解决了现有人造皮肤制造方法的一个关键局限。诸如培育活体人皮肤片之类的其他方法，在贴合人体解剖结构独特形状方面面临挑战，而这种方法更容易实现形状上的贴合。这根由电动机驱动的手指只是人体解剖结构中很小的一部分，但它的运动确实代表了一种探索途径：如何让皮肤以逼真的方式覆盖运动部件。"
    },
    {
     "n": 5,
-    "text": "Of course, appearance isn't everything. Humans don't just look at one another's skin – they touch it, too, and the living skin provides a much more natural feel than silicone. But to enable robots to interact more naturally and safely in our everyday human environment, it's not enough for their skin to feel natural to us – the robots must also have their own sense of touch. Scientists have tried various electronic sensors and other methods to create a sense of touch in robots. For example, researchers in China have developed an electronic skin that enables robots to navigate their surroundings through touch when visibility is limited. In the case of the finger experiment, the team plans to explore reproducing a natural nerve system to instill a sense of touch in the skin."
+    "text": "Of course, appearance isn't everything. Humans don't just look at one another's skin – they touch it, too, and the living skin provides a much more natural feel than silicone. But to enable robots to interact more naturally and safely in our everyday human environment, it's not enough for their skin to feel natural to us – the robots must also have their own sense of touch. Scientists have tried various electronic sensors and other methods to create a sense of touch in robots. For example, researchers in China have developed an electronic skin that enables robots to navigate their surroundings through touch when visibility is limited. In the case of the finger experiment, the team plans to explore reproducing a natural nerve system to instill a sense of touch in the skin.",
+    "zh": "当然，外观并非一切。人类不只用眼睛看彼此的皮肤，也会用手触摸；而活体皮肤带来的触感比硅胶自然得多。但要让机器人在我们的日常人类环境中更自然、更安全地互动，仅让它们的皮肤摸起来自然还不够——机器人还必须有自己的触觉。科学家们已尝试用各种电子传感器及其他方法为机器人制造触觉。例如，中国的研究人员开发出一种电子皮肤，使机器人在能见度有限时也能靠触觉在周围环境中导航。在这项手指实验中，团队计划进一步探索复制天然神经系统，以便让皮肤具备触觉。"
    },
    {
     "n": 6,
-    "text": "But how humanlike do we really want robots to be? Answers vary. A study from the Georgia Institute of Technology found that most college-aged adults preferred their robots to look like robots, while older adults preferred those with more human faces. A given robot's role is also a factor. For example, most individuals in the study preferred housecleaning robots to look more like machines, while those communicating with us and performing \"smart\" tasks, like giving information, were preferred to look more like us."
+    "text": "But how humanlike do we really want robots to be? Answers vary. A study from the Georgia Institute of Technology found that most college-aged adults preferred their robots to look like robots, while older adults preferred those with more human faces. A given robot's role is also a factor. For example, most individuals in the study preferred housecleaning robots to look more like machines, while those communicating with us and performing \"smart\" tasks, like giving information, were preferred to look more like us.",
+    "zh": "可是，我们究竟希望机器人有多像人？答案因人而异。佐治亚理工学院的一项研究发现，大多数大学生年龄段的成年人更喜欢机器人看起来像机器人，而年长者则更偏爱面孔更像人的机器人。特定机器人的角色也是一个因素。例如，研究中大多数人希望扫地机器人看起来更像机器，而与我们交流、执行“智能”任务（如提供信息）的机器人，则被希望看起来更像我们自己。"
    },
    {
     "n": 7,
-    "text": "Increasingly, we'll be interacting meaningfully with social robots in our daily lives. Neuroscience studies have found our empathy for them, when they are treated harshly, isn't yet at the same level as what we feel for other humans. We view robots as less than human, so making them more humanlike may strengthen our relationships. That might be useful, as robots are increasingly socially tasked with things like caregiving or dispensing important information and advice."
+    "text": "Increasingly, we'll be interacting meaningfully with social robots in our daily lives. Neuroscience studies have found our empathy for them, when they are treated harshly, isn't yet at the same level as what we feel for other humans. We view robots as less than human, so making them more humanlike may strengthen our relationships. That might be useful, as robots are increasingly socially tasked with things like caregiving or dispensing important information and advice.",
+    "zh": "在日常生活中，我们会越来越多地与社交机器人进行有意义的互动。神经科学研究发现，当机器人受到粗暴对待时，我们对它们的共情尚未达到我们对其他人类所怀有的程度。我们视机器人为低于人类的存在，因此让它们更像人或许能强化我们与它们的关系。这也许有用，因为机器人正越来越多地承担照护、提供重要信息与建议等社会性任务。"
    },
    {
     "n": 8,
-    "text": "Yet, some researchers describe our evolving relationships with social robots that look increasingly like us as a paradox. On the one hand, humans want social robots to be human enough in appearance and behavior to fulfill our relationship needs. On the other hand, robots that are \"too human\" can threaten our sense of human identity and uniqueness – a fear that might be fueled by cognitive systems that aren't accustomed to confusing, blurred boundaries between humans and machines."
+    "text": "Yet, some researchers describe our evolving relationships with social robots that look increasingly like us as a paradox. On the one hand, humans want social robots to be human enough in appearance and behavior to fulfill our relationship needs. On the other hand, robots that are \"too human\" can threaten our sense of human identity and uniqueness – a fear that might be fueled by cognitive systems that aren't accustomed to confusing, blurred boundaries between humans and machines.",
+    "zh": "然而，一些研究者把我们与外表越来越像我们的社交机器人之间不断演变的关系描述为一个悖论。一方面，人类希望社交机器人在外表和行为上足够像人，以满足我们的关系需求；另一方面，“过于像人”的机器人可能威胁到我们对人类身份与独特性的感知——这种恐惧或许源于我们的认知系统尚不习惯人与机器之间令人困惑、模糊不清的界限。"
    },
    {
     "n": 9,
-    "text": "\"If you have machines that are too similar to us, you start to have this blurring of human identity, and people can be threatened by that,\" one researcher says. \"If they are as human as I am, then what does it mean to be human?\""
+    "text": "\"If you have machines that are too similar to us, you start to have this blurring of human identity, and people can be threatened by that,\" one researcher says. \"If they are as human as I am, then what does it mean to be human?\"",
+    "zh": "一位研究者说：“如果机器与我们过于相似，人的身份认同就开始变得模糊，人们会因此感到受威胁。”“如果它们和我一样是人，那么做人又意味着什么？”"
    },
    {
     "n": 10,
-    "text": "Another question may lie near the core of such doubt, \"Can we ever really trust robots?\" Right now, some individuals remain very wary, perhaps in part because of the portrayals of robots in some movies. Our relationships with robots and our attitudes toward them will continue to evolve, for better or worse, as humans have more and more experiences with intelligent machines. In that way, the robots we produce will really shape our attitudes toward them."
+    "text": "Another question may lie near the core of such doubt, \"Can we ever really trust robots?\" Right now, some individuals remain very wary, perhaps in part because of the portrayals of robots in some movies. Our relationships with robots and our attitudes toward them will continue to evolve, for better or worse, as humans have more and more experiences with intelligent machines. In that way, the robots we produce will really shape our attitudes toward them.",
+    "zh": "另一个问题或许正处在这种疑虑的核心：“我们究竟能真正信任机器人吗？”目前，有些人仍非常警惕，部分原因或许在于某些电影对机器人的刻画。随着人类与智能机器的接触越来越多，我们与机器人的关系以及对它们的态度会继续演变，无论变好还是变坏。从这个意义上说，我们制造出的机器人将实实在在地塑造我们对它们的态度。"
    }
   ],
   "words": 827
@@ -54,59 +64,73 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "The battery pack of an electric vehicle (EV) is a feat of intricate engineering. Some battery packs have thousands of cylindrical cells with components sourced from around the world. These cells transform lithium and electrons into enough energy to propel the car hundreds of kilometers, again and again, without tailpipe emissions. But when the battery comes to the end of its life, its green benefits fade. If it ends up in a landfill, its cells can release problematic toxins, including heavy metals. Recycling the battery can also be a hazardous business, warns some materials scientists. Cutting too deep into a cell or in the wrong place can make it short-circuit, combust, and release toxic fumes."
+    "text": "The battery pack of an electric vehicle (EV) is a feat of intricate engineering. Some battery packs have thousands of cylindrical cells with components sourced from around the world. These cells transform lithium and electrons into enough energy to propel the car hundreds of kilometers, again and again, without tailpipe emissions. But when the battery comes to the end of its life, its green benefits fade. If it ends up in a landfill, its cells can release problematic toxins, including heavy metals. Recycling the battery can also be a hazardous business, warns some materials scientists. Cutting too deep into a cell or in the wrong place can make it short-circuit, combust, and release toxic fumes.",
+    "zh": "电动汽车（EV）的电池包是一项精密工程的杰作。有些电池包包含数千个圆柱形电芯，其零部件来自世界各地。这些电芯把锂和电子转化为足够的能量，让汽车一次又一次地行驶数百公里，且不产生尾气排放。但当电池寿命终结时，它的环保优势便随之褪色。如果最终被送入垃圾填埋场，其电芯可能释放包括重金属在内的有害毒素。一些材料科学家警告说，回收电池也可能是一项危险的工作：切得太深或切错位置，都可能使电芯短路、燃烧并释放有毒气体。"
    },
    {
     "n": 2,
-    "text": "That's just one of the many challenges confronting researchers who are trying to tackle an emerging problem: how to recycle the millions of batteries that manufacturers expect to produce over the next few decades."
+    "text": "That's just one of the many challenges confronting researchers who are trying to tackle an emerging problem: how to recycle the millions of batteries that manufacturers expect to produce over the next few decades.",
+    "zh": "这不过是研究人员面临的众多挑战之一，他们正试图解决一个日益凸显的问题：如何回收制造商预计在未来几十年内生产出的数以百万计的电池。"
    },
    {
     "n": 3,
-    "text": "That wasn't much of a problem when EVs were rare. But now the technology is taking off. Several carmakers have said they plan to phase out combustion engines within a few decades, and industry analysts predict about 380 million EVs will be on the road by 2030, up from just 11 million in 2020."
+    "text": "That wasn't much of a problem when EVs were rare. But now the technology is taking off. Several carmakers have said they plan to phase out combustion engines within a few decades, and industry analysts predict about 380 million EVs will be on the road by 2030, up from just 11 million in 2020.",
+    "zh": "在电动汽车还很稀少的年代，这算不上什么大问题。但如今这项技术正在腾飞。几家汽车制造商已表示计划在几十年内逐步淘汰内燃机，行业分析师预测，到 2030 年路上行驶的电动汽车将达到约 3.8 亿辆，而 2020 年仅为 1100 万辆。"
    },
    {
     "n": 4,
-    "text": "Governments are inching toward requiring some level of recycling. In 2018, China imposed new rules aimed at promoting the reuse of EV battery components. The European Union implemented its requirements in 2022. In the United States, the federal government has yet to advance recycling mandates, but several states are exploring setting their own rules."
+    "text": "Governments are inching toward requiring some level of recycling. In 2018, China imposed new rules aimed at promoting the reuse of EV battery components. The European Union implemented its requirements in 2022. In the United States, the federal government has yet to advance recycling mandates, but several states are exploring setting their own rules.",
+    "zh": "各国政府正缓慢推进对一定程度的回收提出要求。2018 年，中国出台了旨在促进电动汽车电池部件再利用的新规。欧盟于 2022 年实施了相关要求。在美国，联邦政府尚未推进回收强制令，但有几个州正在探索制定自己的规则。"
    },
    {
     "n": 5,
-    "text": "Complying won't be easy. Batteries differ widely in chemistry and construction, which makes it difficult to create efficient recycling systems. And the cells are often held together with tough glues that make them difficult to take apart. That has contributed to an economic obstacle: It's often cheaper for battery makers to buy freshly mined metals than to use recycled materials."
+    "text": "Complying won't be easy. Batteries differ widely in chemistry and construction, which makes it difficult to create efficient recycling systems. And the cells are often held together with tough glues that make them difficult to take apart. That has contributed to an economic obstacle: It's often cheaper for battery makers to buy freshly mined metals than to use recycled materials.",
+    "zh": "达标并非易事。电池在化学体系和结构上差异很大，这使得建立高效的回收体系十分困难。而且电芯通常由强力胶粘合在一起，难以拆解。这也造成了一个经济障碍：对电池制造商来说，购买新开采的金属往往比使用回收材料更便宜。"
    },
    {
     "n": 6,
-    "text": "EV batteries are constructed a bit like nested dolls. Typically, a main pack holds several modules, each of which is constructed from numerous smaller cells. Inside each cell, lithium atoms move through an electrolyte between a graphite anode and a cathode sheet composed of a metal oxide. Batteries are usually defined by the metals in the cathode. There are three main types: lithium-nickel-cobalt-aluminum, lithium-iron-phosphate, and lithium-nickel-manganese-cobalt."
+    "text": "EV batteries are constructed a bit like nested dolls. Typically, a main pack holds several modules, each of which is constructed from numerous smaller cells. Inside each cell, lithium atoms move through an electrolyte between a graphite anode and a cathode sheet composed of a metal oxide. Batteries are usually defined by the metals in the cathode. There are three main types: lithium-nickel-cobalt-aluminum, lithium-iron-phosphate, and lithium-nickel-manganese-cobalt.",
+    "zh": "电动汽车电池的构造有点像套娃。通常，一个主电池包内含若干个模组，每个模组又由许多更小的电芯构成。在每个电芯内部，锂原子在电解液中穿行于石墨负极与由金属氧化物构成的正极片之间。电池通常按正极中的金属来分类，主要有三种类型：锂镍钴铝、磷酸铁锂，以及锂镍锰钴。"
    },
    {
     "n": 7,
-    "text": "Now, recyclers primarily target metals in the cathode, such as cobalt and nickel, that fetch high prices. But because of the small quantities, the metals are like needles in a haystack – hard to find and recover."
+    "text": "Now, recyclers primarily target metals in the cathode, such as cobalt and nickel, that fetch high prices. But because of the small quantities, the metals are like needles in a haystack – hard to find and recover.",
+    "zh": "目前，回收商主要瞄准正极中那些价格高昂的金属，如钴和镍。但由于含量很少，这些金属犹如大海捞针——既难找到，也难回收。"
    },
    {
     "n": 8,
-    "text": "To extract those needles, recyclers rely on two techniques, known as pyrometallurgy and hydrometallurgy. Each has advantages and disadvantages. Pyrometallurgy, for example, doesn't require the recycler to know the battery's design or composition, or even whether it is completely discharged, but it is energy-intensive. Hydrometallurgy can extract materials not easily obtained through burning, but it can involve chemicals that pose health risks. Both processes produce extensive waste and emit greenhouse gases, studies have found."
+    "text": "To extract those needles, recyclers rely on two techniques, known as pyrometallurgy and hydrometallurgy. Each has advantages and disadvantages. Pyrometallurgy, for example, doesn't require the recycler to know the battery's design or composition, or even whether it is completely discharged, but it is energy-intensive. Hydrometallurgy can extract materials not easily obtained through burning, but it can involve chemicals that pose health risks. Both processes produce extensive waste and emit greenhouse gases, studies have found.",
+    "zh": "为了捞出这些“针”，回收商依靠两种技术：火法冶金和湿法冶金。两者各有优劣。例如，火法冶金不需要回收商了解电池的设计或成分，甚至不必知道电池是否已完全放电，但它能耗很高。湿法冶金可以提取那些难以通过燃烧获得的材料，但可能用到危害健康的化学品。研究发现，这两种工艺都会产生大量废弃物并排放温室气体。"
    },
    {
     "n": 9,
-    "text": "The ideal approach is direct recycling, which would keep the cathode mixture intact. That's attractive to battery makers because cathodes recycled this way wouldn't require heavy processing. So far, direct recycling experiments have only focused on single cells and produced tiny yields of cathode powders. But some researchers have built economic models showing the technique could, if scaled up under the right conditions, be viable in the future."
+    "text": "The ideal approach is direct recycling, which would keep the cathode mixture intact. That's attractive to battery makers because cathodes recycled this way wouldn't require heavy processing. So far, direct recycling experiments have only focused on single cells and produced tiny yields of cathode powders. But some researchers have built economic models showing the technique could, if scaled up under the right conditions, be viable in the future.",
+    "zh": "理想的方式是直接回收，即保持正极混合物完整不变。这对电池制造商很有吸引力，因为这样回收的正极无需繁重的再加工。迄今为止，直接回收实验只针对单个电芯，产出的正极粉末也微乎其微。但一些研究者已建立经济模型，表明该技术在合适条件下扩大规模后，未来是可行的。"
    },
    {
     "n": 10,
-    "text": "To realize direct recycling, however, battery makers, recyclers, and researchers need to sort out a host of issues. One is making sure manufacturers label their batteries, so recyclers know what kind of chemistry they are dealing with – and whether the cathode metals have any value. Given the rapidly changing battery market, as noted by some researchers, cathodes manufactured today might not be able to find a future buyer. Recyclers would be \"recovering a dinosaur. No one will want the product.\""
+    "text": "To realize direct recycling, however, battery makers, recyclers, and researchers need to sort out a host of issues. One is making sure manufacturers label their batteries, so recyclers know what kind of chemistry they are dealing with – and whether the cathode metals have any value. Given the rapidly changing battery market, as noted by some researchers, cathodes manufactured today might not be able to find a future buyer. Recyclers would be \"recovering a dinosaur. No one will want the product.\"",
+    "zh": "然而，要实现直接回收，电池制造商、回收商和研究人员需要解决一系列问题。其中之一是确保制造商给电池贴上标签，让回收商知道面对的是哪种化学体系——以及正极金属是否还有价值。正如一些研究者所指出的，鉴于电池市场变化迅速，今天生产的正极材料将来可能找不到买家。回收商届时“回收的将是恐龙，没人会想要这种产品”。"
    },
    {
     "n": 11,
-    "text": "Another challenge is efficiently cracking open EV batteries. Some battery modules can take hours to dismantle. And some batteries' cells are unique not only for their cylindrical shape, but also for the almost indestructible polyurethane cement that holds them together. Engineers might be able to build robots that could speed battery disassembly, but sticky issues remain even after you get inside the cell, researchers note. That's because more glues are used to hold the anodes, cathodes, and other components in place. One solvent that recyclers use to dissolve cathode binders is so toxic that the European Union has introduced restrictions on its use."
+    "text": "Another challenge is efficiently cracking open EV batteries. Some battery modules can take hours to dismantle. And some batteries' cells are unique not only for their cylindrical shape, but also for the almost indestructible polyurethane cement that holds them together. Engineers might be able to build robots that could speed battery disassembly, but sticky issues remain even after you get inside the cell, researchers note. That's because more glues are used to hold the anodes, cathodes, and other components in place. One solvent that recyclers use to dissolve cathode binders is so toxic that the European Union has introduced restrictions on its use.",
+    "zh": "另一个挑战是高效地拆开电动汽车电池。有些电池模组拆解起来要花上几个小时。有些电池的电芯不仅圆柱外形独特，把它们固定在一起的那种几乎坚不可摧的聚氨酯胶水也独树一帜。工程师或许能造出机器人来加快电池拆解，但研究人员指出，即便进入电芯内部，棘手问题依然存在，因为还需要更多胶水来固定负极、正极和其他部件。回收商用来溶解正极粘结剂的一种溶剂毒性极强，欧盟已对其使用出台了限制。"
    },
    {
     "n": 12,
-    "text": "To ease the process, researchers are urging EV and battery makers to start designing their products with recycling in mind. As an example, they point to the Blade Battery, a lithium-iron-phosphate battery made by a Chinese EV maker. Its pack does away with the module components, instead storing flat cells directly inside. The cells can be removed easily by hand, without fighting with wires and glues. The Blade Battery emerged after China, in 2018, began to make EV manufacturers responsible for ensuring that batteries are recycled. China now recycles more lithium-ion batteries than the rest of the world combined."
+    "text": "To ease the process, researchers are urging EV and battery makers to start designing their products with recycling in mind. As an example, they point to the Blade Battery, a lithium-iron-phosphate battery made by a Chinese EV maker. Its pack does away with the module components, instead storing flat cells directly inside. The cells can be removed easily by hand, without fighting with wires and glues. The Blade Battery emerged after China, in 2018, began to make EV manufacturers responsible for ensuring that batteries are recycled. China now recycles more lithium-ion batteries than the rest of the world combined.",
+    "zh": "为简化这一过程，研究人员正敦促电动汽车和电池制造商在设计产品之初就把回收纳入考量。他们举的例子是刀片电池——由中国一家电动汽车制造商生产的磷酸铁锂电池。其电池包取消了模组部件，而是把扁平电芯直接布置在内。电芯用手就能轻松取出，无需与线束和胶水纠缠。刀片电池诞生于 2018 年中国开始要求电动汽车制造商负责确保电池回收之后。如今，中国回收的锂离子电池比世界其他地区加起来还多。"
    },
    {
     "n": 13,
-    "text": "Recycling researchers say effective battery recycling will require more than just technological advances. The high cost of transporting combustible items over long distances or across borders can discourage recycling. As a result, placing recycling centers in the right places could have a massive impact."
+    "text": "Recycling researchers say effective battery recycling will require more than just technological advances. The high cost of transporting combustible items over long distances or across borders can discourage recycling. As a result, placing recycling centers in the right places could have a massive impact.",
+    "zh": "回收领域的研究者表示，有效的电池回收不仅需要技术进步。长距离或跨境运输易燃物品的高昂成本会抑制回收。因此，把回收中心设在合适的位置可能产生巨大的影响。"
    },
    {
     "n": 14,
-    "text": "There's little time to waste, says one researcher. \"What you don't want is 10 years' worth of production of a cell that is absolutely impossible to pull apart,\" he says. \"It's not happening yet – but people are worried it might happen.\""
+    "text": "There's little time to waste, says one researcher. \"What you don't want is 10 years' worth of production of a cell that is absolutely impossible to pull apart,\" he says. \"It's not happening yet – but people are worried it might happen.\"",
+    "zh": "一位研究者说，时间紧迫，不容浪费。“你最不希望看到的，是某种完全无法拆解的电芯已经生产了 10 年之久，”他说，“这种情况目前还没发生——但人们担心它可能会发生。”"
    }
   ],
   "words": 928
@@ -117,59 +141,73 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "Glistening in the dry expanses of the Nevada desert is an unusual kind of power plant that harnesses energy not from the sun or wind, but from the earth itself."
+    "text": "Glistening in the dry expanses of the Nevada desert is an unusual kind of power plant that harnesses energy not from the sun or wind, but from the earth itself.",
+    "zh": "在内华达沙漠干旱辽阔的荒原上，一座不同寻常的发电厂闪闪发亮——它利用的不是太阳能或风能，而是来自地球本身的能量。"
    },
    {
     "n": 2,
-    "text": "The geothermal project, known as Project Red, pumps water thousands of feet into the ground, down where rocks are hot enough to roast a turkey. Around the clock, the structure sucks the heated water back up; it is then used to power generators. Since November 2024, this carbon-free, earth-borne power has been flowing onto a local grid in Nevada."
+    "text": "The geothermal project, known as Project Red, pumps water thousands of feet into the ground, down where rocks are hot enough to roast a turkey. Around the clock, the structure sucks the heated water back up; it is then used to power generators. Since November 2024, this carbon-free, earth-borne power has been flowing onto a local grid in Nevada.",
+    "zh": "这个名为“红色项目”（Project Red）的地热项目把水注入地下数千英尺深处，那里的岩石热得足以烤熟一只火鸡。该设施昼夜不停地把加热后的水抽回地面，再用来驱动发电机。自 2024 年 11 月起，这种无碳的、来自地球的电力一直在向内华达州当地电网输送。"
    },
    {
     "n": 3,
-    "text": "Geothermal energy, though continuously radiating from the earth's super-hot core, has long been a relatively niche source of electricity, largely limited to volcanic regions. But geothermal enthusiasts dream of sourcing the earth's power in places without such specific geological conditions – like Project Red's Nevada site."
+    "text": "Geothermal energy, though continuously radiating from the earth's super-hot core, has long been a relatively niche source of electricity, largely limited to volcanic regions. But geothermal enthusiasts dream of sourcing the earth's power in places without such specific geological conditions – like Project Red's Nevada site.",
+    "zh": "地热能虽然不断从地球超高温的地核向外辐射，却长期以来一直是一种相对小众的电力来源，主要局限于火山地区。但地热爱好者梦想着在没有这种特定地质条件的地方也能获取地球的能量——比如“红色项目”所在的内华达厂址。"
    },
    {
     "n": 4,
-    "text": "Such next-generation geothermal systems have been in the works for decades, but they've proven expensive and technologically difficult, and have sometimes even triggered earthquakes. Some experts hope that newer efforts like Project Red may now, finally, signal a turning point, by leveraging techniques that were developed in oil and gas extraction to improve reliability and cost efficiency."
+    "text": "Such next-generation geothermal systems have been in the works for decades, but they've proven expensive and technologically difficult, and have sometimes even triggered earthquakes. Some experts hope that newer efforts like Project Red may now, finally, signal a turning point, by leveraging techniques that were developed in oil and gas extraction to improve reliability and cost efficiency.",
+    "zh": "这类下一代地热系统的研发已持续数十年，但事实证明它们造价高昂、技术难度大，有时甚至引发地震。一些专家希望，“红色项目”这类较新的尝试如今终于可能标志着一个转折点，因为它们借用了石油和天然气开采中发展起来的技术，以提高可靠性和成本效益。"
    },
    {
     "n": 5,
-    "text": "The advances have garnered hopes that with enough time and money, geothermal power – which currently generates less than 1% of the world's electricity – could become a mainstream clean energy source. Some posit that geothermal energy could be a valuable tool in transitioning out of fossil fuels and reducing greenhouse gas emissions. For instance, […] year, China's Yangyi geothermal power station can help cut 420,000 tonnes of carbon dioxide emissions and save 116,000 tonnes of standard coal. Moreover, geothermal energy can provide a continuous backup […] intermittent clean energy sources like solar and wind."
+    "text": "The advances have garnered hopes that with enough time and money, geothermal power – which currently generates less than 1% of the world's electricity – could become a mainstream clean energy source. Some posit that geothermal energy could be a valuable tool in transitioning out of fossil fuels and reducing greenhouse gas emissions. For instance, […] year, China's Yangyi geothermal power station can help cut 420,000 tonnes of carbon dioxide emissions and save 116,000 tonnes of standard coal. Moreover, geothermal energy can provide a continuous backup […] intermittent clean energy sources like solar and wind.",
+    "zh": "这些进展让人们燃起希望：只要有足够的时间和资金，地热发电——目前仅占全球发电量的不到 1%——有望成为主流的清洁能源。一些人认为，地热能可以成为摆脱化石燃料、减少温室气体排放的宝贵工具。例如，[…]年，中国羊易地热电站可帮助减少 42 万吨二氧化碳排放，节约 11.6 万吨标准煤。此外，地热能可以为太阳能和风能等间歇性清洁能源提供持续的备用[…]。"
    },
    {
     "n": 6,
-    "text": "Geothermal energy works best with two things: heat, plus rocks that are permeable enough to carry water. In places where molten rock sizzles close to the surface, water will seep through porous volcanic rocks, wa[…] up, and bubble upward as hot water, steam, or both. If the water or steam is hot enough – ideally at least around 300 degrees Fahrenheit – it can be extracted from the ground and used to power generators for electricity."
+    "text": "Geothermal energy works best with two things: heat, plus rocks that are permeable enough to carry water. In places where molten rock sizzles close to the surface, water will seep through porous volcanic rocks, wa[…] up, and bubble upward as hot water, steam, or both. If the water or steam is hot enough – ideally at least around 300 degrees Fahrenheit – it can be extracted from the ground and used to power generators for electricity.",
+    "zh": "地热能要发挥最佳效果需要两样东西：热量，以及透水性足以输导水分的岩石。在熔融岩石靠近地表嘶嘶作响的地方，水会渗过多孔的火山岩，[…]升温，然后以热水、蒸汽或两者兼有的形式向上冒泡涌出。如果水或蒸汽足够热——理想情况下至少达到约 300 华氏度——就可以从地下提取出来驱动发电机发电。"
    },
    {
     "n": 7,
-    "text": "There's a huge amount of heat in the earth, and some natural geothermal resources remain untapped. But much of the geothermal energy is locked inside the rocks that aren't permeable, pushing experts to consider ways of extracting geothermal energy from areas where the energy is much harder to access."
+    "text": "There's a huge amount of heat in the earth, and some natural geothermal resources remain untapped. But much of the geothermal energy is locked inside the rocks that aren't permeable, pushing experts to consider ways of extracting geothermal energy from areas where the energy is much harder to access.",
+    "zh": "地球内部蕴藏着巨大的热量，一些天然地热资源仍未得到开发。但大部分地热能锁在透水性差的岩石里，这促使专家们思考如何从能量更难获取的地区开采地热能。"
    },
    {
     "n": 8,
-    "text": "Tapping that heat requires deep drilling and creating cracks in these […] volcanic, dense rocks to allow water to flow through. Since the 1970s, engineers have been developing enhanced geothermal systems (EGS) that do just that, applying methods similar to hydraulic fracturing – or fracking – used to suck oil and gas out of deep rocks. Water is pumped at high pressure into the injection wells, up to several miles deep, to blast cracks into the rocks. The cracked rocks and water create an underground radiator where water heats before rising to the surface through the extraction wells."
+    "text": "Tapping that heat requires deep drilling and creating cracks in these […] volcanic, dense rocks to allow water to flow through. Since the 1970s, engineers have been developing enhanced geothermal systems (EGS) that do just that, applying methods similar to hydraulic fracturing – or fracking – used to suck oil and gas out of deep rocks. Water is pumped at high pressure into the injection wells, up to several miles deep, to blast cracks into the rocks. The cracked rocks and water create an underground radiator where water heats before rising to the surface through the extraction wells.",
+    "zh": "要开采这种热量，需要深钻，并在这类[…]致密的火山岩中制造裂隙，让水能够流过。自 20 世纪 70 年代以来，工程师们一直在开发增强型地热系统（EGS）来做这件事，其采用的方法类似于水力压裂（fracking）——即从深层岩石中抽取石油和天然气所用的技术。水在高压下被泵入深达数英里的注入井，在岩石中冲压出裂隙。裂开的岩石和水构成一个地下散热器，水在其中受热，然后通过生产井升至地表。"
    },
    {
     "n": 9,
-    "text": "Dozens of such EGS installations have been built in the U.S., Europe, Australia, the Republic of Korea, Japan, etc. – most of them experimental and government-funded – with mixed success. Famously, one EGS plant in the Republic of Korea was abruptly shuttered in 2017 after having probably caused a 5.5 magnitude earthquake; fracking of any kind can add pressure to nearby tectonic faults. Other issues were technological – some plants didn't create enough fractures for good heat exchange, or fractures traveled in the wrong direction and failed to connect the wells."
+    "text": "Dozens of such EGS installations have been built in the U.S., Europe, Australia, the Republic of Korea, Japan, etc. – most of them experimental and government-funded – with mixed success. Famously, one EGS plant in the Republic of Korea was abruptly shuttered in 2017 after having probably caused a 5.5 magnitude earthquake; fracking of any kind can add pressure to nearby tectonic faults. Other issues were technological – some plants didn't create enough fractures for good heat exchange, or fractures traveled in the wrong direction and failed to connect the wells.",
+    "zh": "美国、欧洲、澳大利亚、韩国、日本等地已建成数十座此类 EGS 设施——大多为实验性质、由政府资助——成败参半。著名的一例是，韩国一座 EGS 电站在可能引发 5.5 级地震后于 2017 年突然关停；任何形式的水力压裂都可能给附近的构造断层增加压力。另一些问题则是技术性的——有些电站没有制造出足够的裂隙以实现良好的热交换，或者裂隙延伸方向不对，未能连通各井。"
    },
    {
     "n": 10,
-    "text": "Luckily, solutions exist for both safety and technological problems. There are, in fact, robust protocols for avoiding earthquakes, such as not drilling near active faults. Long-term monitoring of the operating EGS plants in France and Germany has documented only minor tremors, building confidence in the safety of the technology. Importantly, drilling and fracking methodology has improved by leaps and bounds, thanks to the boom in oil and gas extraction from shale rocks that began in the 2010s."
+    "text": "Luckily, solutions exist for both safety and technological problems. There are, in fact, robust protocols for avoiding earthquakes, such as not drilling near active faults. Long-term monitoring of the operating EGS plants in France and Germany has documented only minor tremors, building confidence in the safety of the technology. Importantly, drilling and fracking methodology has improved by leaps and bounds, thanks to the boom in oil and gas extraction from shale rocks that began in the 2010s.",
+    "zh": "幸运的是，安全和技术两方面的问题都有解决办法。事实上，已有成熟的规程来避免地震，比如不在活动断层附近钻井。对法国和德国在运 EGS 电站的长期监测只记录到轻微震颤，这增强了对该技术安全性的信心。更重要的是，得益于 2010 年代兴起的页岩油气开采热潮，钻井和水力压裂方法已取得突飞猛进的进步。"
    },
    {
     "n": 11,
-    "text": "For instance, several techniques from the shale industry have been applied to Project Red. Engineers drilled almost 8,000 feet downward into the Nevada rocks, where the temperatures reached nearly 380 degrees Fahrenheit, and then, at the bottom, drilled another 3,250-foot horizontal well to expand the area of hot rocks that the system could touch – a technique used in oil and gas extraction in order to maximize yield. The company also fractured the surrounding rocks at several sites along the horizontal well to create a more extensive web of cracks for water to trickle through. Technologically speaking, compared to earlier EGS efforts, they are a big step forward."
+    "text": "For instance, several techniques from the shale industry have been applied to Project Red. Engineers drilled almost 8,000 feet downward into the Nevada rocks, where the temperatures reached nearly 380 degrees Fahrenheit, and then, at the bottom, drilled another 3,250-foot horizontal well to expand the area of hot rocks that the system could touch – a technique used in oil and gas extraction in order to maximize yield. The company also fractured the surrounding rocks at several sites along the horizontal well to create a more extensive web of cracks for water to trickle through. Technologically speaking, compared to earlier EGS efforts, they are a big step forward.",
+    "zh": "例如，“红色项目”应用了页岩行业的若干技术。工程师向内华达的岩层向下钻了近 8,000 英尺，那里的温度接近 380 华氏度；随后在底部又钻了一口 3,250 英尺长的水平井，以扩大系统可触及的热岩面积——这是油气开采中用于最大化产量的技术。该公司还沿水平井在多个位置压裂周围岩石，形成更广的裂隙网络供水流过。从技术上讲，与早先的 EGS 尝试相比，他们向前迈出了一大步。"
    },
    {
     "n": 12,
-    "text": "There are other types of geothermal technology as well. Some companies are exploring the feasibility of extracting super-hot rock geothermal energy – essentially a young, extreme variant of EGS that involves drilling down even deeper into the earth's crust, to a depth where water reaches a \"supercritical\" vapor-like state that allows it to carry much more energy than either steam or liquid."
+    "text": "There are other types of geothermal technology as well. Some companies are exploring the feasibility of extracting super-hot rock geothermal energy – essentially a young, extreme variant of EGS that involves drilling down even deeper into the earth's crust, to a depth where water reaches a \"supercritical\" vapor-like state that allows it to carry much more energy than either steam or liquid.",
+    "zh": "还有其他类型的地热技术。一些公司正在探索开采超热岩地热能的可行性——本质上是 EGS 的一种新兴的极端变体，需要向地壳更深处钻探，到达水进入“超临界”类气态状态的位置，此时水能携带的能量远超蒸汽或液态水。"
    },
    {
     "n": 13,
-    "text": "In short, it's an important moment for geothermal energy – and not just for providing carbon-free electricity. Geothermal brine hauled out of the earth is rich in lithium and other critical minerals that can be used to build green technologies like solar panels and EV batteries. There's also a growing push to use geothermal heat directly to warm buildings, either through shallow heat pumps for residential buildings or larger systems designed for entire districts."
+    "text": "In short, it's an important moment for geothermal energy – and not just for providing carbon-free electricity. Geothermal brine hauled out of the earth is rich in lithium and other critical minerals that can be used to build green technologies like solar panels and EV batteries. There's also a growing push to use geothermal heat directly to warm buildings, either through shallow heat pumps for residential buildings or larger systems designed for entire districts.",
+    "zh": "简而言之，地热能正处在一个重要时刻——而且不仅仅是为了提供无碳电力。从地下抽出的地热卤水富含锂和其他关键矿物，可用于制造太阳能电池板、电动汽车电池等绿色技术。此外，越来越多的人在推动直接利用地热为建筑供暖，或是通过面向住宅建筑的浅层热泵，或是通过为整个片区设计的更大规模系统。"
    },
    {
     "n": 14,
-    "text": "As one geologist said: \"Our earth is geothermal, and so we owe it to ourselves to do everything we can to use it.\""
+    "text": "As one geologist said: \"Our earth is geothermal, and so we owe it to ourselves to do everything we can to use it.\"",
+    "zh": "正如一位地质学家所说：“我们的地球本身就是地热的，所以我们有责任竭尽所能去利用它。”"
    }
   ],
   "words": 935
@@ -180,53 +218,65 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "When it comes to fighting climate change, many strategies require relatively small actions from large numbers of people. It is about millions of us installing heat pumps, switching to electric vehicles, eschewing meat in our diets, and so on. But given the sheer scale of the challenge, there are those who insist that we need to think bigger and bolder, too."
+    "text": "When it comes to fighting climate change, many strategies require relatively small actions from large numbers of people. It is about millions of us installing heat pumps, switching to electric vehicles, eschewing meat in our diets, and so on. But given the sheer scale of the challenge, there are those who insist that we need to think bigger and bolder, too.",
+    "zh": "说到应对气候变化，许多策略只需要大量人群采取相对微小的行动：数以百万计的人安装热泵、改用电动汽车、在饮食中避免肉类，等等。但鉴于挑战的规模之大，也有人坚持认为，我们也需要更大胆、更宏大的思路。"
    },
    {
     "n": 2,
-    "text": "They are talking about audacious infrastructure projects that would cost billions and carry high risks, but could, if they work out, have a truly transformative impact on our stuttering efforts to get carbon emissions down to zero – and even mitigate the worst effects of current warming. Here, we examine two of the most promising green megaprojects. What kind of impact could they have? And can we really pull them off?"
+    "text": "They are talking about audacious infrastructure projects that would cost billions and carry high risks, but could, if they work out, have a truly transformative impact on our stuttering efforts to get carbon emissions down to zero – and even mitigate the worst effects of current warming. Here, we examine two of the most promising green megaprojects. What kind of impact could they have? And can we really pull them off?",
+    "zh": "他们谈的是那些耗资数十亿、风险很高的宏大胆识型基础设施项目——但如果成功，它们可能对我们艰难推进的碳排放归零努力产生真正具有变革性的影响，甚至减轻当前变暖带来的最严重后果。在此，我们审视两个最有前景的绿色特大工程。它们能带来怎样的影响？我们又真的能做成吗？"
    },
    {
     "n": 3,
     "text": "The Thwaites Glacier in Antarctica – often dubbed the \"Doomsday Glacier\" – is in deep trouble. Since 2000, it has lost more than a trillion tons of ice. The speed of its flow has also doubled in 30 years, meaning twice as much ice is being spewed into the ocean. Some think it is on a runaway path to collapse.",
-    "h": "Stabilize the \"Doomsday Glacier\""
+    "h": "Stabilize the \"Doomsday Glacier\"",
+    "zh": "南极洲的思韦茨冰川——常被称为“末日冰川”——深陷困境。自 2000 年以来，它已损失超过一万亿吨冰。其流动速度在 30 年间也翻了一番，意味着被倾入海洋的冰量翻倍。一些人认为，它正处在失控崩塌的轨道上。"
    },
    {
     "n": 4,
-    "text": "Even more alarmingly, this glacier buttresses much of the ice sheet covering West Antarctica. If Thwaites fails, the worry is that it will precipitate a widespread melting of the ice – a huge concern because this vast ice sheet contains enough water to raise global sea levels by about 3.3 to 6 meters. That will seriously threaten cities like New York, Shanghai, Kolkata, and Hamburg."
+    "text": "Even more alarmingly, this glacier buttresses much of the ice sheet covering West Antarctica. If Thwaites fails, the worry is that it will precipitate a widespread melting of the ice – a huge concern because this vast ice sheet contains enough water to raise global sea levels by about 3.3 to 6 meters. That will seriously threaten cities like New York, Shanghai, Kolkata, and Hamburg.",
+    "zh": "更令人担忧的是，这座冰川支撑着覆盖西南极的大部分冰盖。如果思韦茨冰川失稳，人们担心它会引发大范围冰层融化——这是一个巨大的隐忧，因为这片广袤的冰盖所含的水量足以使全球海平面上升约 3.3 至 6 米。那将严重威胁纽约、上海、加尔各答和汉堡等城市。"
    },
    {
     "n": 5,
-    "text": "Researchers have been exploring ways to shore up the Thwaites Glacier for years now. One major problem that needs to be addressed is that increasingly warm seawater is seeping under the glacier's protruding ice shelf, melting it from beneath. There might be a way to mitigate this by deploying a buoyant, 80-kilometer-long undersea curtain tethered to the seabed close to the glacier. The aim is to reduce the flow of warmer water reaching the ice. Early tests of a small prototype curtain by researchers at the University of Cambridge have begun. \"We've got to figure out a way to at least keep the ice where it is while we get greenhouse gas levels down,\" says one of the leaders of the trial."
+    "text": "Researchers have been exploring ways to shore up the Thwaites Glacier for years now. One major problem that needs to be addressed is that increasingly warm seawater is seeping under the glacier's protruding ice shelf, melting it from beneath. There might be a way to mitigate this by deploying a buoyant, 80-kilometer-long undersea curtain tethered to the seabed close to the glacier. The aim is to reduce the flow of warmer water reaching the ice. Early tests of a small prototype curtain by researchers at the University of Cambridge have begun. \"We've got to figure out a way to at least keep the ice where it is while we get greenhouse gas levels down,\" says one of the leaders of the trial.",
+    "zh": "多年来，研究人员一直在探索支撑思韦茨冰川的办法。需要解决的一个主要问题是，越来越暖的海水正渗入冰川外伸的冰架下方，从底部将其融化。或许有一种缓解办法：在靠近冰川的海床上系固一道长 80 公里、可漂浮的海底帷幕。其目的是减少到达冰体的较暖水流。剑桥大学的研究人员已开始对小型帷幕原型进行早期测试。“我们必须找到一种办法，至少在我们降低温室气体水平的同时，让冰保持在原处，”试验负责人之一说。"
    },
    {
     "n": 6,
-    "text": "Needless to say, carrying out a massive engineering project in possibly the most inhospitable place on the earth won't be cheap. It is estimated that the sea curtain could cost a whopping 40 billion to 80 billion dollars. However, when you compare that with the tens of billions of dollars that individual cities like New York are spending on flood defenses, it is good value for money since it offers global protection. The stakes are high enough that these ambitious ideas are worth entertaining. \"I don't think civilization could manage without the West Antarctic ice sheet,\" says a leader of the research team."
+    "text": "Needless to say, carrying out a massive engineering project in possibly the most inhospitable place on the earth won't be cheap. It is estimated that the sea curtain could cost a whopping 40 billion to 80 billion dollars. However, when you compare that with the tens of billions of dollars that individual cities like New York are spending on flood defenses, it is good value for money since it offers global protection. The stakes are high enough that these ambitious ideas are worth entertaining. \"I don't think civilization could manage without the West Antarctic ice sheet,\" says a leader of the research team.",
+    "zh": "不用说，在可能是地球上最不适宜生存的地方实施一项巨型工程绝不会便宜。据估计，这道海底帷幕的造价可能高达 400 亿至 800 亿美元。然而，与纽约等单个城市在防洪上花费的数百亿美元相比，它性价比很高，因为它提供的是全球性保护。事关重大，这些雄心勃勃的想法值得考虑。“我认为没有西南极冰盖，人类文明将难以为继，”研究团队的一位负责人说。"
    },
    {
     "n": 7,
     "text": "Over the next few decades, it won't be enough to merely avoid putting more greenhouse gases into the air. We also need to actively remove CO₂ to avoid the worst effects of global warming. There are plenty of ways to do that, including planting trees or restoring seagrass beds. But if you want to mop up CO₂ in an easy-to-quantify way with few uncertainties, then carbon capture technologies are solid – if expensive – options.",
-    "h": "Actively capture CO₂"
+    "h": "Actively capture CO₂",
+    "zh": "在未来几十年里，仅仅避免向空气中排放更多温室气体是不够的。我们还需要主动清除二氧化碳，以避免全球变暖的最严重后果。办法有很多，包括植树或修复海草床。但如果你想以一种易于量化、不确定性较少的方式清除二氧化碳，那么碳捕集技术就是可靠——尽管昂贵——的选择。"
    },
    {
     "n": 8,
-    "text": "The idea is to absorb CO₂ from point sources or the air and then release a concentrated stream of CO₂ that can either be buried in the ground or sold as a useful product. In that sense, you can think of it as recycling CO₂."
+    "text": "The idea is to absorb CO₂ from point sources or the air and then release a concentrated stream of CO₂ that can either be buried in the ground or sold as a useful product. In that sense, you can think of it as recycling CO₂.",
+    "zh": "其思路是从点源或空气中吸收二氧化碳，然后释放出一股高浓度二氧化碳气流，可将其埋入地下或作为有用产品出售。从这个意义上说，你可以把它看作是在回收二氧化碳。"
    },
    {
     "n": 9,
-    "text": "In 2024, China delivered a full-process onboard carbon capture and storage (OCCS) system. It is the world's first CO₂ capture system covering the whole process of absorption, compression, liquefaction, and storage on board, which is of great significance in supporting the International Maritime Organization's strategic decision on reducing greenhouse gas emissions."
+    "text": "In 2024, China delivered a full-process onboard carbon capture and storage (OCCS) system. It is the world's first CO₂ capture system covering the whole process of absorption, compression, liquefaction, and storage on board, which is of great significance in supporting the International Maritime Organization's strategic decision on reducing greenhouse gas emissions.",
+    "zh": "2024 年，中国交付了一套全流程船载碳捕集与封存（OCCS）系统。这是世界上首个覆盖船上吸收、压缩、液化、储存全过程的二氧化碳捕集系统，对支持国际海事组织关于减少温室气体排放的战略决策具有重要意义。"
    },
    {
     "n": 10,
-    "text": "This system utilizes an amine-based absorbent to selectively capture and separate CO₂ from the ship's exhaust. Simultaneously, the CO₂ is compressed and liquefied for transportation, sequestration, or utilization. Test results show that the OCCS system is capable of achieving an average CO₂ capture rate of over 80%, with a maximum of 6.4 tons of CO₂ captured per hour."
+    "text": "This system utilizes an amine-based absorbent to selectively capture and separate CO₂ from the ship's exhaust. Simultaneously, the CO₂ is compressed and liquefied for transportation, sequestration, or utilization. Test results show that the OCCS system is capable of achieving an average CO₂ capture rate of over 80%, with a maximum of 6.4 tons of CO₂ captured per hour.",
+    "zh": "该系统利用胺基吸收剂，从船舶尾气中选择性捕集并分离二氧化碳。同时，二氧化碳被压缩液化，以便运输、封存或利用。测试结果显示，该 OCCS 系统的二氧化碳平均捕集率可超过 80%，最高每小时可捕集 6.4 吨二氧化碳。"
    },
    {
     "n": 11,
-    "text": "Apart from that, a handful of megaton-scale direct air capture (DAC) plants are on the drawing board. However, the pace needs to be dramatically accelerated to reach an ideal carbon absorption level. We will need the right mix of policy incentives to get DAC going at scale. Scaling up carbon capture plants is epic, but viable. The good news, though, is that the plants can be built pretty much anywhere and relatively quickly. Within decades, with an investment boost, we could have dozens of such plants whirring away around the world."
+    "text": "Apart from that, a handful of megaton-scale direct air capture (DAC) plants are on the drawing board. However, the pace needs to be dramatically accelerated to reach an ideal carbon absorption level. We will need the right mix of policy incentives to get DAC going at scale. Scaling up carbon capture plants is epic, but viable. The good news, though, is that the plants can be built pretty much anywhere and relatively quickly. Within decades, with an investment boost, we could have dozens of such plants whirring away around the world.",
+    "zh": "除此之外，还有几座百万吨级的直接空气捕集（DAC）工厂正在规划中。然而，要达到理想的碳吸收水平，步伐需要大幅加快。我们需要恰当的政策激励组合，才能让 DAC 实现规模化运行。扩大碳捕集工厂的规模是一项宏大事业，但切实可行。好消息是，这类工厂几乎可以建在任何地方，而且建设速度相对较快。几十年内，在投资加码的情况下，我们就能让数十座这样的工厂在世界各地轰隆运转。"
    },
    {
     "n": 12,
-    "text": "While these climate megaprojects come with significant financial and logistical challenges, their potential impact on mitigating climate change is enormous. If implemented successfully, they could stabilize key ecosystems, capture significant amounts of carbon, and buy time for deeper emissions reductions. In an era of escalating climate risks, bold actions might be imperative."
+    "text": "While these climate megaprojects come with significant financial and logistical challenges, their potential impact on mitigating climate change is enormous. If implemented successfully, they could stabilize key ecosystems, capture significant amounts of carbon, and buy time for deeper emissions reductions. In an era of escalating climate risks, bold actions might be imperative.",
+    "zh": "尽管这些气候特大工程伴随着巨大的资金和后勤挑战，但它们对减缓气候变化的潜在影响是巨大的。如果成功实施，它们可以稳定关键生态系统、捕集大量碳，并为更深度减排争取时间。在气候风险不断升级的时代，大胆行动或许势在必行。"
    }
   ],
   "words": 850
@@ -237,63 +287,78 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "Strong, light, and with amazing electronic properties, graphene has always been touted as a \"wonder material.\" Unless you're directly involved in graphene R&D, you might only have a vague notion of what this supposed \"wonder material\" is all about. Yes, you'll remember the early excitement when graphene was first isolated in 2004. But you could be forgiven for thinking that all the noise about graphene was nothing more than media hype."
+    "text": "Strong, light, and with amazing electronic properties, graphene has always been touted as a \"wonder material.\" Unless you're directly involved in graphene R&D, you might only have a vague notion of what this supposed \"wonder material\" is all about. Yes, you'll remember the early excitement when graphene was first isolated in 2004. But you could be forgiven for thinking that all the noise about graphene was nothing more than media hype.",
+    "zh": "石墨烯强度高、重量轻，还具有惊人的电子特性，一直被誉为“神奇材料”。除非你直接从事石墨烯研发，否则你可能对这样一种所谓的“神奇材料”只有模糊的概念。没错，你会记得 2004 年石墨烯首次被分离出来时的早期兴奋。但如果你认为关于石墨烯的所有喧嚣不过是媒体炒作，那也是情有可原的。"
    },
    {
     "n": 2,
-    "text": "However, I recently came across a report which declared that the market for graphene applications could be worth 5.5 billion dollars in the coming years. Sure, it's not like you can buy graphene products online, but the applications are far more subtle and pervasive than you might think."
+    "text": "However, I recently came across a report which declared that the market for graphene applications could be worth 5.5 billion dollars in the coming years. Sure, it's not like you can buy graphene products online, but the applications are far more subtle and pervasive than you might think.",
+    "zh": "然而，我最近看到一份报告，宣称未来几年石墨烯应用市场的价值可能达到 55 亿美元。当然，这并不是说你能在网上买到石墨烯产品，但这些应用远比你想象的更微妙、更无处不在。"
    },
    {
     "n": 3,
-    "text": "Over the last 20 years, countless scientists and engineers have been developing applications of graphene, filing thousands of patents, and building hundreds of businesses based on it. The report helpfully categorizes the many applications into three sub-markets. These are graphene electronics (exploiting its unique electronic properties), graphene composites (focusing on its hardness and strength), and graphene batteries (where it could potentially outperform every other material)."
+    "text": "Over the last 20 years, countless scientists and engineers have been developing applications of graphene, filing thousands of patents, and building hundreds of businesses based on it. The report helpfully categorizes the many applications into three sub-markets. These are graphene electronics (exploiting its unique electronic properties), graphene composites (focusing on its hardness and strength), and graphene batteries (where it could potentially outperform every other material).",
+    "zh": "过去 20 年里，无数科学家和工程师一直在开发石墨烯的应用，申请了成千上万项专利，并建立了数百家基于石墨烯的企业。这份报告颇有帮助地把众多应用归入三个细分市场：石墨烯电子（利用其独特的电子特性）、石墨烯复合材料（侧重其硬度和强度）以及石墨烯电池（在这些领域它有可能超越所有其他材料）。"
    },
    {
     "n": 4,
-    "text": "According to some researchers, graphene could lead to a new generation of electronic components, including faster transistors, more powerful semiconductors, and bendable phones. But one area where graphene will soon be commercialized is optoelectronics – specifically touch screens, liquid crystal displays (LCDs), and organic light-emitting diodes (OLEDs)."
+    "text": "According to some researchers, graphene could lead to a new generation of electronic components, including faster transistors, more powerful semiconductors, and bendable phones. But one area where graphene will soon be commercialized is optoelectronics – specifically touch screens, liquid crystal displays (LCDs), and organic light-emitting diodes (OLEDs).",
+    "zh": "一些研究者认为，石墨烯可能催生新一代电子元件，包括更快的晶体管、更强大的半导体和可弯曲手机。但石墨烯即将实现商业化的一个领域是光电子学——具体而言是触摸屏、液晶显示器（LCD）和有机发光二极管（OLED）。"
    },
    {
     "n": 5,
-    "text": "That is because graphene is almost completely transparent and highly conductive and so could replace indium tin oxide (ITO), which is widely used as a coating in smartphones and other touch screen displays."
+    "text": "That is because graphene is almost completely transparent and highly conductive and so could replace indium tin oxide (ITO), which is widely used as a coating in smartphones and other touch screen displays.",
+    "zh": "这是因为石墨烯几乎完全透明且导电性极强，因此可以替代氧化铟锡（ITO）——后者被广泛用作智能手机及其他触摸屏显示器的涂层。"
    },
    {
     "n": 6,
-    "text": "Graphene is also a zero-gap semiconductor, which led researchers in the U.K. to make the world's smallest transistor in 2008 – just 1 atom thick and 10 atoms wide. Then a team from China bettered this by making a viable graphene transistor physical gate about 0.34 nm long – roughly the size of a single carbon atom. Over the next two decades, devices such as these could help the electronics industry maintain Moore's Law – the doubling of chip density every 18 to 24 months, which has become increasingly hard to sustain."
+    "text": "Graphene is also a zero-gap semiconductor, which led researchers in the U.K. to make the world's smallest transistor in 2008 – just 1 atom thick and 10 atoms wide. Then a team from China bettered this by making a viable graphene transistor physical gate about 0.34 nm long – roughly the size of a single carbon atom. Over the next two decades, devices such as these could help the electronics industry maintain Moore's Law – the doubling of chip density every 18 to 24 months, which has become increasingly hard to sustain.",
+    "zh": "石墨烯还是一种零带隙半导体，这促使英国研究人员在 2008 年制造出世界上最小的晶体管——仅 1 个原子厚、10 个原子宽。随后，中国的一个团队更进一步，制造出物理栅极长约 0.34 纳米——大约相当于单个碳原子大小——的可行石墨烯晶体管。在未来二十年里，这类器件可能帮助电子行业维持摩尔定律——即芯片密度每 18 至 24 个月翻一番，而这一规律已越来越难以维系。"
    },
    {
     "n": 7,
-    "text": "As far as sensors are concerned, graphene is really useful because it is just 1 atomic layer thick. Every atom is therefore exposed to its environment and is highly attuned to changes in surroundings. For chemical sensors, the goal is to be able to detect just one molecule of a potentially dangerous substance."
+    "text": "As far as sensors are concerned, graphene is really useful because it is just 1 atomic layer thick. Every atom is therefore exposed to its environment and is highly attuned to changes in surroundings. For chemical sensors, the goal is to be able to detect just one molecule of a potentially dangerous substance.",
+    "zh": "就传感器而言，石墨烯非常有用，因为它只有 1 个原子层厚。因此每个原子都暴露在环境中，对周围变化高度敏感。对化学传感器来说，目标是能够检测到哪怕仅仅一个分子的潜在危险物质。"
    },
    {
     "n": 8,
-    "text": "There has even been talk of using graphene in quantum computers. One promising development in that regard is bilayer graphene (BLG), which could be used to make long-lived, electrically controllable quantum bits (qubits) thanks to what are known as \"valley states.\""
+    "text": "There has even been talk of using graphene in quantum computers. One promising development in that regard is bilayer graphene (BLG), which could be used to make long-lived, electrically controllable quantum bits (qubits) thanks to what are known as \"valley states.\"",
+    "zh": "甚至有人谈论将石墨烯用于量子计算机。这方面一个有前景的进展是双层石墨烯（BLG），得益于所谓的“谷态”，它可用来制造长寿命、电可控的量子比特（qubits）。"
    },
    {
     "n": 9,
-    "text": "As for graphene's use as a composite, it's all down to the material's unique combination of strength, stiffness, and lightness. It has an ultimate tensile strength of 130 GPa, which is roughly 300 times that of A36 structural steel and over 30 times greater than the Kevlar found in bullet-proof vests. Graphene is also 1,000 times lighter than paper, with one square meter of graphene weighing just 0.77 mg."
+    "text": "As for graphene's use as a composite, it's all down to the material's unique combination of strength, stiffness, and lightness. It has an ultimate tensile strength of 130 GPa, which is roughly 300 times that of A36 structural steel and over 30 times greater than the Kevlar found in bullet-proof vests. Graphene is also 1,000 times lighter than paper, with one square meter of graphene weighing just 0.77 mg.",
+    "zh": "至于石墨烯作为复合材料的用途，这完全归功于该材料强度、刚度与轻质的独特组合。它的极限抗拉强度为 130 GPa，约为 A36 结构钢的 300 倍，比防弹背心中的凯夫拉纤维高 30 多倍。石墨烯还比纸轻 1,000 倍，一平方米石墨烯仅重 0.77 毫克。"
    },
    {
     "n": 10,
-    "text": "Able to block radio waves and better than steel or Kevlar at withstanding an impact, graphene is ideal for 21st-century body armor. It's also being eyed up by aerospace engineers, who have long been trying to make aircraft lighter and stronger by incorporating carbon fiber into the steel frames of planes. But as it's even stronger and lighter, graphene could be used in composites that replace steel entirely, improving the fuel efficiency of aircraft."
+    "text": "Able to block radio waves and better than steel or Kevlar at withstanding an impact, graphene is ideal for 21st-century body armor. It's also being eyed up by aerospace engineers, who have long been trying to make aircraft lighter and stronger by incorporating carbon fiber into the steel frames of planes. But as it's even stronger and lighter, graphene could be used in composites that replace steel entirely, improving the fuel efficiency of aircraft.",
+    "zh": "石墨烯能阻挡无线电波，而且抗冲击能力优于钢或凯夫拉，是 21 世纪防弹衣的理想材料。航空航天工程师也对其青睐有加——他们长期以来一直试图通过把碳纤维加入飞机钢制框架来让飞机更轻、更坚固。但由于石墨烯更强、更轻，它可用于完全替代钢的复合材料，从而提高飞机的燃油效率。"
    },
    {
     "n": 11,
-    "text": "As for batteries – the third application mentioned in the report – the hope is that electrodes made from graphene could dramatically improve charging speeds. Several companies, including the electronics giants in China and the Republic of Korea (ROK), are developing batteries based on graphene to exploit its unique properties."
+    "text": "As for batteries – the third application mentioned in the report – the hope is that electrodes made from graphene could dramatically improve charging speeds. Several companies, including the electronics giants in China and the Republic of Korea (ROK), are developing batteries based on graphene to exploit its unique properties.",
+    "zh": "至于电池——报告中提到的第三类应用——人们希望由石墨烯制成的电极能大幅提升充电速度。包括中国和韩国电子巨头在内的几家公司，正在开发基于石墨烯的电池，以利用其独特性能。"
    },
    {
     "n": 12,
-    "text": "These firms are developing graphene batteries that could be charged faster and store more energy per unit volume than existing lithium-ion batteries. That could be great news for electric vehicles, which enjoy the largest potential market in terms of volume. But what ultimately dictates whether these applications succeed may be the simple \"cost per kilogram\" – and much more work will have to be done before graphene batteries reach the market."
+    "text": "These firms are developing graphene batteries that could be charged faster and store more energy per unit volume than existing lithium-ion batteries. That could be great news for electric vehicles, which enjoy the largest potential market in terms of volume. But what ultimately dictates whether these applications succeed may be the simple \"cost per kilogram\" – and much more work will have to be done before graphene batteries reach the market.",
+    "zh": "这些公司正在开发的石墨烯电池，充电速度可能比现有锂离子电池更快，单位体积储能也更多。这对电动汽车来说可能是重大利好——电动汽车拥有最大的潜在市场容量。但最终决定这些应用成败的，可能只是简单的“每公斤成本”——在石墨烯电池进入市场之前，还有大量工作要做。"
    },
    {
     "n": 13,
-    "text": "A nearer-term application of graphene batteries is expected to be in mobile devices, with Chinese and ROK companies having already announced developments in this area. The demand is sure to be there: In fact, I am sure cell phone users will want to pay extra for a device that has higher energy density, lasts for a longer time, and can be charged several times faster."
+    "text": "A nearer-term application of graphene batteries is expected to be in mobile devices, with Chinese and ROK companies having already announced developments in this area. The demand is sure to be there: In fact, I am sure cell phone users will want to pay extra for a device that has higher energy density, lasts for a longer time, and can be charged several times faster.",
+    "zh": "石墨烯电池更近期的应用预计是在移动设备上，中国和韩国的公司已经宣布了在这一领域的进展。需求必定存在：事实上，我确信手机用户会愿意多花钱购买一款能量密度更高、续航更久、充电快上数倍的设备。"
    },
    {
     "n": 14,
-    "text": "Graphene has huge potential, but it's never easy or quick for new technologies to displace incumbents. Products based on graphene will have to be much better and more cost-effective than what's already on the market if they are to win out or even stand a chance of success. I cannot stress this part enough: For graphene to work, it's all a question of economics."
+    "text": "Graphene has huge potential, but it's never easy or quick for new technologies to displace incumbents. Products based on graphene will have to be much better and more cost-effective than what's already on the market if they are to win out or even stand a chance of success. I cannot stress this part enough: For graphene to work, it's all a question of economics.",
+    "zh": "石墨烯潜力巨大，但新技术要取代现有技术从来都不容易，也不会很快。基于石墨烯的产品要想胜出、甚至只是获得成功的机会，就必须比市场上已有的产品好得多、也更具成本效益。这一点我再怎么强调也不为过：石墨烯要成功，归根结底是个经济问题。"
    },
    {
     "n": 15,
-    "text": "Vague claims about graphene's merits won't cut the mustard. Graphene has to provide concrete practical applications that will benefit consumers. If graphene is to fulfill its promise, it will simply have to beat incumbent technology hands down on price and specific performance. Given the countless applications, some – I am sure – will win out. Like all successful new technologies, graphene will one day be a pivotal part of our lives, without anyone noticing it is even there."
+    "text": "Vague claims about graphene's merits won't cut the mustard. Graphene has to provide concrete practical applications that will benefit consumers. If graphene is to fulfill its promise, it will simply have to beat incumbent technology hands down on price and specific performance. Given the countless applications, some – I am sure – will win out. Like all successful new technologies, graphene will one day be a pivotal part of our lives, without anyone noticing it is even there.",
+    "zh": "关于石墨烯优点的含糊其辞无法达标。石墨烯必须提供能让消费者受益的具体实际应用。如果石墨烯要兑现它的承诺，就必须在价格和具体性能上把现有技术彻底比下去。鉴于应用数不胜数，我确信其中一些会胜出。就像所有成功的新技术一样，终有一天石墨烯会成为我们生活中至关重要的一部分，而无人察觉它的存在。"
    }
   ],
   "words": 918
@@ -304,43 +369,53 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "As genetic technologies advance at an astonishing pace, the potential for gene editing to transform our world becomes closer to being realized. With the advent of revolutionary tools like CRISPR, scientists now possess an unprecedented ability to target and modify DNA with exceptional precision. This has opened the door to a myriad of possibilities, revolutionizing fields as diverse as health care, agriculture, and conservation."
+    "text": "As genetic technologies advance at an astonishing pace, the potential for gene editing to transform our world becomes closer to being realized. With the advent of revolutionary tools like CRISPR, scientists now possess an unprecedented ability to target and modify DNA with exceptional precision. This has opened the door to a myriad of possibilities, revolutionizing fields as diverse as health care, agriculture, and conservation.",
+    "zh": "随着基因技术以惊人的速度发展，基因编辑改变世界的潜力正越来越接近成为现实。随着 CRISPR 等革命性工具的出现，科学家如今拥有了前所未有的能力，能够以极高的精度靶向并修改 DNA。这为无数可能性打开了大门，正在彻底改变医疗保健、农业和自然保护等各个领域。"
    },
    {
     "n": 2,
-    "text": "You would be hard-pressed to find someone in the field of genetic engineering who hasn't heard of CRISPR and its immense promise. This technique gained prominence in 2012 and was the subject of the 2020 Nobel Prize in Chemistry. Excitingly, advancements in gene editing technology have emerged since then, with base editing being one of the more recent innovations. Pioneered in 2016, base editing operates by chemically altering bases rather than introducing double-strand breaks as CRISPR does. This may help mitigate off-target effects and improve the accuracy of gene editing. Additionally, the advent of prime editing has further revolutionized the field, with the potential to correct any kind of point mutation that causes inherited diseases. This surpasses the capabilities of base editors, which are limited in the changes they can make."
+    "text": "You would be hard-pressed to find someone in the field of genetic engineering who hasn't heard of CRISPR and its immense promise. This technique gained prominence in 2012 and was the subject of the 2020 Nobel Prize in Chemistry. Excitingly, advancements in gene editing technology have emerged since then, with base editing being one of the more recent innovations. Pioneered in 2016, base editing operates by chemically altering bases rather than introducing double-strand breaks as CRISPR does. This may help mitigate off-target effects and improve the accuracy of gene editing. Additionally, the advent of prime editing has further revolutionized the field, with the potential to correct any kind of point mutation that causes inherited diseases. This surpasses the capabilities of base editors, which are limited in the changes they can make.",
+    "zh": "在基因工程领域，你很难找到一个没听说过 CRISPR 及其巨大前景的人。这项技术于 2012 年崭露头角，并成为 2020 年诺贝尔化学奖的获奖主题。令人兴奋的是，此后基因编辑技术不断取得进展，碱基编辑就是其中较新的创新之一。碱基编辑于 2016 年首创，其工作方式是对碱基进行化学改变，而不像 CRISPR 那样造成双链断裂。这可能有助于减轻脱靶效应，提高基因编辑的准确性。此外，先导编辑（prime editing）的出现进一步变革了该领域，它有可能纠正任何导致遗传性疾病的点突变。这超越了碱基编辑器的能力——后者能做的改变是有限的。"
    },
    {
     "n": 3,
-    "text": "While the full impact of gene editing technologies remains uncertain, recent breakthroughs highlight their immense potential in health care. In 2023, researchers made significant progress in correcting the mutation responsible for sickle-cell disease using prime editing, which demonstrated remarkable efficacy in mice. Additionally, CRISPR has shown prospects of eliminating antimicrobial resistance genes from bacteria, addressing a critical health-care threat projected to cause 10 million annual deaths by 2050."
+    "text": "While the full impact of gene editing technologies remains uncertain, recent breakthroughs highlight their immense potential in health care. In 2023, researchers made significant progress in correcting the mutation responsible for sickle-cell disease using prime editing, which demonstrated remarkable efficacy in mice. Additionally, CRISPR has shown prospects of eliminating antimicrobial resistance genes from bacteria, addressing a critical health-care threat projected to cause 10 million annual deaths by 2050.",
+    "zh": "尽管基因编辑技术的全面影响仍不确定，但近期的突破凸显了它在医疗保健领域的巨大潜力。2023 年，研究人员利用先导编辑在纠正导致镰状细胞病的突变方面取得重大进展，该技术在小鼠身上展现出显著疗效。此外，CRISPR 已显示出从细菌中消除抗菌药物耐药基因的前景，有望应对一个预计到 2050 年每年将导致 1,000 万人死亡的重大医疗威胁。"
    },
    {
     "n": 4,
-    "text": "The promise of gene editing extends into the realm of agriculture, too. Its application offers a valuable opportunity to enhance food security, minimize waste, and address challenges stemming from climate change. Furthermore, there is a possibility of eventually eliminating the need for harmful pesticides, benefiting both consumers and the environment at large."
+    "text": "The promise of gene editing extends into the realm of agriculture, too. Its application offers a valuable opportunity to enhance food security, minimize waste, and address challenges stemming from climate change. Furthermore, there is a possibility of eventually eliminating the need for harmful pesticides, benefiting both consumers and the environment at large.",
+    "zh": "基因编辑的前景也延伸到了农业领域。其应用为增强粮食安全、减少浪费以及应对气候变化带来的挑战提供了宝贵机会。此外，未来还有可能彻底消除对有害农药的需求，使消费者和整个环境都受益。"
    },
    {
     "n": 5,
-    "text": "In addition, gene editing could play a significant role in conservation efforts, particularly in protecting endangered species. For example, researchers discovered that CRISPR could be used to create screens that allow for the identification of endangered fish among groups of similar-looking sea creatures. Many see such technologies as an effective means to combat climate change and protect biodiversity, though we are not quite there yet."
+    "text": "In addition, gene editing could play a significant role in conservation efforts, particularly in protecting endangered species. For example, researchers discovered that CRISPR could be used to create screens that allow for the identification of endangered fish among groups of similar-looking sea creatures. Many see such technologies as an effective means to combat climate change and protect biodiversity, though we are not quite there yet.",
+    "zh": "此外，基因编辑可以在自然保护工作中发挥重要作用，尤其是在保护濒危物种方面。例如，研究人员发现 CRISPR 可用于构建筛查方法，从而在成群外形相似的海生物中识别出濒危鱼类。许多人将这类技术视为应对气候变化和保护生物多样性的有效手段，不过我们离这一步还有距离。"
    },
    {
     "n": 6,
-    "text": "Despite the huge advances made over the years, gene editing is still relatively young, and the side effects are not fully known. Moreover, a crucial distinction exists between somatic gene editing, which affects specific cells or tissues in an individual, and germline gene editing, which modifies the heritable genetic material that can be passed down to future generations. Therefore, the implications of germline gene editing raise additional concerns and ethical considerations. That's why gene editing is heavily regulated. A 2020 study of genome editing policy in 106 countries found that 75 of them prohibit heritable human genome editing in early-stage embryos for in vitro fertilization (IVF), and none explicitly permit this practice. Similarly, gene editing in agriculture is highly regulated, with the EU having published plans to heavily regulate the use of CRISPR-modified crops due to concerns about unnatural mutations and their uncertain impacts."
+    "text": "Despite the huge advances made over the years, gene editing is still relatively young, and the side effects are not fully known. Moreover, a crucial distinction exists between somatic gene editing, which affects specific cells or tissues in an individual, and germline gene editing, which modifies the heritable genetic material that can be passed down to future generations. Therefore, the implications of germline gene editing raise additional concerns and ethical considerations. That's why gene editing is heavily regulated. A 2020 study of genome editing policy in 106 countries found that 75 of them prohibit heritable human genome editing in early-stage embryos for in vitro fertilization (IVF), and none explicitly permit this practice. Similarly, gene editing in agriculture is highly regulated, with the EU having published plans to heavily regulate the use of CRISPR-modified crops due to concerns about unnatural mutations and their uncertain impacts.",
+    "zh": "尽管多年来取得了巨大进步，基因编辑仍相对年轻，其副作用尚未完全为人所知。此外，体细胞基因编辑与生殖系基因编辑之间存在关键区别：前者影响个体内的特定细胞或组织，后者修改的是可传给后代的遗传物质。因此，生殖系基因编辑所牵涉的问题引发了额外的担忧和伦理考量。这正是基因编辑受到严格监管的原因。2020 年一项针对 106 个国家基因组编辑政策的研究发现，其中 75 个国家禁止在用于体外受精（IVF）的早期胚胎中进行可遗传的人类基因组编辑，没有任何国家明确允许这种做法。同样，农业中的基因编辑也受到严格监管，欧盟已公布计划，由于担心非自然突变及其不确定影响，将对 CRISPR 修饰作物的使用严加监管。"
    },
    {
     "n": 7,
-    "text": "So, will we ever get to a point where policy allows the widespread use of gene editing?"
+    "text": "So, will we ever get to a point where policy allows the widespread use of gene editing?",
+    "zh": "那么，我们究竟会不会走到政策允许基因编辑广泛使用的那一天？"
    },
    {
     "n": 8,
-    "text": "A significant hurdle is quality control. CRISPR, which is perhaps the most widely used gene editing tool currently available, is known for having considerable off-target effects. For example, a 2022 study revealed that the use of CRISPR in human cell lines led to off-target DNA rearrangements in around 5% of samples – rearrangements that could trigger cancers. There are also concerns about the true efficacy of gene editing, particularly in an agricultural setting. It can take years to fully understand the effectiveness of a particular procedure, and we are yet to reach this chapter in the gene editing story. Widespread implementation of gene editing in agriculture is also hindered by a lack of large-scale testing outside of the laboratory, meaning we have no way to truly know how effective the technology is or to perform proper quality control."
+    "text": "A significant hurdle is quality control. CRISPR, which is perhaps the most widely used gene editing tool currently available, is known for having considerable off-target effects. For example, a 2022 study revealed that the use of CRISPR in human cell lines led to off-target DNA rearrangements in around 5% of samples – rearrangements that could trigger cancers. There are also concerns about the true efficacy of gene editing, particularly in an agricultural setting. It can take years to fully understand the effectiveness of a particular procedure, and we are yet to reach this chapter in the gene editing story. Widespread implementation of gene editing in agriculture is also hindered by a lack of large-scale testing outside of the laboratory, meaning we have no way to truly know how effective the technology is or to perform proper quality control.",
+    "zh": "一个重大障碍是质量控制。CRISPR 或许是当前使用最广泛的基因编辑工具，但它以存在相当程度的脱靶效应而闻名。例如，2022 年的一项研究显示，在人类细胞系中使用 CRISPR 导致约 5% 的样本发生脱靶 DNA 重排——这类重排可能诱发癌症。人们还担心基因编辑的真实效力，尤其是在农业环境中。要完全弄清某一特定操作的效力可能需要数年时间，而基因编辑的故事还远未写到这一章。基因编辑在农业中的广泛实施还因缺乏实验室之外的大规模测试而受阻，这意味着我们无法真正了解这项技术有多有效，也无法进行恰当的质量控制。"
    },
    {
     "n": 9,
-    "text": "In addition to such considerations, gene editing poses complicated ethical and moral questions. For example, a major concern is informed consent. Some believe that if a patient undergoes germline gene editing, then they are forcing potentially negative consequences onto future generations who did not consent to the alteration of their genomes. There are also qualms about access to gene editing – will it only be available to the wealthy? Currently, many personalized therapies are extremely costly and cannot be produced at scale. The idea that gene editing techniques could be prohibitively expensive has birthed concerns about a new type of health inequality. But perhaps the most important ethical question is: \"Where do we stop?\" Even if we solve all of the safety, efficacy and equality problems, should the practice be permitted in any circumstance? Should individuals have the opportunity to enhance their appearance, intelligence, or personality with gene editing tools, and what impact would this have on society at large? These are questions that we simply cannot answer for now – but will likely be at the forefront of people's minds in the future."
+    "text": "In addition to such considerations, gene editing poses complicated ethical and moral questions. For example, a major concern is informed consent. Some believe that if a patient undergoes germline gene editing, then they are forcing potentially negative consequences onto future generations who did not consent to the alteration of their genomes. There are also qualms about access to gene editing – will it only be available to the wealthy? Currently, many personalized therapies are extremely costly and cannot be produced at scale. The idea that gene editing techniques could be prohibitively expensive has birthed concerns about a new type of health inequality. But perhaps the most important ethical question is: \"Where do we stop?\" Even if we solve all of the safety, efficacy and equality problems, should the practice be permitted in any circumstance? Should individuals have the opportunity to enhance their appearance, intelligence, or personality with gene editing tools, and what impact would this have on society at large? These are questions that we simply cannot answer for now – but will likely be at the forefront of people's minds in the future.",
+    "zh": "除这些考量之外，基因编辑还带来复杂的伦理和道德问题。例如，一个主要担忧是知情同意。一些人认为，如果患者接受生殖系基因编辑，就等于把潜在的负面后果强加给并未同意改变其基因组的后代。还有人对基因编辑的可及性心存疑虑——它会不会只对富人开放？目前，许多个性化疗法极其昂贵，无法规模化生产。基因编辑技术可能贵得令人望而却步，这一想法引发了人们对一种新型健康不平等的担忧。但也许最重要的伦理问题是：“我们在哪里止步？”即使我们解决了所有安全性、有效性和公平性问题，这种做法在任何情况下都应被允许吗？个人是否应该有机会用基因编辑工具来改善自己的外貌、智力或性格，而这又会对整个社会产生什么影响？这些问题我们目前根本无法回答——但它们很可能在未来成为人们最关注的问题。"
    },
    {
     "n": 10,
-    "text": "It is clear that despite the regulations that currently prevent us from harnessing the full potential of gene editing, we are already well on our way to a revolution. Now, the work must be done to ensure equality, efficacy, and education to make sure that new technologies are accessible and, above all, safe."
+    "text": "It is clear that despite the regulations that currently prevent us from harnessing the full potential of gene editing, we are already well on our way to a revolution. Now, the work must be done to ensure equality, efficacy, and education to make sure that new technologies are accessible and, above all, safe.",
+    "zh": "显而易见，尽管目前的监管阻碍我们充分发挥基因编辑的潜力，但我们已经踏上了通往一场革命的道路。现在，必须努力确保公平、有效性和教育，以保证新技术可被广泛获取，而且最重要的是——安全。"
    }
   ],
   "words": 913
@@ -351,39 +426,48 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "Few questions are more captivating than the possibility of life elsewhere in the universe. But since aliens are not visiting our planet, and we are not going to their faraway homes anytime soon, indirect evidence for the existence of life on far-off planets is our best bet for answers."
+    "text": "Few questions are more captivating than the possibility of life elsewhere in the universe. But since aliens are not visiting our planet, and we are not going to their faraway homes anytime soon, indirect evidence for the existence of life on far-off planets is our best bet for answers.",
+    "zh": "很少有哪个问题比“宇宙中其他地方是否存在生命”更引人入胜。但既然外星人没有造访我们的星球，而我们也不会很快前往它们遥远的家园，那么遥远行星上存在生命的间接证据就是我们寻找答案的最大希望。"
    },
    {
     "n": 2,
-    "text": "The problem is that planets are much smaller and dimmer than their host stars, making their direct observation quite formidable. Fortunately astronomers have devised observational methods for detecting planets orbiting distant stars on our cosmic shore and, remarkably, for obtaining the approximate chemical composition of their atmospheres. That's where life comes in: If life exists on a global scale on a planet, it can leave signals in the atmosphere. Like fingerprints, different kinds of biological activity will leave specific atmospheric imprints. We see this, for instance, with the abundance of oxygen in our atmosphere produced by photosynthesis. The challenge for us is to decipher the message life leaves in alien atmospheres."
+    "text": "The problem is that planets are much smaller and dimmer than their host stars, making their direct observation quite formidable. Fortunately astronomers have devised observational methods for detecting planets orbiting distant stars on our cosmic shore and, remarkably, for obtaining the approximate chemical composition of their atmospheres. That's where life comes in: If life exists on a global scale on a planet, it can leave signals in the atmosphere. Like fingerprints, different kinds of biological activity will leave specific atmospheric imprints. We see this, for instance, with the abundance of oxygen in our atmosphere produced by photosynthesis. The challenge for us is to decipher the message life leaves in alien atmospheres.",
+    "zh": "问题在于，行星比它们的宿主恒星小得多、暗得多，直接观测它们相当困难。幸运的是，天文学家已经设计出观测方法，用于探测我们“宇宙海岸”上绕遥远恒星运行的行星，而且还能（这相当了不起）获取其大气的大致化学成分。生命就在这里登场：如果一颗行星上存在全球尺度的生命，它就会在大气中留下信号。就像指纹一样，不同种类的生物活动会留下特定的大气印记。例如，我们大气中由光合作用产生的丰富氧气就体现了这一点。我们面临的挑战，是破译生命在外星大气中留下的信息。"
    },
    {
     "n": 3,
-    "text": "That's going to take not just powerful telescopes but also new ways of thinking about how to decode the information hidden in the light captured from alien worlds. We propose that the information theory we now rely on to sift signals from noise in modern communications be used to detect signs of biological activity on other worlds. The approach comes in two steps: After capturing the light from the exoplanet, we use information theory to search for chemicals associated with the presence of life. The specific chemicals that exist in a distant world's atmosphere are to astrobiology as the letters of an alphabet are to communications."
+    "text": "That's going to take not just powerful telescopes but also new ways of thinking about how to decode the information hidden in the light captured from alien worlds. We propose that the information theory we now rely on to sift signals from noise in modern communications be used to detect signs of biological activity on other worlds. The approach comes in two steps: After capturing the light from the exoplanet, we use information theory to search for chemicals associated with the presence of life. The specific chemicals that exist in a distant world's atmosphere are to astrobiology as the letters of an alphabet are to communications.",
+    "zh": "这不仅需要强大的望远镜，还需要新的思维方式来解码从外星世界捕获的光中所隐藏的信息。我们提出，可以把现代通信中用来从噪声里筛选信号的信息理论，用于探测其他世界上的生物活动迹象。该方法分两步：在捕获系外行星的光之后，我们用信息理论来寻找与生命存在相关的化学物质。遥远世界大气中存在的特定化学物质，之于天体生物学，就如同字母表之于通信。"
    },
    {
     "n": 4,
-    "text": "Today, one particularly effective way to infer an exoplanet's chemical composition is through the use of transit spectroscopy. When a planet passes in front of its star, the planet's atmosphere absorbs some of the starlight. The resulting absorption spectrum bears a resemblance to the profile of a jagged mountain range, with the valleys corresponding to different chemical elements that absorb the light coming from the star. From this, we can, in principle, deduce the potential presence of biological activity on the planet."
+    "text": "Today, one particularly effective way to infer an exoplanet's chemical composition is through the use of transit spectroscopy. When a planet passes in front of its star, the planet's atmosphere absorbs some of the starlight. The resulting absorption spectrum bears a resemblance to the profile of a jagged mountain range, with the valleys corresponding to different chemical elements that absorb the light coming from the star. From this, we can, in principle, deduce the potential presence of biological activity on the planet.",
+    "zh": "如今，推断系外行星化学成分的一种特别有效的方法是凌星光谱法。当一颗行星从其恒星前方经过时，行星的大气会吸收部分星光。由此得到的吸收光谱看起来像锯齿状山脉的轮廓，其中的“山谷”对应吸收恒星光芒的不同化学元素。据此，我们原则上可以推断该行星上是否存在生物活动。"
    },
    {
     "n": 5,
-    "text": "Things sound very promising at first glance, until we start asking harder questions. To begin with, we assume that these biosignatures are for life as we know it here on the earth. Perhaps this is a good starting point, but how can we be sure that this is what we will find? Even so, what kinds of atmospheric biosignatures should we then look for? Also, if we are looking for some kind of earth-like planet, at what stage in its evolutionary history are we catching it? Life has radically changed the earth's atmosphere since it first emerged 3.5 billion years ago. An alien astronomer looking at us in our different geological epochs would notice drastic changes. In that time span, life has massively increased the earth's atmospheric oxygen and ozone, and has triggered fluctuations in methane. Finally, host stars come in various sizes and temperatures, and will transform over their lifespan. Different host stars — from hot yellow ones to cooler red ones — at different life cycle stages affect their planets differently."
+    "text": "Things sound very promising at first glance, until we start asking harder questions. To begin with, we assume that these biosignatures are for life as we know it here on the earth. Perhaps this is a good starting point, but how can we be sure that this is what we will find? Even so, what kinds of atmospheric biosignatures should we then look for? Also, if we are looking for some kind of earth-like planet, at what stage in its evolutionary history are we catching it? Life has radically changed the earth's atmosphere since it first emerged 3.5 billion years ago. An alien astronomer looking at us in our different geological epochs would notice drastic changes. In that time span, life has massively increased the earth's atmospheric oxygen and ozone, and has triggered fluctuations in methane. Finally, host stars come in various sizes and temperatures, and will transform over their lifespan. Different host stars — from hot yellow ones to cooler red ones — at different life cycle stages affect their planets differently.",
+    "zh": "乍听起来一切很有希望，直到我们开始提出更棘手的问题。首先，我们假定这些生物标志对应的是我们在地球上所知的这种生命。也许这是个不错的起点，但我们怎么能确定找到的就是它？即便如此，我们又该寻找哪些大气生物标志？还有，如果我们要找某种类地行星，我们捕捉到的它正处于其演化史上的哪个阶段？自 35 亿年前生命首次出现以来，生命已彻底改变了地球大气。一个外星天文学家在不同地质时期观察我们，会注意到巨大的变化。在那段时间里，生命大量增加了地球大气中的氧气和臭氧，并引发了甲烷的波动。最后，宿主恒星大小和温度各不相同，并在其生命周期中不断变化。不同的宿主恒星——从炽热的黄色恒星到较冷的红色恒星——处于不同生命周期阶段时，对各自行星的影响也不同。"
    },
    {
     "n": 6,
-    "text": "To address these questions, we used information theory as a diagnostic tool to search for potential signatures of life on earth analogs. We compared the spectral data from simulated exoplanets to our own earth's across a broad range of contexts: at different stages of their evolution and orbiting different host stars. The results suggest that our tool can reliably analyze real data from current and future observations to search for alien biosignatures. The measure we adapted from information theory, known as the Jensen-Shannon divergence, directly compares any two absorption spectra and quantifies how alike (or not) they are. It is an excellent discriminator of subtle variations in a planet's spectral patterns. A small value means the two compared worlds have very similar overall atmospheric composition; a large one means they are quite different. We then used a finer diagnostic tool to analyze a selection of specific wavelengths of light, the regions where the spectral signatures are most visible. With this, we can zero in on specific compounds, like carbon dioxide or methane, or two compounds appearing together, like methane and ozone, and directly compare their abundance on the two worlds."
+    "text": "To address these questions, we used information theory as a diagnostic tool to search for potential signatures of life on earth analogs. We compared the spectral data from simulated exoplanets to our own earth's across a broad range of contexts: at different stages of their evolution and orbiting different host stars. The results suggest that our tool can reliably analyze real data from current and future observations to search for alien biosignatures. The measure we adapted from information theory, known as the Jensen-Shannon divergence, directly compares any two absorption spectra and quantifies how alike (or not) they are. It is an excellent discriminator of subtle variations in a planet's spectral patterns. A small value means the two compared worlds have very similar overall atmospheric composition; a large one means they are quite different. We then used a finer diagnostic tool to analyze a selection of specific wavelengths of light, the regions where the spectral signatures are most visible. With this, we can zero in on specific compounds, like carbon dioxide or methane, or two compounds appearing together, like methane and ozone, and directly compare their abundance on the two worlds.",
+    "zh": "为解决这些问题，我们把信息理论当作诊断工具，在地球类似体上搜寻潜在的生命标志。我们在广泛情境下比较了模拟系外行星与地球自身的光谱数据：包括不同演化阶段以及绕不同宿主恒星运行的情形。结果表明，我们的工具能够可靠地分析当前和未来观测的真实数据，以搜寻外星生物标志。我们借用自信息理论的一种度量称为詹森-香农散度，它直接比较任意两个吸收光谱，并量化二者的相似（或不相似）程度。它是区分行星光谱模式细微差异的出色工具：数值小，意味着两个被比较的世界整体大气成分非常相似；数值大，则意味着二者差异很大。接着，我们又用一种更精细的诊断工具分析若干特定波长的光——即光谱特征最明显的区域。借此，我们可以锁定特定化合物（如二氧化碳或甲烷），或同时出现的两种化合物（如甲烷和臭氧），并直接比较它们在这两个世界上的丰度。"
    },
    {
     "n": 7,
-    "text": "For us, an exoplanet is an \"earth analog\" not only when it has a radius and mass close to the earth's, but also when its absorption spectrum is very close in information space to the earth's across our planet's multibillion-year history. This expands the concept of \"earth-like\" into its distant past (and possible future) when life's global fingerprints can be substantially different. We considered the earth during three stages of its evolution, from about two billion years ago when there was almost no oxygen in the atmosphere, to around 0.8 billion years ago when the oxygen level was at about 10%, and to, finally, the modern amount of 21%."
+    "text": "For us, an exoplanet is an \"earth analog\" not only when it has a radius and mass close to the earth's, but also when its absorption spectrum is very close in information space to the earth's across our planet's multibillion-year history. This expands the concept of \"earth-like\" into its distant past (and possible future) when life's global fingerprints can be substantially different. We considered the earth during three stages of its evolution, from about two billion years ago when there was almost no oxygen in the atmosphere, to around 0.8 billion years ago when the oxygen level was at about 10%, and to, finally, the modern amount of 21%.",
+    "zh": "对我们而言，一颗系外行星之所以是“地球类似体”，不仅在于它的半径和质量接近地球，还在于它的吸收光谱在信息空间中非常接近地球在数十亿年历史中的吸收光谱。这就把“类地”的概念拓展到了遥远的过去（以及可能的未来）——那时生命的全球印记可能大不相同。我们考察了地球演化的三个阶段：从约 20 亿年前大气中几乎没有氧气，到约 8 亿年前氧气含量约为 10%，最后到现代的 21%。"
    },
    {
     "n": 8,
-    "text": "The information measure we propose can distinguish between worlds based on their spectral signatures. But we must still be prudent, because a planet's age and its star's type can still confound our search for biosignatures. To confidently identify earth-like planets, we need to find exoplanets orbiting stars like our sun. Also, our information measure can be applied as a comparison basis to any kind of world, not just earth analogs. This means we conceivably could identify truly alien varieties of biological activity that don't conform to what we observe on the earth. Such openness and flexibility are vital in our search for life as we know it — and for life as we don't."
+    "text": "The information measure we propose can distinguish between worlds based on their spectral signatures. But we must still be prudent, because a planet's age and its star's type can still confound our search for biosignatures. To confidently identify earth-like planets, we need to find exoplanets orbiting stars like our sun. Also, our information measure can be applied as a comparison basis to any kind of world, not just earth analogs. This means we conceivably could identify truly alien varieties of biological activity that don't conform to what we observe on the earth. Such openness and flexibility are vital in our search for life as we know it — and for life as we don't.",
+    "zh": "我们提出的信息度量能够依据光谱特征区分不同的世界。但我们仍须谨慎，因为行星的年龄及其恒星类型仍会干扰我们对生物标志的搜寻。为了有把握地识别类地行星，我们需要找到绕类太阳恒星运行的系外行星。此外，我们的信息度量可以作为比较基准应用于任何类型的世界，而不仅限于地球类似体。这意味着，从理论上讲，我们有可能识别出与地球所见不符的真正“异类”的生物活动。这种开放性和灵活性，对于我们寻找“已知形态的生命”——以及“未知形态的生命”——都至关重要。"
    },
    {
     "n": 9,
-    "text": "We may not know whether we are alone in the cosmos yet, but advancements in technology are bringing us ever closer to finding life if it is hiding somewhere beyond the earth."
+    "text": "We may not know whether we are alone in the cosmos yet, but advancements in technology are bringing us ever closer to finding life if it is hiding somewhere beyond the earth.",
+    "zh": "我们或许还不知道自己在宇宙中是否孤独，但技术的进步正让我们越来越接近目标——如果生命藏在地球之外的某个地方，我们终将找到它。"
    }
   ],
   "words": 965
@@ -394,51 +478,63 @@ window.EN_R2 = [
   "paras": [
    {
     "n": 1,
-    "text": "Seven hundred meters beneath a hill in the rural expanses of the Kaiping area in Jiangmen lies one of China's largest underground laboratories – the Jiangmen Underground Neutrino Observatory (JUNO)."
+    "text": "Seven hundred meters beneath a hill in the rural expanses of the Kaiping area in Jiangmen lies one of China's largest underground laboratories – the Jiangmen Underground Neutrino Observatory (JUNO).",
+    "zh": "在江门开平地区乡村旷野的一座山丘之下 700 米深处，坐落着中国最大的地下实验室之一——江门中微子实验（JUNO）。"
    },
    {
     "n": 2,
-    "text": "Our journey to this hidden scientific sanctuary began with a ride of about 15 minutes in a dimly lit cable car, through a 1,266-meter-long sloping tunnel. The subterranean space was surprisingly warmer than expected, with the temperature of the rocky walls reaching up to 31°C, and the air was heavy with a stifling, damp heat."
+    "text": "Our journey to this hidden scientific sanctuary began with a ride of about 15 minutes in a dimly lit cable car, through a 1,266-meter-long sloping tunnel. The subterranean space was surprisingly warmer than expected, with the temperature of the rocky walls reaching up to 31°C, and the air was heavy with a stifling, damp heat.",
+    "zh": "我们前往这座隐秘科学圣地的旅程，始于乘坐约 15 分钟灯光昏暗的缆车，穿过一条 1,266 米长的倾斜隧道。地下的空间出乎意料地比预想的更热，岩壁温度高达 31°C，空气沉闷，弥漫着令人窒息的湿热。"
    },
    {
     "n": 3,
-    "text": "After donning protective clothing and helmets, and passing through a gusty shower infused with disinfectant in the air shower, we waited in anticipation. As the grand door to the main laboratory gradually opened, a colossal sphere came into sight. It was assembled with numerous components, with superacute detectors attached to catch and analyze elusive particles known as neutrinos."
+    "text": "After donning protective clothing and helmets, and passing through a gusty shower infused with disinfectant in the air shower, we waited in anticipation. As the grand door to the main laboratory gradually opened, a colossal sphere came into sight. It was assembled with numerous components, with superacute detectors attached to catch and analyze elusive particles known as neutrinos.",
+    "zh": "我们穿上防护服、戴上安全帽，穿过风淋间里带有消毒剂的气流喷淋，满怀期待地等待着。随着主实验室的大门缓缓开启，一个巨大的球体映入眼帘。它由众多部件组装而成，上面装有极其灵敏的探测器，用来捕捉和分析被称为中微子的神秘粒子。"
    },
    {
     "n": 4,
-    "text": "With a diameter of 35.4 meters, the 12-story-tall acrylic sphere is the core part of JUNO. Weighing approximately 600 tonnes and composed of 263 pieces of 12-centimeter-thick acrylic panels, it has been meticulously assembled from top to bottom by the construction team."
+    "text": "With a diameter of 35.4 meters, the 12-story-tall acrylic sphere is the core part of JUNO. Weighing approximately 600 tonnes and composed of 263 pieces of 12-centimeter-thick acrylic panels, it has been meticulously assembled from top to bottom by the construction team.",
+    "zh": "这个直径 35.4 米、有 12 层楼高的有机玻璃球是 JUNO 的核心部分。它重约 600 吨，由 263 块 12 厘米厚的有机玻璃板组成，由施工团队从上到下精心组装而成。"
    },
    {
     "n": 5,
-    "text": "The sphere is fixed by a stainless steel frame in the center of a 44-meter-deep cylindrical water tank. The interior of the sphere will be filled with 20,000 tonnes of liquid scintillator (LS) that can \"flash\" when detecting neutrinos. The water tank outside the sphere will be filled with 35,000 tonnes of ultrapure water, which is used to provide shielding against cosmic rays and radioactive background from the surrounding rocks."
+    "text": "The sphere is fixed by a stainless steel frame in the center of a 44-meter-deep cylindrical water tank. The interior of the sphere will be filled with 20,000 tonnes of liquid scintillator (LS) that can \"flash\" when detecting neutrinos. The water tank outside the sphere will be filled with 35,000 tonnes of ultrapure water, which is used to provide shielding against cosmic rays and radioactive background from the surrounding rocks.",
+    "zh": "球体由不锈钢网架固定在一个 44 米深的圆柱形水池中央。球体内部将灌入 2 万吨液体闪烁体（LS），它在探测到中微子时会“闪光”。球体外的水池将灌入 3.5 万吨超纯水，用于屏蔽宇宙射线和周围岩石产生的放射性本底。"
    },
    {
     "n": 6,
-    "text": "When passing through the sphere, neutrinos have a small chance of bumping into the hydrogen nuclei in the liquid, triggering extremely faint flashes, which can be detected by photo-multiplier tubes (PMTs). In the pitch-black environment, they act like \"eyes,\" capturing faint light signals and converting them into stronger electrical signals."
+    "text": "When passing through the sphere, neutrinos have a small chance of bumping into the hydrogen nuclei in the liquid, triggering extremely faint flashes, which can be detected by photo-multiplier tubes (PMTs). In the pitch-black environment, they act like \"eyes,\" capturing faint light signals and converting them into stronger electrical signals.",
+    "zh": "中微子穿过球体时，有很小的概率与液体中的氢原子核相撞，触发极其微弱的光闪，这些光闪可被光电倍增管（PMT）探测到。在漆黑的环境中，它们就像“眼睛”，捕捉微弱的光信号并将其转换为更强的电信号。"
    },
    {
     "n": 7,
-    "text": "Neutrinos are fundamental particles that hold crucial information about the universe. They are everywhere, pouring in from deep space, the sun, and the earth, and zipping through our bodies by the trillions every second. They are very tiny and seldom interact with anything, making them extremely elusive and hard to study. Moreover, neutrinos come in different types, or flavors, and they can switch from one type to another as they travel, a phenomenon known as neutrino oscillation. JUNO's primary objective is to figure out the neutrino mass hierarchy through the observation of the oscillation effect, which would offer clues to subatomic processes during the early days of the universe and help explain why matter is the way it is."
+    "text": "Neutrinos are fundamental particles that hold crucial information about the universe. They are everywhere, pouring in from deep space, the sun, and the earth, and zipping through our bodies by the trillions every second. They are very tiny and seldom interact with anything, making them extremely elusive and hard to study. Moreover, neutrinos come in different types, or flavors, and they can switch from one type to another as they travel, a phenomenon known as neutrino oscillation. JUNO's primary objective is to figure out the neutrino mass hierarchy through the observation of the oscillation effect, which would offer clues to subatomic processes during the early days of the universe and help explain why matter is the way it is.",
+    "zh": "中微子是携带宇宙关键信息的基本粒子。它们无处不在，从深空、太阳和地球倾泻而来，每秒有数万亿个穿过我们的身体。它们极其微小，很少与其他物质相互作用，因此极难捕捉、难以研究。此外，中微子有不同的类型（也称“味”），并且在传播过程中可以从一种类型转变为另一种，这一现象被称为中微子振荡。JUNO 的首要目标是通过观测振荡效应弄清中微子质量顺序，这将为宇宙早期亚原子过程提供线索，并有助于解释物质为何是如今这般模样。"
    },
    {
     "n": 8,
-    "text": "To study the neutrino mass hierarchy, the ideal location of the observatory is considered to be around 55 kilometers from a reactor and equidistant from all reactors: Reactors are expected to produce large numbers of neutrinos, and this distance is where the oscillation effect of neutrinos from reactors is most pronounced. This explains why the observatory is built beneath a hill in the Kaiping area, which is 53 kilometers from both Yangjiang and Taishan nuclear power plants. Additionally, the rocks of the hill serve as a shield against interference from cosmic rays."
+    "text": "To study the neutrino mass hierarchy, the ideal location of the observatory is considered to be around 55 kilometers from a reactor and equidistant from all reactors: Reactors are expected to produce large numbers of neutrinos, and this distance is where the oscillation effect of neutrinos from reactors is most pronounced. This explains why the observatory is built beneath a hill in the Kaiping area, which is 53 kilometers from both Yangjiang and Taishan nuclear power plants. Additionally, the rocks of the hill serve as a shield against interference from cosmic rays.",
+    "zh": "为研究中微子质量顺序，观测站的理想位置被认为应距反应堆约 55 公里，且与所有反应堆等距：反应堆预计会产生大量中微子，而在这个距离上，来自反应堆的中微子振荡效应最为显著。这解释了为何观测站建在开平地区的一座山丘之下——这里距阳江核电站和台山核电站均为 53 公里。此外，山体岩石还能屏蔽宇宙射线的干扰。"
    },
    {
     "n": 9,
-    "text": "Building this massive, complex facility is no easy task. The team of scientists and engineers has overcome numerous technological challenges, including the development of PMTs. Neutrino detection relies heavily on PMTs, especially large-sized ones, which can achieve higher photon detection efficiency."
+    "text": "Building this massive, complex facility is no easy task. The team of scientists and engineers has overcome numerous technological challenges, including the development of PMTs. Neutrino detection relies heavily on PMTs, especially large-sized ones, which can achieve higher photon detection efficiency.",
+    "zh": "建造这样一座庞大而复杂的设施绝非易事。科学家和工程师团队克服了众多技术挑战，包括光电倍增管的研制。中微子探测在很大程度上依赖 PMT，尤其是大尺寸 PMT，因为它们能实现更高的光子探测效率。"
    },
    {
     "n": 10,
-    "text": "Since the 1980s, one Japanese company has dominated the global market for large-sized PMTs, making a single 20-inch PMT very expensive. JUNO contains 20,000 20-inch PMTs, which would make the cost involved remarkably high. In response, Chinese scientists from the Institute of High Energy Physics of the Chinese Academy of Sciences (CAS) initiated research on PMTs in 2011 and actively promoted domestic production. In collaboration with relevant institutions and after four years of hard work, they developed a new type of 20-inch PMT suitable for neutrino detection. Its performance reached an advanced international level, with some indicators surpassing those of international counterparts."
+    "text": "Since the 1980s, one Japanese company has dominated the global market for large-sized PMTs, making a single 20-inch PMT very expensive. JUNO contains 20,000 20-inch PMTs, which would make the cost involved remarkably high. In response, Chinese scientists from the Institute of High Energy Physics of the Chinese Academy of Sciences (CAS) initiated research on PMTs in 2011 and actively promoted domestic production. In collaboration with relevant institutions and after four years of hard work, they developed a new type of 20-inch PMT suitable for neutrino detection. Its performance reached an advanced international level, with some indicators surpassing those of international counterparts.",
+    "zh": "自 20 世纪 80 年代以来，一家日本公司一直主导着全球大尺寸 PMT 市场，使得单个 20 英寸 PMT 价格高昂。JUNO 包含 2 万个 20 英寸 PMT，成本将因此极高。为此，中国科学院高能物理研究所（CAS）的中国科学家于 2011 年启动 PMT 研究，积极推动国产化。他们与相关机构合作，经过四年攻关，研制出适用于中微子探测的新型 20 英寸 PMT，其性能达到国际先进水平，部分指标超过国外同类产品。"
    },
    {
     "n": 11,
-    "text": "But this is just one of the team's many remarkable achievements. They also managed to excavate and build an underground cavern to accommodate the facility. Its arched roof, spanning 49.5 meters, sets a record in China. They innovated in the design of underwater electronic components, achieving aerospace-level reliability with a requirement of a failure rate of less than 0.5% within six years. They also created the world's most transparent LS after extensive research and experiments."
+    "text": "But this is just one of the team's many remarkable achievements. They also managed to excavate and build an underground cavern to accommodate the facility. Its arched roof, spanning 49.5 meters, sets a record in China. They innovated in the design of underwater electronic components, achieving aerospace-level reliability with a requirement of a failure rate of less than 0.5% within six years. They also created the world's most transparent LS after extensive research and experiments.",
+    "zh": "但这只是该团队众多卓越成就中的一项。他们还开挖并建造了一个地下洞室来容纳这套设施，其跨度 49.5 米的拱顶创下国内纪录。他们在水下电子元器件设计上大胆创新，实现了航天级可靠性，要求六年内失效率低于 0.5%。经过大量研究和实验，他们还研制出了世界上最透明的液体闪烁体。"
    },
    {
     "n": 12,
-    "text": "JUNO, launched by the CAS and the Guangdong government in 2015, is expected to operate for at least 30 years. It would be the first of several next-generation neutrino observatories worldwide, which makes it a spearhead in a new era of physics. According to a physicist at the University of Melbourne, its size, shielded environment, and proximity to nuclear power sources will make it one of the most sensitive neutrino detectors in the world. \"It's on track to be a winner.\""
+    "text": "JUNO, launched by the CAS and the Guangdong government in 2015, is expected to operate for at least 30 years. It would be the first of several next-generation neutrino observatories worldwide, which makes it a spearhead in a new era of physics. According to a physicist at the University of Melbourne, its size, shielded environment, and proximity to nuclear power sources will make it one of the most sensitive neutrino detectors in the world. \"It's on track to be a winner.\"",
+    "zh": "JUNO 于 2015 年由中国科学院和广东省政府启动，预计将运行至少 30 年。它将是全球若干下一代中微子观测站中的第一个，这使它成为物理学新时代的先锋。据墨尔本大学的一位物理学家所言，其规模、屏蔽环境以及靠近核电来源的位置，将使它成为世界上最灵敏的中微子探测器之一。“它有望成为赢家。”"
    }
   ],
   "words": 822

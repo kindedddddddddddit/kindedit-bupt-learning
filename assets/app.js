@@ -99,7 +99,7 @@
         <a class="route-card" href="#topics">
           <span class="route-kicker">02 / UNITS</span>
           <b>按单元背课内</b>
-          <p>词汇、短语、课文概览、Reading 2 精读原文（点词看音标/释义/发音）、汉译英段落与参考译文。</p>
+          <p>词汇、短语、课文概览、Reading 2 精读原文与逐段译文（点词看音标/释义/发音）、汉译英段落与参考译文。</p>
         </a>
         <a class="route-card" href="#cet4">
           <span class="route-kicker">03 / CET-4</span>
@@ -114,7 +114,7 @@
         <a class="route-card" href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">
           <span class="route-kicker">05 / PDF</span>
           <b>打印/离线复习 PDF</b>
-          <p>题型策略 + 八单元词汇/短语/16 篇课文概览 + 翻译 + 写作 + 四级速查 + Reading 2 精读原文，一册带走。</p>
+          <p>题型策略 + 八单元词汇/短语/16 篇课文概览 + 翻译 + 写作 + 四级速查 + Reading 2 精读原文与逐段译文，一册带走。</p>
         </a>
       </div>
 
@@ -350,6 +350,20 @@
     if (p) speakEn(p.text, 0.95);
   }
 
+  function r2ZhHidden() {
+    try { return localStorage.getItem('en_r2_zh') === '1'; } catch (e) { return false; }
+  }
+  function toggleR2Zh(btn) {
+    const wrap = btn.closest('.r2-topic');
+    const box = wrap && wrap.querySelector('.r2-text');
+    if (!box) return;
+    const hide = !box.classList.contains('hide-zh');
+    box.classList.toggle('hide-zh', hide);
+    btn.textContent = hide ? '显示译文' : '隐藏译文';
+    btn.setAttribute('aria-pressed', hide ? 'true' : 'false');
+    try { localStorage.setItem('en_r2_zh', hide ? '1' : '0'); } catch (e) {}
+  }
+
   function renderR2Section(u) {
     const r = R2.find((x) => Number(x.no) === Number(u.no));
     if (!r) return '';
@@ -364,16 +378,20 @@
       const g = GLOSS[k];
       return `<button type="button" class="r2-list-item" data-w="${esc(k)}"><b>${esc(k)}</b><span class="r2-li-ipa">${g[0] ? '/' + esc(g[0]) + '/' : ''}</span><span class="r2-li-zh">${esc(g[1])}</span></button>`;
     }).join('');
+    const zhHide = r2ZhHidden();
+    const zhCount = r.paras.filter((p) => p.zh).length;
     return `
-      <div class="section-head"><h2>四、Reading 2 精读</h2><span class="section-note">全文 ${r.words} 词 · 标注 ${keys.size} 个重点词 · 点虚线下划线词看音标、释义与发音</span></div>
+      <div class="section-head"><h2>四、Reading 2 精读</h2><span class="section-note">全文 ${r.words} 词 · 标注 ${keys.size} 个重点词 · 中英逐段对照 · 点词看音标、释义与发音</span></div>
       <div class="topic r2-topic">
         <div class="topic-head"><span class="topic-no">精读</span><h3>${esc(r.title)}</h3><div class="topics-tags"><span class="tag">${r.paras.length} 段</span><span class="tag">${keys.size} 重点词</span><span class="tag">${r.words} 词</span></div></div>
         <div class="topic-body">
-          <div class="note"><b>怎么用</b><p>除最基础的虚词（a / the / of / and 等）外全文标注，宁多勿漏：<b>虚线下划线</b>的词都能点，弹出音标、中文释义和 🔊 朗读；每段末尾的 🔊 可朗读整段。词表见文末「本单元精读重点词表」。</p></div>
-          <div class="r2-text">
+          <div class="note"><b>怎么用</b><p>除最基础的虚词（a / the / of / and 等）外全文标注，宁多勿漏：<b>虚线下划线</b>的词都能点，弹出音标、中文释义和 🔊 朗读；每段末尾的 🔊 可朗读整段；每段英文下方附<b>中文译文</b>（共 ${zhCount} 段），点右上「隐藏译文」可遮住中文自测。词表见文末「本单元精读重点词表」。</p></div>
+          <div class="r2-bar"><span class="r2-bar-tip">中英逐段对照 · 可隐藏译文自测</span><button type="button" class="r2-zh-toggle" data-r2-zh-toggle aria-pressed="${zhHide ? 'true' : 'false'}">${zhHide ? '显示译文' : '隐藏译文'}</button></div>
+          <div class="r2-text${zhHide ? ' hide-zh' : ''}">
             ${r.paras.map((p) => `
               ${p.h ? `<h4 class="r2-sub">${esc(p.h)}</h4>` : ''}
-              <p class="r2-p"><span class="r2-n" aria-hidden="true">${p.n}</span>${r2Annotate(p.text)}<button type="button" class="r2-say r2-say-p" data-say-para="${esc(r.no)}:${p.n}" title="朗读本段" aria-label="朗读第 ${p.n} 段">🔊</button></p>`).join('')}
+              <p class="r2-p"><span class="r2-n" aria-hidden="true">${p.n}</span>${r2Annotate(p.text)}<button type="button" class="r2-say r2-say-p" data-say-para="${esc(r.no)}:${p.n}" title="朗读本段" aria-label="朗读第 ${p.n} 段">🔊</button></p>
+              ${p.zh ? `<p class="r2-zh">${esc(p.zh)}</p>` : ''}`).join('')}
           </div>
           <details class="r2-list-wrap">
             <summary>本单元精读重点词表（${keys.size} 词，点词看音标、听发音）</summary>
@@ -848,6 +866,8 @@
     }
     const wBtn = t.closest('.r2w, .r2-list-item');
     if (wBtn) { e.preventDefault(); openR2Pop(wBtn); return; }
+    const zhBtn = t.closest('.r2-zh-toggle');
+    if (zhBtn) { e.preventDefault(); toggleR2Zh(zhBtn); return; }
     if (t.closest('.r2-pop-close')) { closeR2Pop(); return; }
     if (r2Pop && !r2Pop.hidden && !t.closest('.r2-pop')) closeR2Pop();
   });
