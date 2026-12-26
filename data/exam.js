@@ -1839,8 +1839,8 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     source: "2020–2021 期末 · 一、 填空题 · 自解",
     title: "若已知 int a[5], b[4][5]; i…",
     question: "<p>若已知 int a[5], b[4][5]; int *p=a, *q=&amp;b[0][0]; 则 a[i] 可以用指针表示成<b class=\"blank\">____</b>、<b class=\"blank\">____</b>和<b class=\"blank\">____</b>三种形式；b[i][j] 可以用指针变量 q 表示成<b class=\"blank\">____</b>。</p>",
-    answer: "<p>p[i]、*(p+i)、*(a+i)；*(q + 5*i + j)</p>",
-    explain: "<p>p 指向 a[0]，下标法与指针加法等价；二维数组按行连续存放，b[i][j] 距首元素 5×i+j 个位置。</p>"
+    answer: "<p>p[i]、*(p+i)、*(a+i)；按原卷的线性偏移模型为 *(q + 5*i + j)，标准 C++17 跨行访问应使用行指针。</p>",
+    explain: "<p>p 指向 a[0]，下标法与指针加法等价；二维数组按行连续存放，b[i][j] 距首元素 5×i+j 个位置。但 q 指向第一行内的元素，不能用它跨行解引用。应写 int (*row)[5] = b; 再用 *(*(row+i)+j)，其中 0≤i&lt;4，0≤j&lt;5。</p>"
   },
   {
     id: 'ex-235', no: '真 209', chapter: 'ch2', kind: 'exam',
