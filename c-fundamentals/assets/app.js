@@ -10,10 +10,11 @@
   'use strict';
 
   const CHAPTERS = window.CPP_CHAPTERS || [];
-  const EXAMPLES = window.CPP_EXAMPLES || [];
-  const QUIZ = window.CPP_QUIZ || [];
-  const EXAM_TOPICS = window.CPP_EXAM_TOPICS || {};
-  const PRACTICE = EXAMPLES.filter((e) => e.kind === 'practice');
+  const bank = window.CPP_BANK;
+  const EXAMPLES = bank.items.map(q => q.example);
+  const PRACTICE = window.CPP_EXAMPLES.filter(e => e.kind === 'practice');
+  const bankSummary = () => Object.entries(bank.origins).map(([k, label]) =>
+    `${label} ${bank.items.filter(q => q.origin === k).length}`).join(' · ');
   const ALGO = window.CPP_ALGO || [];
   const STL = window.CPP_STL || [];
   const GLOSSARY = window.CPP_GLOSSARY || [];
@@ -65,7 +66,7 @@
     return null;
   };
   const chapterOfExample = (e) => findChapter(e.chapter) || CHAPTERS[0];
-  const exampleTopics = (e) => e.topics || EXAM_TOPICS[e.id] || [];
+  const exampleTopics = e => e.topics;
 
   function reviewLinks(ids) {
     const topics = ids.map(findTopic).filter(Boolean);
@@ -191,7 +192,7 @@
   }
 
   /* 正文里每个关键字只在首次出现时标成可点，避免满屏下划线 */
-  const KW_SKIP = 'summary, a, code, pre, button, kbd, h1, h2, h3, .tag, .crumb, .ch-kicker, .ans-tag, .tr-no, .q-no';
+  const KW_SKIP = 'select, option, .bank-tools, summary, a, code, pre, button, kbd, h1, h2, h3, .tag, .crumb, .ch-kicker, .ans-tag, .tr-no, .q-no';
   function markProseKeywords(root) {
     if (!AUTO_KEYS.length) return;
 
@@ -339,9 +340,9 @@
           <div class="hero-stat"><b>${CHAPTERS.length}</b><span>章</span></div>
           <div class="hero-stat"><b>${totalTopics}</b><span>个考点</span></div>
           <div class="hero-stat"><b>${EXAMPLES.length}</b><span>道例题</span></div>
-          <div class="hero-stat"><b>${quizPool().length}</b><span>道可测</span></div>
+          <div class="hero-stat"><b>${window.CPP_MOCK.length}</b><span>道原创模拟</span></div>
         </div>
-        ${examCount ? `<p class="hero-note">其中 ${examCount} 道来自历年期末真题：每题都给出简答与解析，卷面没印答案的按知识点补全，选项自相矛盾的整题剔除。</p>` : ''}
+        <p class="hero-note">含 ${examCount} 道历年真题。例题库与逐题练习共用同一批题目，可按考点、来源和难度组合筛选。</p>
       </section>
 
       <div class="section-head">
@@ -357,7 +358,7 @@
         <a class="route-card" href="#examples">
           <span class="route-kicker">02 / EXAMPLES</span>
           <b>看例题学写法</b>
-          <p>课件示例 + 历年真题，先自己判断再展开。</p>
+          <p>从课件例题读方法，按知识点选真题或原创模拟。</p>
         </a>
         <a class="route-card" href="#quiz">
           <span class="route-kicker">03 / QUIZ</span>
@@ -485,7 +486,8 @@
       return;
     }
     state.quiz = null;
-    practice.chooseChapter(link.dataset.chapterQuiz);
+    const { chapterQuiz, section, origin, level } = link.dataset;
+    practice.chooseChapter(chapterQuiz, section, origin, level);
   });
 
 
@@ -545,9 +547,9 @@
     const pos = flatTopics.findIndex((x) => x.t.id === topicId);
     const prev = flatTopics[pos - 1];
     const next = flatTopics[pos + 1];
-    const related = [...PRACTICE, ...EXAMPLES.filter((e) => e.kind !== 'practice')]
-      .filter((e) => exampleTopics(e).includes(topicId));
-
+    const related = EXAMPLES.filter(e => exampleTopics(e).includes(topicId));
+    const f = { chapter: ch.id, section: topicId };
+    const primary = bank.items.filter(q => bank.match(q, f));
 
     main.innerHTML = `
       ${crumb([
@@ -563,8 +565,11 @@
         </div>
         <div class="topic-body">${notesOnly ? `<a class="read-more" href="#t-${t.id}">← 回看引导例题</a>` : lesson(t, true)}
           ${t.html}
-          ${related.length ? `<h4>从这一节去做题</h4><ul>${related.map((e) =>
-            `<li><a href="#e-${e.id}">${esc(e.no)} · ${esc(e.title)}</a></li>`).join('')}</ul>` : ''}
+          <h4>练这一节</h4>
+          <div class="lesson-links">${drillLink(f, '逐题练习')}
+            <a href="${esc(bankAddress(ch.id, f))}">查看本节 ${primary.length} 道题 →</a></div>
+          <details><summary>相关题目（含跨节考点）</summary><ul>${related.map(e =>
+            `<li><a href="#e-${e.id}">${bank.levels[e.level]} · ${esc(e.no)} · ${esc(e.title)}</a></li>`).join('')}</ul></details>
         </div>
       </article>
       ${pager(
@@ -591,125 +596,125 @@
   }
 
   /* ---------------- 例题：总览 ---------------- */
-  function renderExamples() {
-    const cards = CHAPTERS.map((ch) => {
-      const list = EXAMPLES.filter((e) => e.chapter === ch.id);
-      const real = list.filter((e) => e.kind === 'exam').length;
-      return `
-        <a class="chapter-card" href="#x-${ch.id}">
-          <div class="cc-top">
-            <span class="cc-no">${esc(ch.no)}</span>
-            <h3>${esc(ch.title)}</h3>
-          </div>
-          <p>${real ? `含 ${real} 道历年真题` : '课件示例题'}</p>
-          <span class="cc-foot">${list.length} 道例题</span>
-        </a>`;
-    }).join('');
+  const levelTip = '基础题认语法和单条语句，典型题追踪几步状态变化，提高题综合多处调用、对象生存期或完整编写。难度由本站按解题过程评定。';
 
-    main.innerHTML = `
-      <div class="chapter-head">
-        <div class="ch-kicker">EXAMPLES · ${EXAMPLES.length} 道</div>
-        <h1>例题库</h1>
-        <p>按《C++ 期末题目整理》的章内序号搜索，如「第7章第2题」，也可以搜「例22」「真44」。想自己写代码，可到 <a href="#practice">编程训练</a> 连着做推演、补全和编写。</p>
-      </div>
-      <div class="chapter-board">${cards}</div>`;
+  function drillLink(f, label) {
+    return `<a class="bank-go" href="#quiz" data-chapter-quiz="${esc(f.chapter || '')}"
+      data-section="${esc(f.section || '')}" data-origin="${esc(f.origin || '')}" data-level="${esc(f.level || '')}">${esc(label)} →</a>`;
   }
 
-  /* ---------------- 例题：单章 ---------------- */
+  function bankAddress(chapter, f = {}) {
+    const query = new URLSearchParams();
+    for (const key of ['origin', 'level', 'section']) if (f[key]) query.set(key, f[key]);
+    return (chapter ? '#x-' + chapter : '#examples') + (query.size ? '?' + query : '');
+  }
+
+  function bankFilters(ch) {
+    const params = new URLSearchParams(location.hash.split('?')[1]);
+    const f = {
+      chapter: ch?.id || '',
+      section: ch?.topics.find(t => t.id === params.get('section'))?.id || '',
+      origin: Object.hasOwn(bank.origins, params.get('origin')) ? params.get('origin') : '',
+      level: Object.hasOwn(bank.levels, params.get('level')) ? params.get('level') : ''
+    };
+    const list = bank.items.filter(q => bank.match(q, f));
+    const options = (items, key) => Object.entries(items).map(([id, name]) =>
+      `<option value="${id}" ${id === f[key] ? 'selected' : ''}>${esc(name)}</option>`).join('');
+    const tabs = [['', '全部难度'], ...Object.entries(bank.levels)];
+    const html = `<div class="bank-tools">
+      <nav class="bank-levels" aria-label="难度">${tabs.map(([level, label]) => {
+        const next = { ...f, level };
+        const count = bank.items.filter(q => bank.match(q, next)).length;
+        return `<a href="${esc(bankAddress(ch?.id, next))}" ${f.level === level ? 'aria-current="true"' : ''}>${label} <b>${count}</b></a>`;
+      }).join('')}</nav>
+      <div class="bank-row">
+        <select aria-label="题目来源" data-bank="origin"><option value="">全部来源</option>${options(bank.origins, 'origin')}</select>
+        ${ch ? `<select aria-label="考点小节" data-bank="section"><option value="">全部小节</option>${options(Object.fromEntries(ch.topics.map(t => [t.id, t.no + ' ' + t.title])), 'section')}</select>` : ''}
+        ${list.length ? drillLink(f, '逐题练习') : ''}
+      </div>
+      ${!list.length ? `<p>当前组合没有收录题目。<a href="${bankAddress(ch?.id)}">查看全部来源和难度</a></p>` : ''}
+    </div>`;
+    return { f, list, html };
+  }
+
+  main.addEventListener('change', e => {
+    if (!e.target.matches('[data-bank]')) return;
+    const query = new URLSearchParams(location.hash.split('?')[1]);
+    if (e.target.value) query.set(e.target.dataset.bank, e.target.value);
+    else query.delete(e.target.dataset.bank);
+    location.hash = location.hash.split('?')[0] + (query.size ? '?' + query : '');
+  });
+
+  function renderExamples() {
+    const { f, list, html } = bankFilters();
+    const cards = CHAPTERS.map(ch => {
+      const group = list.filter(q => q.chapter === ch.id);
+      if (!group.length) return '';
+      const real = group.filter(q => q.origin === 'exam').length;
+      return `<a class="chapter-card" href="${esc(bankAddress(ch.id, f))}">
+        <div class="cc-top"><span class="cc-no">${esc(ch.no)}</span><h3>${esc(ch.title)}</h3></div>
+        <p>${Object.entries(bank.levels).map(([k, name]) => name + ' ' + group.filter(q => String(q.level) === k).length).join('　')}</p>
+        <span class="cc-foot">共 ${group.length} 道 · 其中真题 ${real} 道</span>
+      </a>`;
+    }).join('');
+    main.innerHTML = `
+      <div class="chapter-head">
+        <div class="ch-kicker">EXAMPLES · ${bank.items.length} 道</div>
+        <h1>例题库</h1>
+        <p>${bankSummary()}。可搜「第7章第2题」「真44」「模拟16」。</p>
+        <div class="lesson-links"><a href="#examples?origin=mock">只看模拟题</a><a href="#practice">按组练编程</a></div>
+        <details class="rating-tip"><summary>难度怎么分？</summary>${levelTip}</details>
+      </div>
+      ${html}<div class="chapter-board">${cards}</div>`;
+  }
+
   function renderChapterExamples(chId) {
-    const idx = CHAPTERS.findIndex((c) => c.id === chId);
+    const idx = CHAPTERS.findIndex(c => c.id === chId);
     const ch = CHAPTERS[idx];
     if (!ch) { renderExamples(); return; }
-    const list = EXAMPLES.filter((e) => e.chapter === ch.id);
-    const prevCh = CHAPTERS[idx - 1];
-    const nextCh = CHAPTERS[idx + 1];
-
-    const ordered = [...list.filter((e) => e.kind === 'practice'), ...list.filter((e) => e.kind !== 'practice')];
-    const cards = ordered.map((e) => `
-      <article class="example" id="e-${e.id}">
-        <div class="example-head">
-          <span class="ex-no">${esc(e.no)}</span>
-          <h3>${esc(e.title)}</h3>
-        </div>
-        ${bookNumbers[e.id] ? `<div class="ex-source">题集 ${bookLabel(e)} · ${esc(e.source || '课件例题')}</div>` : ''}
-        <div class="example-body">
-          <div class="example-q">${e.question}</div>
-          ${e.kind === 'practice' ? '' : `<details>
-            <summary>展开答案与解析</summary>
-            <div class="answer">${
-              e.kind === 'exam'
-                ? `<div class="ans-row"><span class="ans-tag">答案</span><div class="ans-text">${e.answer}</div></div>
-                   <div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain || ''}</div></div>`
-                : `${e.answer}${e.explain ? `<div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain}</div></div>` : ''}`
-            }</div>
-          </details>`}
-          ${traceLinks(e)}
-          ${reviewLinks(exampleTopics(e))}
-        </div>
-      </article>`).join('');
-
+    const { f, list, html } = bankFilters(ch);
+    const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
+    const across = { origin: f.origin, level: f.level };
     main.innerHTML = `
-      ${crumb([{ label: '例题库', href: '#examples' }, { label: `第 ${ch.no} 章 ${ch.title}` }])}
+      ${crumb([{ label: '例题库', href: bankAddress('', across) }, { label: `第 ${ch.no} 章 ${ch.title}` }])}
       <div class="chapter-head">
-        <div class="ch-kicker">第 ${esc(ch.no)} 章 · ${list.length} 道</div>
+        <div class="ch-kicker">第 ${esc(ch.no)} 章 · 当前 ${list.length} 道</div>
         <h1>${esc(ch.title)}</h1>
-        <p>${esc(ch.summary)}</p>
+        <p>按主考点筛选，每道题只计一次。题卡下方可回看关联知识点。</p>
       </div>
-      ${cards || '<p class="search-empty">这一章还没有例题。</p>'}
+      ${html}
+      ${list.map(q => exampleCard(q.example)).join('')}
       <div class="pager">
-        ${prevCh ? `<a class="pg prev" href="#x-${prevCh.id}"><span>上一章</span><b>${esc(prevCh.no)} ${esc(prevCh.title)}</b></a>` : '<span class="pg is-empty"></span>'}
-        ${nextCh ? `<a class="pg next" href="#x-${nextCh.id}"><span>下一章</span><b>${esc(nextCh.no)} ${esc(nextCh.title)}</b></a>` : '<span class="pg is-empty"></span>'}
+        ${prev ? `<a class="pg prev" href="${esc(bankAddress(prev.id, across))}"><span>上一章</span><b>${esc(prev.title)}</b></a>` : '<span></span>'}
+        ${next ? `<a class="pg next" href="${esc(bankAddress(next.id, across))}"><span>下一章</span><b>${esc(next.title)}</b></a>` : '<span></span>'}
       </div>`;
-    applyHighlight(main);
     markChapter(ch.id);
+    applyHighlight(main);
   }
 
-  /* ---------------- 随堂测验 ----------------
-     每一轮从题库里随机抽 20 道：真题的选择 / 判断 / 填空 + 课件随堂单选。
-     抽题用 Fisher–Yates，随机源优先 crypto.getRandomValues。
-     ------------------------------------------ */
-  const QUIZ_SIZE = 20;
-  const QUIZ_QUOTA = { mcq: 12, tf: 4, fill: 4 };
-  const QUIZ_LABEL = { mcq: '选择题', tf: '判断题', fill: '填空题' };
+  function exampleCard(e) {
+    const q = bank.byId.get(e.id);
+    const src = [bank.origins[e.origin], bookLabel(e), e.source].filter(Boolean).join(' · ');
+    return `<article class="example" id="e-${esc(e.id)}">
+      <div class="example-head">
+        <span class="grade" data-level="${e.level}">${bank.levels[e.level]}</span>
+        <span class="ex-no">${esc(e.no)}</span><h3>${esc(e.title)}</h3>
+      </div>
+      <div class="ex-source">${esc(src)} · ${QUIZ_LABEL[q.kind]}</div>
+      <div class="example-body">
+        <div class="example-q">${e.question}</div>
+        <details><summary>展开答案与解析</summary>
+          <div class="answer">${e.answer}${e.explain ? `<div class="ex-why">${e.explain}</div>` : ''}</div>
+        </details>
+        ${e.trace ? `<a class="trace-link" href="#trace-${e.trace}">回看原场景</a>` : traceLinks(e)}
+        ${reviewLinks(exampleTopics(e))}
+      </div>
+    </article>`;
+  }
+
+  const QUIZ_LABEL = { mcq: '选择题', tf: '判断题', fill: '填空题', self: '解答自核' };
   const QUIZ_KEY = 'cpp-review-quiz-history-v1';
-
-  let poolCache = null;
-
-  function quizPool() {
-    if (poolCache) return poolCache;
-    const pool = [];
-    EXAMPLES.forEach((e) => {
-      const z = e.quiz;
-      if (!z) return;
-      pool.push({
-        id: e.id,
-        kind: z.type,
-        chapter: e.chapter,
-        topics: exampleTopics(e),
-        source: e.source || '例题库',
-        // 选择题的选项会单独渲染成按钮，题干里自带的选项列表要摘掉
-        accept: z.accept || [],
-        html: z.stem ? `<p>${esc(z.stem)}</p>` : e.question.replace(/<ol class="opt-list">[\s\S]*?<\/ol>/g, ''),
-        options: z.options ? z.options.map(esc) : null,
-        answer: z.answer,
-        explain: e.explain || ''
-      });
-    });
-    QUIZ.forEach((q) => {
-      pool.push({
-        id: q.id,
-        kind: 'mcq',
-        chapter: q.chapter,
-        source: q.id.startsWith('cpp-extra-') ? '分章补充练习' : '课件随堂题',
-        html: /<(p|pre|div|ul|ol)\b/i.test(q.q) ? q.q : `<p>${q.q}</p>`,
-        options: q.options,
-        answer: q.answer,
-        explain: q.explain || ''
-      });
-    });
-    poolCache = pool;
-    return pool;
-  }
+  const quizPool = () => bank.items;
 
   function randInt(n) {
     const c = window.crypto;
@@ -733,7 +738,7 @@
   }
 
   const practice = createPractice({
-    key: 'cpp-review-wrong-v1', chapters: CHAPTERS, kinds: QUIZ_LABEL, shuffle: shuffled, quota: QUIZ_QUOTA
+    key: 'cpp-review-wrong-v1', chapters: CHAPTERS, kinds: QUIZ_LABEL, shuffle: shuffled, bank
   });
 
   function startQuiz(retry) {
@@ -757,6 +762,7 @@
   }
 
   function judgeQuiz(q, value) {
+    if (q.kind === 'self') return value === true;
     if (q.kind === 'fill') {
       const given = normText(value);
       return !!given && [q.answer, ...q.accept].some(ans => normText(ans) === given);
@@ -804,19 +810,15 @@
   /* ---- 起始页 ---- */
   function renderQuizHome() {
     const pool = quizPool();
-    const count = { mcq: 0, tf: 0, fill: 0 };
-    pool.forEach((q) => { count[q.kind] += 1; });
+    const selfCount = pool.filter(q => q.kind === 'self').length;
     const hist = loadHistory();
     const rounds = hist.length;
-    const totalScore = hist.reduce((n, h) => n + h.score, 0);
-    const totalQ = hist.reduce((n, h) => n + h.total, 0);
-    const avg = totalQ ? Math.round((totalScore / totalQ) * 100) : 0;
 
     const rows = hist.slice(0, 10).map((h, i) => {
       const rate = Math.round((h.score / h.total) * 100);
       const tone = rate >= 85 ? 'ok' : rate >= 60 ? 'mid' : 'low';
       return `<li class="hist-row">
-        <span class="hr-no">第 ${rounds - i} 轮</span>
+        <span class="hr-no">第 ${rounds - i} 轮${h.reviewed ? ` · 自核 ${h.reviewed}` : ''}</span>
         <span class="hr-score">${h.score}<i>/${h.total}</i></span>
         <span class="hr-bar"><i class="tone-${tone}" style="width:${rate}%"></i></span>
         <span class="hr-rate">${rate}%</span>
@@ -826,23 +828,13 @@
     }).join('');
 
     main.innerHTML = `
-      <section class="quiz-hero">
-        <p class="hero-eyebrow">Quiz / 分章练习</p>
+      <section class="chapter-head quiz-intro">
+        <div class="ch-kicker">QUIZ · ${pool.length} 道可练</div>
         <h1>随堂测验</h1>
-        <p>按章节和题型练习历年真题、课件随堂题与补充练习。每轮不重复，交卷后可查看逐题解析。</p>
-        <div class="qh-stats">
-          <div class="qh-stat"><b>${pool.length}</b><span>题库总量</span></div>
-          <div class="qh-stat"><b>${QUIZ_SIZE}</b><span>默认题量</span></div>
-          <div class="qh-stat"><b>${count.mcq}<i>/</i>${count.tf}<i>/</i>${count.fill}</b><span>选择 / 判断 / 填空</span></div>
-          <div class="qh-stat"><b>${rounds}</b><span>已完成轮次</span></div>
-        </div>
-        <div class="qh-actions">
-          <button class="btn-start" type="button" id="quiz-start">开始测试</button>
-          ${rounds ? `<span class="qh-avg">历史平均正确率 <b>${avg}%</b></span>` : '<span class="qh-avg">还没有记录，这一轮就是第 1 次。</span>'}
-        </div>
-        <p class="qh-tip">这里练选择、判断和短填空。想练完整程序的推演、补全和编写，可以打开 <a href="#practice">编程训练</a>。</p>
+        <p>选择章节，再选知识点。混合难度从简单题开始，想专练新题可选「原创模拟」。</p>
       </section>
-      <div id="practice-controls"></div>
+      <div id="practice-controls"><button class="btn-start" type="button" id="quiz-start">开始练习</button></div>
+      <p class="quiz-rules">选择、判断和填空自动判分（${pool.length-selfCount} 道）。解答题（${selfCount} 道）先独立完成，再对照步骤自核。</p>
       <div class="section-head">
         <h2>历史成绩</h2>
         <span class="section-note">本机保存，最多留 40 轮</span>
@@ -850,7 +842,7 @@
       ${rounds
         ? `<ol class="hist">${rows}</ol>
            <p class="hist-foot"><button class="btn-mini ghost" type="button" id="quiz-clear">清空历史记录</button></p>`
-        : '<p class="quiz-empty">还没有测过。点上面的「开始测试」，第一轮成绩会出现在这里。</p>'}
+        : '<p class="quiz-empty">还没有测过。点上面的「开始练习」，第一轮成绩会出现在这里。</p>'}
     `;
     practice.mount(pool);
   }
@@ -866,7 +858,10 @@
     const pct = Math.round((done / total) * 100);
 
     let inputs = '';
-    if (q.kind === 'mcq') {
+    if (q.kind === 'self') {
+      inputs = m ? '' : `<div class="self-prompt"><p>先写下输出、思路或代码，完成后再核对。</p>
+        <button class="btn-mini" id="q-reveal" type="button">查看答案与步骤</button></div>`;
+    } else if (q.kind === 'mcq') {
       inputs = `<div class="opts">${q.options.map((op, k) => `
         <button class="opt" type="button" data-qpick="${k}">
           <span class="opt-key">${'ABCD'[k]}</span>
@@ -889,14 +884,15 @@
         <div class="qt-bar"><i id="q-bar" style="width:${pct}%"></i></div>
         <div class="qt-meta">
           <span class="qt-step">第 <b>${s.idx + 1}</b> / ${total} 题</span>
-          <span class="qt-right" id="q-right">答对 ${right}</span>
+          <span class="qt-right" id="q-right">通过 ${right}</span>
           <span class="qt-timer" id="q-timer">${fmtClock(Date.now() - s.startedAt)}</span>
           <button class="quiz-quit" type="button" id="q-quit">退出</button>
         </div>
       </div>
 
-      <article class="q-card q-live">
+      <article class="q-card q-live" data-question="${q.id}">
         <div class="q-tags">
+          <span class="grade" data-level="${q.level}">${bank.levels[q.level]}</span>
           <span class="q-type">${QUIZ_LABEL[q.kind]}</span>
           <span class="q-src">${esc(q.source)}</span>
         </div>
@@ -904,7 +900,7 @@
         ${inputs}
         <div class="q-explain" id="q-explain" hidden></div>
         <div class="q-foot">
-          <span class="q-hint">${q.kind === 'mcq' ? '点选项即判分，也可按 1–4 作答' : q.kind === 'tf' ? '按 1 判对、2 判错' : '回车提交，注意大小写和运算符'}</span>
+          <span class="q-hint">${q.kind === 'self' ? '对照关键步骤自行判断' : q.kind === 'mcq' ? '点选项即判分，也可按 1–4 作答' : q.kind === 'tf' ? '按 1 判对、2 判错' : '回车提交，注意大小写和运算符'}</span>
           <button class="btn-next" type="button" id="q-next" disabled>${m ? (s.idx + 1 >= total ? '看成绩' : '下一题') : '先答题'}</button>
         </div>
       </article>`;
@@ -919,6 +915,11 @@
   }
 
   function explainHtml(q, m) {
+    if (q.kind === 'self') {
+      const note = m ? (m.ok ? '自核 · 独立做对' : '自核 · 需要订正') : '参考答案';
+      return `<div class="self-answer"><b>${note}</b>${q.answer}
+        ${q.explain ? `<div class="ex-why">${q.explain}</div>` : ''}</div>`;
+    }
     const parts = [];
     if (q.kind === 'fill') parts.push(`<b>${m.ok ? '答对了。' : '参考答案：' + esc(q.answer)}</b>`);
     else if (q.kind === 'tf') parts.push(`<b>${m.ok ? '答对了。' : '答案：' + (q.answer ? '正确' : '错误')}</b>`);
@@ -958,7 +959,9 @@
     const box = document.getElementById('q-explain');
     if (box) {
       box.hidden = false;
-      box.innerHTML = explainHtml(q, m);
+      box.innerHTML = explainHtml(q, m) + reviewLinks(q.topics);
+      applyHighlight(box);
+      main.querySelector('.self-prompt')?.remove();
     }
     const next = document.getElementById('q-next');
     if (next) {
@@ -967,7 +970,7 @@
     }
     const right = s.marks.filter((x) => x && x.ok).length;
     const meta = document.getElementById('q-right');
-    if (meta) meta.textContent = `答对 ${right}`;
+    if (meta) meta.textContent = `通过 ${right}`;
     const bar = document.getElementById('q-bar');
     if (bar) bar.style.width = `${Math.round(((s.idx + 1) / s.items.length) * 100)}%`;
     const hint = main.querySelector('.q-hint');
@@ -1002,6 +1005,7 @@
       ms: s.finishedAt - s.startedAt,
       score: right,
       total: s.items.length,
+      reviewed: s.items.filter(q => q.kind === 'self').length,
       ids: s.items.map((q) => q.id)
     });
     renderQuiz();
@@ -1019,28 +1023,28 @@
     const total = s.items.length;
     const right = s.marks.filter((m) => m && m.ok).length;
     const rate = Math.round((right / total) * 100);
-    const verdict = rate >= 90 ? '这套题基本没坑，稳。'
-      : rate >= 75 ? '大部分掌握，错的这几道值得单独再过一遍。'
-      : rate >= 60 ? '基础还在，但要分清「蒙对」和「会做」。'
-      : '先回考点笔记把相关小节读一遍，再来一轮。';
+    const self = s.items.filter(q => q.kind === 'self').length;
+    const independent = s.items.filter((q,i) => q.kind === 'self' && s.marks[i].ok).length;
+    const verdict = [total > self ? `客观题通过 ${right - independent}/${total - self}` : '',
+      self ? `自核独立做对 ${independent}/${self}` : '', `待订正 ${total-right} 道`].filter(Boolean).join(' · ');
 
     const rows = s.items.map((q, i) => {
       const m = s.marks[i] || { value: null, ok: false };
-      const correct = q.kind === 'fill' ? q.answer
+      const correct = q.kind === 'self' ? '' : q.kind === 'fill' ? q.answer
         : q.kind === 'tf' ? (q.answer ? '正确' : '错误')
         : `${'ABCD'[q.answer]}${q.options ? '. ' + plain(q.options[q.answer]) : ''}`;
       return `<li class="rv ${m.ok ? 'is-ok' : 'is-no'}">
         <span class="rv-mark" aria-hidden="true">${m.ok ? '✓' : '✗'}</span>
         <div class="rv-body">
           <p class="rv-q">${esc(clip(plain(q.html), 76))}</p>
-          <p class="rv-a">
+          ${q.kind === 'self' ? `<p class="rv-a">自核 · ${m.ok ? '独立做对' : '需要订正'}</p>` : `<p class="rv-a">
             <span class="rv-mine">你：${esc(clip(answerText(q, m.value), 40))}</span>
             <span class="rv-key">对：${esc(clip(correct, 60))}</span>
-          </p>
+          </p>`}
           <p class="rv-tags">
             <span>${QUIZ_LABEL[q.kind]}</span>
             <span>${esc(q.source)}</span>
-            ${/^ex-/.test(q.id) ? `<a href="#e-${q.id}">看原文</a>` : ''}
+            <a href="#e-${q.id}">看原题</a>
           </p>
           <details><summary>完整题目与解析</summary>${q.html}${explainHtml(q, { ...m, manual: true })}</details>
           ${reviewLinks(q.topics || [])}
@@ -1052,7 +1056,7 @@
       <section class="result">
         <div class="res-score"><b>${right}</b><span>/${total}</span></div>
         <div class="res-bar"><i style="width:${rate}%"></i></div>
-        <p class="res-meta">正确率 ${rate}% · 用时 ${fmtSpan(s.finishedAt - s.startedAt)} · ${fmtDate(s.finishedAt)}</p>
+        <p class="res-meta">通过率 ${rate}% · 用时 ${fmtSpan(s.finishedAt - s.startedAt)} · ${fmtDate(s.finishedAt)}</p>
         <p class="res-word">${verdict}</p>
         <div class="res-acts">
           <button class="btn-start sm" type="button" id="quiz-again">再来一轮</button>
@@ -1066,6 +1070,7 @@
       </div>
       <ol class="review">${rows}</ol>
       <p class="res-again"><button class="btn-start sm" type="button" id="quiz-again-2">按原条件再练</button></p>`;
+    applyHighlight(main);
     practice.review(s.items.filter((q, i) => !s.marks[i].ok), startQuiz);
   }
 
@@ -1410,19 +1415,11 @@
       meta: `${id} · 场景推演`, text: [demo.context, demo.rule, demo.code, demo.task].join(' ')
     }));
     EXAMPLES.forEach((e) => items.push({
-      kind: { exam: '真题', practice: '训练' }[e.kind] || '例题', title: `${e.no} ${e.title}`,
+      kind: bank.origins[e.origin], title: `${e.no} ${e.title}`,
       href: `#e-${e.id}`,
       meta: [bookLabel(e), e.source].filter(Boolean).join(' · ') || '例题库',
       no: e.no.replace(/\s+/g, ''), book: bookLabel(e), text: plain(e.question)
     }));
-    QUIZ.forEach((q) => {
-      const ch = CHAPTERS.find((c) => c.id === q.chapter);
-      items.push({
-        kind: '自测', title: plain(q.q).slice(0, 60), href: '#quiz',
-        meta: ch ? `第 ${ch.no} 章` : '随堂测验',
-        text: `${plain(q.q)} ${plain(q.options.join(' '))}`
-      });
-    });
     ALGO.forEach((a) => items.push({
       kind: '算法', title: a.title, href: `#${a.id}`,
       meta: `洛谷 · ${a.group}`,
@@ -1539,8 +1536,8 @@
     }
     else if (/^t-/.test(hash)) { state.view = 'topics'; renderTopic(hash.slice(2).split('/')[0], hash.endsWith('/notes')); }
     else if (hash === 'practice') { state.view = 'examples'; renderPractice(); }
-    else if (hash === 'examples') { state.view = 'examples'; renderExamples(); }
-    else if (/^x-(ch\d+)$/.test(hash)) { state.view = 'examples'; renderChapterExamples(RegExp.$1); }
+    else if (hash.split('?')[0] === 'examples') { state.view = 'examples'; renderExamples(); }
+    else if (/^x-(ch\d+)$/.test(hash.split('?')[0])) { state.view = 'examples'; renderChapterExamples(RegExp.$1); }
     else if (/^e-/.test(hash)) {
       state.view = 'examples';
       const ex = EXAMPLES.find((x) => x.id === hash.slice(2));
@@ -1627,6 +1624,28 @@
       return;
     }
 
+    if (e.target.closest('#q-reveal')) {
+      const s = state.quiz;
+      const q = s.items[s.idx];
+      if (q.kind !== 'self' || s.marks[s.idx]) return;
+      main.querySelector('.self-prompt').remove();
+      const box = document.getElementById('q-explain');
+      box.hidden = false;
+      box.innerHTML = explainHtml(q) + `<p>检查结果与关键步骤。看了解析才会做，选「需要订正」。</p>
+        <div class="self-buttons"><button class="btn-mini ghost" data-check="retry">需要订正</button>
+        <button class="btn-mini" data-check="done">独立做对</button></div>`;
+      applyHighlight(box);
+      box.tabIndex = -1;
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'start' });
+      return;
+    }
+    const check = e.target.closest('.self-buttons [data-check]');
+    if (check) {
+      answerQuiz(check.dataset.check === 'done');
+      document.getElementById('q-next').focus();
+      return;
+    }
     const pick = e.target.closest('[data-qpick]');
     if (pick && !pick.disabled) {
       const s = state.quiz;
