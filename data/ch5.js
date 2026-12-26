@@ -36,13 +36,13 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
         title: '非齐次线性方程组与通解结构',
         tags: ['通解', '19/21'],
         html: `
-<p>对 <span class="m">Ax = b</span>，记增广矩阵 <span class="m">\bar{A} = (A | b)</span>，则</p>
+<p>对 <span class="m">Ax = b</span>，记增广矩阵 <span class="m">Ā = (A | b)</span>，则</p>
 <table class="tbl">
   <thead><tr><th>条件</th><th>结论</th></tr></thead>
   <tbody>
-    <tr><td><span class="m">r(A) &lt; r(\bar{A})</span></td><td>无解</td></tr>
-    <tr><td><span class="m">r(A) = r(\bar{A}) = n</span></td><td>有唯一解</td></tr>
-    <tr><td><span class="m">r(A) = r(\bar{A}) = r &lt; n</span></td><td>有无穷多解，通解含 <span class="m">n−r</span> 个任意常数</td></tr>
+    <tr><td><span class="m">r(A) &lt; r(Ā)</span></td><td>无解</td></tr>
+    <tr><td><span class="m">r(A) = r(Ā) = n</span></td><td>有唯一解</td></tr>
+    <tr><td><span class="m">r(A) = r(Ā) = r &lt; n</span></td><td>有无穷多解，通解含 <span class="m">n−r</span> 个任意常数</td></tr>
   </tbody>
 </table>
 <h4>解的结构</h4>
@@ -73,9 +73,9 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
   </tbody>
 </table>
 <h4>行变换讨论的要领</h4>
-<p>把 <span class="m">\bar{A}</span> 化成阶梯形后，最后一行通常形如</p>
+<p>把 <span class="m">Ā</span> 化成阶梯形后，最后一行通常形如</p>
 <div class="formula"><span class="m">(0, 0, …, 0 | f(a))</span></div>
-<p>若 <span class="m">f(a) ≠ 0</span> 则 <span class="m">r(A) &lt; r(\bar{A})</span>，无解；若 <span class="m">f(a) = 0</span> 则继续看非零行数 <span class="m">r</span> 与 <span class="m">n</span> 的关系。</p>
+<p>若 <span class="m">f(a) ≠ 0</span> 则 <span class="m">r(A) &lt; r(Ā)</span>，无解；若 <span class="m">f(a) = 0</span> 则继续看非零行数 <span class="m">r</span> 与 <span class="m">n</span> 的关系。</p>
 <div class="warn"><b>不要用含参的式子做除数</b>行变换时若要用 <span class="m">a−1</span> 去除某一行，必须先声明 <span class="m">a ≠ 1</span>，再单独讨论 <span class="m">a = 1</span>。直接除会漏掉一整种情况，这是含参大题最常见的扣分点。</div>
 <h4>「无解」条件的另一条用法</h4>
 <p><a class="qref"><span class="qref-y">2025–2026</span> 卷</a>的题：已知 <span class="m">Ax = β</span> 无解，求 <span class="m">a</span>，再求 <span class="m">A<sup>T</sup>Ax = A<sup>T</sup>β</span> 的通解。要点是：<span class="m">Ax=β</span> 无解 ⟹ <span class="m">r(A) &lt; r(A|β)</span>；而 <span class="m">A<sup>T</sup>Ax = A<sup>T</sup>β</span> 是<strong>法方程</strong>，它一定有解（最小二乘意义），且解集是 <span class="m">Ax=β</span> 的最小二乘解全体。此时 <span class="m">r(A<sup>T</sup>A) = r(A)</span>，自由度为 <span class="m">n − r(A)</span>。</p>

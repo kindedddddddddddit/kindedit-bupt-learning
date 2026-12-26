@@ -1,0 +1,59 @@
+{
+  "2.3.11": {
+    "quick_answer_md": "由 $A^*=|A|A^{-1}$ 取转置，得 $(A^*)^T=|A^T|(A^T)^{-1}=(A^T)^*$。"
+  },
+  "2.3.47": {
+    "quick_answer_md": "$AA^T=|A|E$。若行列式为零，每一行的长度都为零，与 $A\\ne O$ 矛盾。"
+  },
+  "2.3.48": {
+    "quick_answer_md": "$A^4x=2A^2x-x$，所以 $\\det B=2\\det(x,Ax,A^2x)\\ne0$。"
+  },
+  "2.3.9": {
+    "quick_answer_md": "将 $|A^*|=|A|^{n-1}$ 与 $(A^*)^{-1}=|A|^{-1}A$ 相乘即得 $|A|^{n-2}A$。"
+  },
+  "2.4.12": {
+    "quick_answer_md": "令 $U=(\\alpha,\\beta)$，则 $A=UU^T$，秩不超过 $r(U)\\le2$。两列相关时 $r(U)\\le1$。"
+  },
+  "2.4.20": {
+    "quick_answer_md": "取 $A$ 的极大无关列组成 $B$，把每一列在这组基下的坐标排成 $C$。于是 $A=BC$，且 $C$ 含有 $r$ 阶单位子阵。"
+  },
+  "4.2.1": {
+    "quick_answer_md": "若 $Bc=0$，则 $c=ABc=0$，故 $B$ 的列向量线性无关。"
+  },
+  "4.3.19": {
+    "quick_answer_md": "将两组向量按列排为 $A,C$，则 $C=AB$。由 $Cx=0$ 及 $A$ 满列秩得 $Bx=0$，故 $B$ 也有非零的零空间向量。",
+    "stem_md": "已知向量组 $\\alpha_1,\\dots,\\alpha_m$ 线性无关。令 $\\beta_i=\\sum_{j=1}^{m}b_{ji}\\alpha_j$，其中 $i=1,\\dots,n$，$B=(b_{ij})_{m\\times n}$。证明若 $\\beta_1,\\dots,\\beta_n$ 线性相关，则 $r(B)<n$。"
+  },
+  "6.1.30": {
+    "quick_answer_md": "利用正交性与 $\\det A=-1$ 得 $\\det(E+A)=-\\det(E+A)$，故 $-1$ 是特征值。",
+    "solution_md": "因为 $AA^T=E$，可将 $E+A$ 写成 $A(E+A^T)$。两边取行列式，得到 $\\det(E+A)=\\det A\\det(E+A^T)=-\\det(E+A)$，最后一步用了转置不改变行列式。因此 $\\det(E+A)=0$，存在非零向量 $v$ 使 $(E+A)v=0$，即 $Av=-v$。"
+  },
+  "6.1.31": {
+    "quick_answer_md": "将 $f$ 分解为一次因式。对 $B$ 的每个特征值 $\\mu$，$A-\\mu E$ 均可逆，故乘积可逆。",
+    "solution_md": "在复数域内把 $B$ 的特征值按代数重数列为 $\\mu_1,\\ldots,\\mu_n$。按 $f(t)=\\det(tE-B)$ 的约定，$f(A)=\\prod_{j=1}^{n}(A-\\mu_j E)$。因两矩阵没有公共特征值，每个因子的行列式均非零，故乘积可逆。若特征多项式采用另一种符号约定，结果只差因子 $(-1)^n$，不影响可逆性。"
+  },
+  "6.1.32": {
+    "quick_answer_md": "$(E-A)(E-B)=E$，故 $E-A$ 可逆，$1$ 不是 $A$ 的特征值。"
+  },
+  "6.1.33": {
+    "quick_answer_md": "$\\det A=-1$，故 $(A^{-1})^*=-A$。正交矩阵 $A$ 有特征值 $-1$，所以 $-A$ 有特征值 $1$。"
+  },
+  "6.1.34": {
+    "quick_answer_md": "若向量之和对应特征值 $\\mu$，则 $\\sum_{i=1}^m(\\lambda_i-\\mu)p_i=0$，无关性给出所有 $\\lambda_i=\\mu$。反之直接用线性性。"
+  },
+  "6.2.16": {
+    "quick_answer_md": "分别取 $\\alpha+\\beta$、$\\alpha-\\beta$ 及垂直于两者的非零向量，得到特征值 $1,-1,0$ 对应的一组基。"
+  },
+  "6.2.21": {
+    "quick_answer_md": "$A$ 满足无重根多项式 $(t-1)(t-2)$，故可对角化。"
+  },
+  "6.2.22": {
+    "quick_answer_md": "用 $\\alpha+\\beta,\\alpha-\\beta,\\alpha\\times\\beta$ 作列组成 $P$，则 $P^{-1}AP=\\operatorname{diag}(1,-1,0)$。"
+  },
+  "7.5.7": {
+    "quick_answer_md": "满列秩保证 $x\\ne0$ 时 $Cx\\ne0$，于是 $x^TC^TACx=(Cx)^TA(Cx)>0$，且 $C^TAC$ 对称。"
+  },
+  "9.6.1": {
+    "quick_answer_md": "令 $C=(\\alpha_1,\\dots,\\alpha_m)$。所求为 $\\det(C^TC)$，因 $C$ 满列秩，$C^TC$ 正定，行列式严格大于零。"
+  }
+}

@@ -289,6 +289,11 @@ def main():
     by_id = {e["id"]: e for e in exercises}
     mapping = json.loads(MAP.read_text(encoding="utf-8"))
 
+    # 保留原始转录数据，在生成时补上证明要点并修正错位公式。
+    corrections = json.loads((ROOT / "tools" / "proof_corrections.json").read_text(encoding="utf-8"))
+    for wid, fields in corrections.items():
+        by_id[wid].update(fields)
+
     accepted = mapping["accepted"]
     import_ids = mapping["import_ids"]
 

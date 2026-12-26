@@ -7,7 +7,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
     summary: '特征多项式、特征值的性质、相似不变量、相似对角化与矩阵的幂。',
     exam: '矩阵多项式及其特征值 15/21，特征值计算 8/21，对角化 7/21',
     intro: `<div class="hook">
-<p class="hook-q"><span class="hook-tag">从哪来</span>矩阵乘向量，几何上是把空间「揉」了一下：拉长、压扁、旋转、剪切。揉完之后，绝大多数向量的方向都变了。可是——<b>有没有一些向量，方向纹丝不动，只是长度变了？</b></p>
+<p class="hook-q"><span class="hook-tag">从哪来</span>矩阵乘向量，几何上是把空间「揉」了一下：拉长、压扁、旋转、剪切。揉完之后，绝大多数向量的方向都变了。可是——<b>有没有非零向量，变换后仍是原向量的某个倍数？</b></p>
 <figure class="fig">
 <svg viewBox="0 0 400 250" role="img" aria-label="线性变换把单位圆变成椭圆，特征向量方向不变">
 <g transform="translate(105,125)">
@@ -28,9 +28,9 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <text class="lbl-ink" x="66" y="-24">λ₁</text><text class="lbl-ink" x="-32" y="-48">λ₂</text>
 </g>
 </svg>
-<figcaption>单位圆被 <span class="m">A</span> 揉成椭圆。椭圆的两条轴，就是那两个「只变长度、不变方向」的方向——它们叫<b>特征向量</b>，长度倍数叫<b>特征值</b>。椭圆的长短轴互相垂直（<span class="m">A</span> 对称时），这正是「实对称矩阵一定能正交对角化」的几何来源。</figcaption>
+<figcaption>图中实对称矩阵的两个正交特征方向对应椭圆的轴。一般地，λ 为负时方向反转，λ 为零时向量被映到零向量。不能由任意椭圆的轴反推一般矩阵的特征向量。</figcaption>
 </figure>
-<p class="hook-a"><span class="hook-tag">记住这一句</span><b><span class="m">Ax = λx</span> 的意思是：<span class="m">A</span> 在这个方向上只是「拉伸 <span class="m">λ</span> 倍」。</b>由此可以直接推出后面所有性质：<span class="m">A<sup>2</sup>x = λ<sup>2</sup>x</span>（拉伸两次）、<span class="m">A<sup>−1</sup>x = λ<sup>−1</sup>x</span>（拉伸的逆）、<span class="m">f(A)x = f(λ)x</span>（任何多项式）。<span class="m">λ = 0</span> 意味着这个方向被压成一点，矩阵不可逆。</p>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b><span class="m">Ax = λx</span> 的意思是：<span class="m">A</span> 在这个方向上只是「拉伸 <span class="m">λ</span> 倍」。</b>由此可以直接推出后面所有性质：<span class="m">A<sup>2</sup>x = λ<sup>2</sup>x</span>（拉伸两次）、<span class="m">A<sup>−1</sup>x = λ<sup>−1</sup>x</span>（A 可逆时）、<span class="m">f(A)x = f(λ)x</span>（任何多项式）。<span class="m">λ = 0</span> 意味着这个方向被压成一点，矩阵不可逆。</p>
 </div>`,
     topics: [
       {
@@ -47,7 +47,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <ol>
   <li>算特征多项式 <span class="m">|λE − A|</span>，解出全部特征值（含重数）；</li>
   <li>对每个 <span class="m">λ<sub>i</sub></span>，解齐次组 <span class="m">(λ<sub>i</sub>E − A)x = 0</span>；</li>
-  <li>取基础解系，即该特征值对应的全部线性无关特征向量。</li>
+  <li>取基础解系作为特征子空间的一组基。它们的全部非零线性组合给出该特征值的所有特征向量。</li>
 </ol>
 <h4>必须记住的性质</h4>
 <div class="formula left">
@@ -55,16 +55,16 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 <span class="m">λ<sub>1</sub>λ<sub>2</sub>…λ<sub>n</sub> = |A|</span>
 </div>
 <p>这两条是「已知特征值求矩阵中参数」的钥匙：<span class="m">tr</span> 定和，<span class="m">|A|</span> 定积。</p>
-<h4>派生矩阵的特征值</h4>
+<h4>派生矩阵的特征值</h4><p>原向量仍适用不代表所有特征方向完全相同。例如对角元为 1 和 −1 的二阶对角矩阵，平方后成为单位矩阵，此时所有非零向量都是特征向量。</p>
 <table class="tbl">
   <thead><tr><th>矩阵</th><th>特征值</th><th>特征向量</th></tr></thead>
   <tbody>
-    <tr><td><span class="m">kA</span></td><td><span class="m">kλ</span></td><td>不变</td></tr>
-    <tr><td><span class="m">A<sup>m</sup></span></td><td><span class="m">λ<sup>m</sup></span></td><td>不变</td></tr>
-    <tr><td><span class="m">f(A)</span></td><td><span class="m">f(λ)</span></td><td>不变</td></tr>
-    <tr><td><span class="m">A<sup>−1</sup></span></td><td><span class="m">1/λ</span>（<span class="m">λ≠0</span>）</td><td>不变</td></tr>
-    <tr><td><span class="m">A<sup>*</sup></span></td><td><span class="m">|A|/λ</span></td><td>不变</td></tr>
-    <tr><td><span class="m">A<sup>T</sup></span></td><td><span class="m">λ</span></td><td><strong>会变</strong></td></tr>
+    <tr><td><span class="m">kA</span></td><td><span class="m">kλ</span></td><td>原向量仍适用</td></tr>
+    <tr><td><span class="m">A<sup>m</sup></span></td><td><span class="m">λ<sup>m</sup></span></td><td>原向量仍适用</td></tr>
+    <tr><td><span class="m">f(A)</span></td><td><span class="m">f(λ)</span></td><td>原向量仍适用</td></tr>
+    <tr><td><span class="m">A<sup>−1</sup></span></td><td><span class="m">1/λ</span>（<span class="m">A 可逆</span>）</td><td>原向量仍适用</td></tr>
+    <tr><td><span class="m">A<sup>*</sup></span></td><td><span class="m">|A|/λ</span>（λ≠0）</td><td>原向量仍适用</td></tr>
+    <tr><td><span class="m">A<sup>T</sup></span></td><td><span class="m">λ</span></td><td><strong>可能改变</strong></td></tr>
   </tbody>
 </table>
 <div class="note"><b>一条极好用的推论</b><span class="m">|A + kE| = ∏(λ<sub>i</sub> + k)</span>。因为 <span class="m">A + kE</span> 的特征值是 <span class="m">λ<sub>i</sub> + k</span>，行列式等于特征值之积。同理 <span class="m">|A<sup>2</sup> − A + E| = ∏(λ<sub>i</sub><sup>2</sup> − λ<sub>i</sub> + 1)</span>。这类题不用求特征向量，几秒钟出答案。</div>

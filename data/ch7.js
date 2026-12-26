@@ -27,7 +27,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 </svg>
 <figcaption>旋转坐标轴（正交变换）后，<span class="m">xy</span> 项消失，方程变成 <span class="m">λ<sub>1</sub>y<sub>1</sub><sup>2</sup> + λ<sub>2</sub>y<sub>2</sub><sup>2</sup> = 1</span>。两个系数 <span class="m">λ<sub>1</sub>, λ<sub>2</sub></span> 就是二次型矩阵的特征值——正负号决定是椭圆（同号）还是双曲线（异号），大小决定轴长。这就是<b>惯性定理</b>：不管怎么变换，正系数的个数（正惯性指数）永远不变。</figcaption>
 </figure>
-<p class="hook-a"><span class="hook-tag">记住这一句</span><b>化二次型为标准形 = 把歪掉的图形「转正」，看清它是什么。</b>正惯性指数 <span class="m">p</span> 是正特征值的个数，负惯性指数 <span class="m">q</span> 是负的个数。<span class="m">p = n</span> 时图形是封闭的（正定，像椭球），<span class="m">q &gt; 0</span> 时一定有开口方向（不定，像马鞍面）。这一章 18/21 的考频，考的就是这条流水线：写矩阵 → 求特征值 → 正交单位化 → 写标准形。</p>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>化二次型为标准形 = 把歪掉的图形「转正」，看清它是什么。</b>正惯性指数 <span class="m">p</span> 是正特征值的个数，负惯性指数 <span class="m">q</span> 是负的个数。<span class="m">p = n</span> 时图形是封闭的（正定，像椭球），<span class="m">p &gt; 0 且 q &gt; 0</span> 时二次型不定，可以取正值也可以取负值。这一章 18/21 的考频，考的就是这条流水线：写矩阵 → 求特征值 → 正交单位化 → 写标准形。</p>
 </div>`,
     topics: [
       {
