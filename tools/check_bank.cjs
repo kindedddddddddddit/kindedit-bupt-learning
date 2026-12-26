@@ -73,3 +73,39 @@ for (const ch of window.LA_CHAPTERS) {
   }
 }
 console.log(`通过检查的题源 ${records.length} 条，题卡 ${questions.length} 道，公式 ${count} 段。`);
+
+// 例题库和测验必须共用同一批题目，避免题源重新导入后丢失难度或回跳链接。
+vm.runInNewContext(read('assets/bank.js'), { window });
+const bank = window.LA_BANK;
+const sections = window.LA_CHAPTERS.flatMap(c => c.topics.map(t => t.id));
+assert.equal(bank.items.length, questions.length + window.LA_QUIZ.length + window.LA_VARIANTS.length);
+assert.equal(bank.byId.size, bank.items.length);
+const totals = [0, 0, 0];
+for (const q of bank.items) {
+  assert.equal(q.example.id, q.id);
+  assert(sections.includes(q.section) && q.chapter === 'ch' + q.section.split('-')[0], q.id);
+  assert(bank.levels[q.level] && bank.origins[q.origin], q.id);
+  assert(bank.match(q, { section: q.section, level: String(q.level), origin: q.origin }), q.id);
+  assert(!bank.match(q, { chapter: 'none' }), q.id);
+  assert(q.example.answer && q.example.explain && q.q, q.id);
+  if (q.origin === 'exam') totals[q.level - 1]++;
+  if (q.kind === 'mcq') {
+    assert(q.options.length === 4 && q.answer >= 0 && q.answer < 4, q.id);
+    if (q.origin === 'exam') {
+      assert.equal(q.example.answer, '<p>' + 'ABCD'[q.answer] + '</p>');
+      assert(!q.q.includes('A.'), q.id);
+      q.options.forEach(o => formulas(q.id, o));
+    }
+  }
+  if (q.origin === 'variant') {
+    for (const f of ['question', 'answer', 'explain']) formulas(q.id, q.example[f]);
+    if (q.kind === 'fill') assert(/^-?\d+$/.test(q.answer), q.id);
+  }
+}
+assert.deepEqual(totals, [72, 168, 107]);
+for (const section of sections) {
+  for (const level of ['1', '2', '3']) {
+    assert(bank.items.some(q => bank.match(q, { section, level })), section + ' 缺少难度 ' + level);
+  }
+}
+console.log(`共用题库 ${bank.items.length} 道，真题三档 ${totals.join('/')}，${sections.length} 节均已覆盖。累计校验 ${count} 段公式。`);

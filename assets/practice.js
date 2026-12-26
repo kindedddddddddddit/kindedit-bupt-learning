@@ -1,6 +1,6 @@
 /* Each course keeps its own queue. Only question IDs are persisted. */
-function createPractice({ key, chapters, kinds, shuffle, quota }) {
-  const filter = { chapter: '', kind: '', size: '20', mode: 'all' };
+function createPractice({ key, chapters, kinds, shuffle, bank }) {
+  const filter = { chapter: '', section: '', level: '', origin: '', kind: '', size: '20', mode: 'all' };
   let previous = new Set();
   let saved = true;
   function read() {
@@ -20,27 +20,31 @@ function createPractice({ key, chapters, kinds, shuffle, quota }) {
   }
 
   function matching(pool) {
-    return pool.filter(q => (!filter.chapter || q.chapter === filter.chapter) &&
-      (!filter.kind || q.kind === filter.kind));
+    return pool.filter(q => bank.match(q, filter));
   }
 
   function draw(pool) {
     const selected = matching(pool).filter(q => filter.mode !== 'wrong' || wrong.has(q.id));
     const size = Math.min(selected.length, Number(filter.size) || selected.length);
-    // Give unseen questions priority while keeping the original 20-question mix.
-    const fresh = shuffle(selected.filter(q => !previous.has(q.id)));
-    const repeat = shuffle(selected.filter(q => previous.has(q.id)));
-    const ordered = fresh.concat(repeat);
-    let items = [];
-    if (quota && size === 20 && !filter.kind) {
-      for (const [kind, n] of Object.entries(quota)) {
-        items.push(...ordered.filter(q => q.kind === kind).slice(0, n));
-      }
+    // 每种难度先抽上一轮没做过的题，优先让一组题覆盖不同来源。
+    const order = list => [
+      ...shuffle(list.filter(q => !previous.has(q.id))),
+      ...shuffle(list.filter(q => previous.has(q.id)))
+    ];
+    const stages = [1, 2, 3].map(level => {
+      const list = order(selected.filter(q => q.level === level));
+      const first = list.findIndex(q => q.origin === (level === 2 ? 'exam' : 'variant') && !previous.has(q.id));
+      if (first > 0) list.unshift(...list.splice(first, 1));
+      return list;
+    });
+    const items = [];
+    const cycle = [0, 1, 2, 0, 1];
+    for (let i = 0; items.length < size; i++) {
+      const q = stages[cycle[i % cycle.length]].shift();
+      if (q) items.push(q);
     }
-    const used = new Set(items.map(q => q.id));
-    items.push(...ordered.filter(q => !used.has(q.id)).slice(0, size - items.length));
     previous = new Set(items.map(q => q.id));
-    return shuffle(items);
+    return items.sort((a, b) => a.level - b.level);
   }
 
   function mount(pool) {
@@ -50,6 +54,9 @@ function createPractice({ key, chapters, kinds, shuffle, quota }) {
     box.innerHTML = `
       <div class="practice-filters">
         <label>范围<select name="chapter"></select></label>
+        <label>小节<select name="section"></select></label>
+        <label>来源<select name="origin"></select></label>
+        <label>难度<select name="level"></select></label>
         <label>题型<select name="kind"></select></label>
         <label>题量<select name="size"></select></label>
       </div>
@@ -58,10 +65,16 @@ function createPractice({ key, chapters, kinds, shuffle, quota }) {
         <span aria-live="polite" class="practice-count"></span>
       </div>
       <small></small>`;
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.textContent = '清空筛选';
+    reset.className = 'practice-reset';
+    reset.onclick = () => { chooseChapter(''); mount(pool); };
     const actions = box.querySelector('.practice-actions');
     const retry = box.querySelector('button');
     const count = box.querySelector('.practice-count');
     actions.prepend(start);
+    actions.append(reset);
     function refresh() {
       const list = matching(pool);
       const errors = list.filter(q => wrong.has(q.id)).length;
@@ -79,13 +92,28 @@ function createPractice({ key, chapters, kinds, shuffle, quota }) {
     }
     const options = {
       chapter: [['', '全部章节'], ...chapters.map(c => [c.id, c.no + ' · ' + (c.titleZh || c.title)])],
+      origin: [['', '全部来源'], ...Object.entries(bank.origins)],
+      level: [['', '由浅入深'], ...Object.entries(bank.levels)],
       kind: [['', '全部题型'], ...Object.entries(kinds)],
       size: [['5', '5 题'], ['10', '10 题'], ['20', '20 题'], ['0', '全部']]
     };
+    function updateSections() {
+      const section = box.querySelector('[name=section]');
+      section.replaceChildren(new Option('全部小节', ''));
+      const chapter = chapters.find(c => c.id === filter.chapter);
+      section.disabled = !chapter;
+      for (const t of chapter?.topics || []) section.add(new Option(t.no + ' ' + t.title, t.id));
+      section.value = filter.section;
+    }
+    updateSections();
     for (const select of box.querySelectorAll('select')) {
-      for (const [value, text] of options[select.name]) select.add(new Option(text, value));
+      for (const [value, text] of options[select.name] || []) select.add(new Option(text, value));
       select.value = filter[select.name];
-      select.onchange = () => { filter[select.name] = select.value; refresh(); };
+      select.onchange = () => {
+        filter[select.name] = select.value;
+        if (select.name === 'chapter') { filter.section = ''; updateSections(); }
+        refresh();
+      };
     }
     retry.onclick = () => {
       filter.mode = filter.mode === 'wrong' ? 'all' : 'wrong';
@@ -104,8 +132,8 @@ function createPractice({ key, chapters, kinds, shuffle, quota }) {
     retry.onclick = () => start(shuffle(items));
     again.before(retry);
   }
-  function chooseChapter(chapter) {
-    Object.assign(filter, { chapter, kind: '', size: '5', mode: 'all' });
+  function chooseChapter(chapter, section = '', origin = '', level = '') {
+    Object.assign(filter, { chapter, section, origin, level, kind: '', size: chapter ? '5' : '20', mode: 'all' });
   }
   return { mark, mount, draw, review, chooseChapter };
 }
