@@ -419,8 +419,10 @@ A dtor</code></pre>
   {
     id: 'ex-22', no: '例 22', chapter: 'ch7',
     title: '复制构造函数被调用了几次',
-    question: `<p>下面程序会打印几次 "Copy Constructor called"？</p>
-      <pre class="code" data-lang="cpp"><code>class A {
+    question: `<p>按 C++17，下面程序中哪些语句一定会打印 "Copy Constructor called"？总共可能打印几次？</p>
+      <pre class="code" data-lang="cpp"><code>#include &lt;iostream&gt;
+using namespace std;
+class A {
 public:
     A() { cout &lt;&lt; "ctor" &lt;&lt; endl; }
     A(const A &amp;a) { cout &lt;&lt; "Copy Constructor called" &lt;&lt; endl; }
@@ -436,16 +438,14 @@ int main() {
     return 0;
 }</code></pre>`,
     answer: `
-      <p>按标准语义，复制构造函数被调用 <strong>3 次</strong>（②③④ 各一次）。</p>
-      <ul>
-        <li>① <code>A a;</code> 调默认构造，打印 ctor；</li>
-        <li>② <code>A b = a;</code> 用已有对象<strong>初始化</strong>新对象 → 复制构造；</li>
-        <li>③ <code>f(a)</code> 形参是对象，按值传递 → 复制构造；</li>
-        <li>④ <code>g()</code> 里 <code>A t;</code> 调默认构造，<code>return t;</code> 返回时复制构造一个临时对象 → 再一次。</li>
-      </ul>
-      <div class="warn"><b>实际编译器的优化</b>开启优化后，④ 的返回值和临时对象可能被<strong>复制省略</strong>（RVO），实际输出可能少于 3 次。做题时按标准语义算 3 次；如果题目明确说“不考虑优化”，那就是 3 次。</div>
-      <div class="tip"><b>赋值不是复制构造</b><code>A d; d = a;</code> 中 d 已经存在，调用的是赋值运算符，不是复制构造函数。</div>`,
-    explain: `考点是复制构造函数的触发条件：只有「用已存在的对象去初始化一个新对象」才调用它（含按值传参、按值返回）。已存在的对象之间是赋值运算，不是复制构造；返回值在开启优化后还可能被复制省略。`,
+      <p>② 和 ③ 一定各打印一次。④ 可以再打印一次，因此总计可能是 <strong>2 次或 3 次</strong>。</p>
+      <ol>
+        <li><code>A a;</code> 调默认构造，只打印 ctor。</li>
+        <li><code>A b = a;</code> 用已有对象 a 初始化新对象 b，复制一次。</li>
+        <li><code>f(a);</code> 的形参按值接收，复制一次。若形参是 <code>const A&amp;</code> 就不需要这次复制。</li>
+        <li><code>return t;</code> 返回具名局部对象。编译器可以直接把 t 构造在结果位置，这叫具名返回值优化（NRVO）。若未采用，本类没有移动构造函数，返回时再复制一次。</li>
+      </ol>`,
+    explain: `<p>在 C++17 中，<code>A c = g();</code> 不会再从同类型的函数结果复制到 c。即使关闭常规优化，也不能据此断定 NRVO 未发生。若题目明确要求不作可选的复制省略，本题才固定为 3 次。</p>`,
   },
   {
     id: 'ex-23', no: '例 23', chapter: 'ch8',
