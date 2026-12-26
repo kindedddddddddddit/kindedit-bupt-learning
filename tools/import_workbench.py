@@ -1,23 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-把 workbench 线性代数题库并入本站。
-
-输入：
-  tools/workbench_source/exercises_all.json   题库原文（353 道，Markdown + LaTeX）
-  tools/workbench_source/match_result.json    与本站已有 150 题的配对结果
-输出：
-  data/supp-ch<N>.js   待补入的题目（按章拆分）
-  data/la-meta.js      已有题目的元数据覆盖层（L 编号 / 前置知识 / 页码 / 同题另见）
-
-内容约定：
-  - 题干、答案、解析统一转成 HTML，公式保留 $...$ / $$...$$，由前端 KaTeX 渲染
-  - 站点已有内容用的是手写 <span class="mat"> 标记，不含 $，因此不会互相干扰
-  - 解析末尾重复的「答案…」段会剥离，答案单独走 answer 字段
-
-用法：
-  python tools/import_workbench.py            # 生成到 data/
-  python tools/import_workbench.py --dry-run  # 只打印统计，不写文件
+"""按分类集原题号构建例题库。原始转录只读，勘误和合并关系单独维护。
+运行 python tools/import_workbench.py，附加 --dry-run 只检查数据。
 """
 
 import json
@@ -27,7 +11,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "workbench_source" / "exercises_all.json"
-MAP = ROOT / "tools" / "workbench_source" / "match_result.json"
 LEGEND = ROOT / "tools" / "workbench_source" / "l_legend.json"
 DATA = ROOT / "data"
 
@@ -85,7 +68,7 @@ def join_display_blocks(text):
 def strip_serial(stem):
     """清理题干开头的编号噪声：题号（`12.` / `二、` / `附加四、`）、分值标记（`（8分）`），
     以及源数据里混进题面的考点标签（如 `次 L33非齐次方程组的通解五、`）。"""
-    text = stem
+    text = re.sub(r"^((?:题面|记号)[^\n]+\n)(?:附加)?(?:[一二三四五六七八九十]+、|\d+[.．])(?:（\d+分）)?", r"\1", stem)
 
     # 1) 整个首行都是考点标签（如 `次 L39相似矩阵与相似不变量 次 L48合同变换与惯性指数`）
     #    注意：标签名里可能含「、」（如「数量积、向量积」），只认「中文数字 + 、」这种题号
@@ -114,11 +97,11 @@ def strip_serial(stem):
 
 def strip_trailing_answer(solution):
     """解析末尾常重复一遍答案，剥离并返回 (正文, 被剥离的答案)。"""
-    text = solution.rstrip()
+    text = re.sub(r"\n答案[^\n]+\n(?=另解)", "\n\n", solution.rstrip())
     m = re.search(r"\n+\s*答案\s*(\$[^$]+\$|\$\$.*?\$\$)\s*$", text, re.S)
     if m:
         return text[:m.start()].rstrip(), m.group(1).strip()
-    m = re.search(r"\n+\s*答案\s*([^\n]{1,200})\s*$", text)
+    m = re.search(r"\n+\s*答案\s*([^\n]+)\s*$", text)
     if m:
         return text[:m.start()].rstrip(), m.group(1).strip()
     return text, None
@@ -129,6 +112,12 @@ def md_to_html(src):
     if not src:
         return ""
 
+    # 公式跨行时不要在定界符内插入 <br>，否则自动排版无法识别。
+    src = re.sub(r"(\$\$?)(.+?)\1", lambda m: m.group().replace("\n", " "), src, flags=re.S)
+    src = re.sub(r"(?<![a-zA-Z\\])det(?=[A-Z(])", r"\\det ", src)
+    # 还原转录时在等号处换行的同一个式子，并把选项分行。
+    src = re.sub(r"=\$\s+\$(?!\$)", "=", src)
+    src = re.sub(r"(?<=[．。$]) +(?=[ABCD]\.)", "\n", src)
     text = join_display_blocks(src.replace("\r\n", "\n"))
     blocks = [b.strip() for b in BLOCK_SPLIT.split(text) if b.strip()]
     html = []
@@ -166,9 +155,9 @@ def md_to_html(src):
 
     out = "".join(html)
     out = re.sub(r"<p></p>", "", out)
-    out = re.sub(r"</p><p><div class=\"formula\">", '<div class="formula">', out)
+    out = out.replace("</p><p><div class=\"formula\">", "</p><div class=\"formula\">")
     out = re.sub(r"</div><p></p><p>", "</div><p>", out)
-    return out
+    return out.replace("<p><br>", "<p>").replace("<br></p>", "</p>")
 
 
 # ---------------------------------------------------------------- 元数据
@@ -208,6 +197,8 @@ def build_source(item):
 
     head = "%s 学年%s期末" % (year, semester) if year else ""
     tail = (juan + num).strip() if (juan or num) else ""
+    if parts and parts[0].strip():
+        tail += " · " + parts[0].strip()
     return (head + (" " + tail if tail else "")).strip()
 
 
@@ -252,14 +243,14 @@ def js_string(value):
 
 def write_examples(path, chapter_no_, items):
     lines = [
-        "/* 补充例题：第 %d 章 %s（%d 道）" % (chapter_no_, CHAPTER_TITLES[chapter_no_], len(items)),
+        "/* 分类例题：第 %d 章 %s（%d 道）" % (chapter_no_, CHAPTER_TITLES[chapter_no_], len(items)),
         "   由 tools/import_workbench.py 生成，请勿手工编辑；改源数据后重新运行脚本。 */",
         "window.LA_EXAMPLES = (window.LA_EXAMPLES || []).concat([",
     ]
     for it in items:
         lines.append("  {")
-        lines.append("    id: %s, no: %s, chapter: %s, kind: 'exam'," % (
-            js_string(it["id"]), js_string(it["no"]), js_string(it["chapter"])))
+        lines.append("    id: %s, no: %s, chapter: %s, kind: '%s'," % (
+            js_string(it["id"]), js_string(it["no"]), js_string(it["chapter"]), it["kind"]))
         lines.append("    source: %s," % js_string(it["source"]))
         lines.append("    title: %s," % js_string(it["title"]))
         lines.append("    question: %s," % js_string(it["question"]))
@@ -275,6 +266,8 @@ def write_examples(path, chapter_no_, items):
             lines.append("    pages: %s," % json.dumps(it["pages"], ensure_ascii=False))
         if it.get("synth"):
             lines.append("    synth: true,")
+        if it.get("alsoIn"):
+            lines.append("    alsoIn: %s," % js_string(it["alsoIn"]))
         if it.get("topic"):
             lines.append("    topic: %s," % js_string(it["topic"]))
         lines.append("  },")
@@ -285,106 +278,68 @@ def write_examples(path, chapter_no_, items):
 def main():
     dry = "--dry-run" in sys.argv
 
-    exercises = json.loads(SRC.read_text(encoding="utf-8"))
-    by_id = {e["id"]: e for e in exercises}
-    mapping = json.loads(MAP.read_text(encoding="utf-8"))
+    def load(path):
+        return json.loads(path.read_text(encoding="utf-8"))
 
-    # 保留原始转录数据，在生成时补上证明要点并修正错位公式。
-    corrections = json.loads((ROOT / "tools" / "proof_corrections.json").read_text(encoding="utf-8"))
-    for wid, fields in corrections.items():
-        by_id[wid].update(fields)
+    records = load(SRC)
+    by_id = {q["id"]: q for q in records}
+    assert len(by_id) == len(records) == 353
+    for filename in ("proof_corrections.json", "edition_corrections.json"):
+        for wid, fields in load(ROOT / "tools" / filename).items():
+            by_id[wid].update(fields)
 
-    accepted = mapping["accepted"]
-    import_ids = mapping["import_ids"]
+    mapping = load(ROOT / "tools" / "reconciled.json")
+    same = mapping["same"]
+    assert not set(same.values()) & set(same)
 
-    wb_by_our = {a["our"]: a for a in accepted}
+    def key(wid):
+        assert wid in by_id
+        return "w-" + same.get(wid, wid).replace(".", "-")
 
-    # ---- 待补题目
+    aliases = {old: key(wid) for old, wid in mapping["legacy"].items()}
+    aliases.update({"w-" + old.replace(".", "-"): key(wid) for old, wid in same.items()})
+    variants = load(ROOT / "tools" / "extra_practice.json")
+    assert set(aliases).isdisjoint(q["id"] for q in variants)
     buckets = {n: [] for n in CHAPTER_TITLES}
-    skipped = []
-    for wid in import_ids:
-        item = by_id[wid]
-        ch = chapter_no(item.get("pdf_chapter"))
-        if ch is None:
-            skipped.append(wid)
+    for item in records:
+        wid = item["id"]
+        if wid in same:
             continue
-
-        stem = strip_serial(item.get("stem_md") or "")
-        solution_raw = item.get("solution_md") or ""
-        solution, tail_answer = strip_trailing_answer(solution_raw)
-
-        answer_md = (item.get("quick_answer_md") or "").strip()
-        if not answer_md and tail_answer:
-            answer_md = tail_answer
-        if not answer_md and "答案" in solution:
-            # 兜底：解析里若仍含「答案X」，取最后一段
-            m = re.search(r"答案\s*([^\n]{1,200})$", solution.strip())
-            if m:
-                answer_md = m.group(1).strip()
-
-        buckets[ch].append({
-            "id": "w-%s" % wid.replace(".", "-"),
-            "chapter": "ch%d" % ch,
-            "source": build_source(item),
-            "title": item.get("topic_name") or "补充题",
-            "question": md_to_html(stem),
-            "answer": md_to_html(answer_md),
-            "explain": md_to_html(solution),
-            **meta_of(item),
-        })
-
-    # 全局编号：接在已有 150 题之后，按章递增
-    n = 151
-    for ch in sorted(buckets):
-        for it in buckets[ch]:
-            it["no"] = "例 %d" % n
-            n += 1
-
-    # ---- 已有题目的元数据覆盖层
-    overlay = {}
-    for our_id, pair in wb_by_our.items():
-        item = by_id[pair["wb"]]
-        entry = meta_of(item)
-        if pair["by"] == "内容":
-            entry["alsoIn"] = build_source(item)
-        overlay[our_id] = entry
-
-    # ---- 统计
-    total = sum(len(v) for v in buckets.values())
-    print("=" * 56)
-    print("待补入 %d 道（源 %d 道，已收录 %d 道）" % (total, len(exercises), len(accepted)))
-    for ch in sorted(buckets):
-        if buckets[ch]:
-            print("  ch%d %-14s %3d 道" % (ch, CHAPTER_TITLES[ch], len(buckets[ch])))
-    if skipped:
-        print("  ! 章节无法识别而跳过：%s" % skipped)
-    print("已有题目元数据 %d 条（其中同题另见 %d 条）"
-          % (len(overlay), sum(1 for v in overlay.values() if v.get("alsoIn"))))
-
-    empty_answer = sum(1 for v in buckets.values() for it in v if not it["answer"].strip())
-    empty_explain = sum(1 for v in buckets.values() for it in v if not it["explain"].strip())
-    print("空答案 %d 道 / 空解析 %d 道" % (empty_answer, empty_explain))
-    print("L 编号覆盖 %d/%d，前置知识 %d/%d，综合题 %d"
-          % (sum(1 for v in buckets.values() for it in v if it.get("lmain")), total,
-             sum(1 for v in buckets.values() for it in v if it.get("prereq")), total,
-             sum(1 for v in buckets.values() for it in v if it.get("synth"))))
-
+        ch = chapter_no(item["pdf_chapter"])
+        assert ch == int(wid[0])
+        solution, _ = strip_trailing_answer(item["solution_md"])
+        question = strip_serial(item["stem_md"])
+        more = [by_id[k] for k, target in same.items() if target == wid]
+        # 题号、页码和出处始终取自同一条记录。重复题沿用一份题解，保留每份原卷。
+        repeat = "；".join(f'{q["id"]} · {build_source(q)}（PDF {q["page_ex"]} / {q["page_sol"]}）'
+                          for q in more)
+        row = {
+            "id": key(wid), "no": wid, "chapter": f"ch{ch}",
+            "kind": "exam", "source": build_source(item),
+            "title": lmain(item)["name"],
+            "question": md_to_html(question),
+            "answer": md_to_html(item["quick_answer_md"]),
+            "explain": md_to_html(solution.removeprefix("解").lstrip()),
+            **meta_of(item)
+        }
+        if repeat:
+            row["alsoIn"] = repeat
+        assert row["question"] and row["answer"] and row["explain"], wid
+        buckets[ch].append(row)
+    for q in variants:
+        buckets[int(q["chapter"][2:])].append(q)
+    ids = {q["id"] for rows in buckets.values() for q in rows}
+    assert len(ids) == len(records) - len(same) + len(variants)
+    assert set(aliases.values()) <= ids
+    print(f'{len(records)} 条出处，{len(records)-len(same)} 道真题，{len(variants)} 道补充练习。')
     if dry:
-        print("（dry-run，未写文件）")
         return
-
-    for ch in sorted(buckets):
-        if buckets[ch]:
-            write_examples(DATA / ("supp-ch%d.js" % ch), ch, buckets[ch])
+    for ch, items in buckets.items():
+        write_examples(DATA / f"supp-ch{ch}.js", ch, items)
     write_lcodes()
-
-    meta_lines = [
-        "/* 已有例题的元数据覆盖层（L 编号 / 前置知识 / 原书页码 / 同题另见）",
-        "   由 tools/import_workbench.py 生成；不改动原题目内容，运行时合并。 */",
-        "window.LA_META = %s;" % json.dumps(overlay, ensure_ascii=False, indent=1),
-    ]
-    (DATA / "la-meta.js").write_text("\n".join(meta_lines) + "\n", encoding="utf-8")
-    print("已写出 data/supp-ch*.js 与 data/la-meta.js")
+    (DATA / "la-meta.js").write_text(
+        "/* 旧链接和跨卷同题的跳转表，由 tools/import_workbench.py 生成。 */\n"
+        + "window.LA_ALIASES = " + json.dumps(aliases, indent=2) + ";\n", encoding="utf-8")
 
 
 def write_lcodes():

@@ -417,7 +417,7 @@ code, .ic {
   margin-bottom: 14px; box-shadow: var(--shadow-card); overflow: hidden;
 }
 .example-head { display: flex; gap: 10px; align-items: flex-start; padding: 14px 18px 0; }
-.example-head .ex-no { font: 700 .74rem/1.6 var(--font-mono); color: var(--selection); flex: 0 0 auto; }
+.example-head .ex-no { font: 700 .74rem/1.6 var(--font-mono); color: var(--primary); flex: 0 0 auto; }
 .example-head h3 { margin: 0; font-size: .98rem; flex: 1; }
 .ex-source {
   margin: 4px 18px 0; font-family: var(--font-mono); font-size: .72rem;
@@ -932,4 +932,25 @@ a.qcard:hover { background: var(--warn-bg); }
   .reading .check-work { padding:.9rem; margin-inline:-.4rem; }
   .reading pre.code, .walkthrough pre.code { padding:.85rem; }
   .reading pre.code code, .walkthrough pre.code code { font-size:.82rem; }
+}
+/* 真题示范与练习共用同一份题干。长矩阵可在行内单独横滑。 */
+.worked { border-top:1px solid var(--line); padding:1.5rem 0 .25rem; }
+.worked h3 { color:var(--ink-strong); font-size:1.02rem; margin:1.2rem 0 .3rem; }
+.worked .given { background:var(--paper-subtle); padding:.6rem 1rem; margin:1rem 0; border-left:3px solid var(--primary); font-size:.94rem; }
+.worked details { border-top:1px solid var(--line); margin-top:1.2rem; }
+.worked .lesson-no a, .to-lesson { color:var(--primary); text-decoration:underline; text-underline-offset:.2em; }
+.to-lesson { display:inline-block; margin:.15rem 0 .55rem; font-size:.82rem; }
+.example .katex, .worked .katex { overflow-wrap:normal; }
+:is(.example, .worked) :not(.katex-display) > .katex:has(.mtable) {
+  display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle; padding:.25em 0;
+}
+:is(.example, .worked) .katex-display > .katex { white-space:nowrap; width:max-content; min-width:100%; }
+:is(.example, .worked) p { overflow-wrap:anywhere; }
+:is(.worked, .example) .katex { position:relative; }
+@media (max-width: 540px) {
+  .worked .given { padding:.4rem .5rem; margin-inline:-.5rem; }
+  .worked .formula, .example .formula { border:none; padding:.25rem 0; }
+  .worked .given .katex-display, .example-q .katex-display { font-size:.9em; }
+  .ans-row { display:block; }
+  .ans-tag { display:inline-block; margin-bottom:.35rem; }
 }

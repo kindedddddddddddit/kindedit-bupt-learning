@@ -11,11 +11,9 @@
   const TRAPS = window.LA_TRAPS || [];
   const QUIZ = window.LA_QUIZ || [];
   const LCODES = window.LA_LCODES || [];
-  const META = window.LA_META || {};
-
-  /* 已有例题的元数据（L 编号、前置知识、页码、同题另见）由 data/la-meta.js 提供，
-     运行时合并进题目对象，不改动原题内容。 */
-  EXAMPLES.forEach((e) => { if (META[e.id]) Object.assign(e, META[e.id]); });
+  const aliases = window.LA_ALIASES || {};
+  const byId = new Map(EXAMPLES.map(e => [e.id, e]));
+  const exampleById = id => byId.get(aliases[id] || id);
 
   const main = document.getElementById('main');
   const chapterNav = document.getElementById('chapter-nav');
@@ -45,7 +43,7 @@
 
   const clip = (text, n) => (text.length > n ? text.slice(0, n) + '…' : text);
 
-  /* KaTeX：把补充题库里的 $...$ / $$...$$ 渲染成公式。
+  /* KaTeX：把题目和示范里的 $...$ / $$...$$ 渲染成公式。
      站点原创内容用手写 <span class="m">，不含 $，因此两种排版可以共存。 */
   function typeset(root) {
     if (!root || typeof window.renderMathInElement !== 'function') return;
@@ -148,7 +146,7 @@
           <div class="hero-stat"><b>${EXAMPLES.length}</b><span>道例题</span></div>
           <div class="hero-stat"><b>${TRAPS.length}</b><span>个易错点</span></div>
         </div>
-        ${examCount ? `<p class="hero-note">其中 ${examCount} 道取自近十余年期末真题（按 21 套试卷统计），每题都标了年份、卷别与考点频次。</p>` : ''}
+        ${examCount ? `<p class="hero-note">其中 ${examCount} 道为合并重题后的期末真题，其余为补充练习。</p>` : ''}
       </section>
 
       <div class="section-head"><h2>四种用法</h2><span class="section-note">按“缺什么补什么”选入口</span></div>
@@ -161,7 +159,7 @@
         <a class="route-card" href="#examples">
           <span class="route-kicker">02 / EXAMPLES</span>
           <b>看例题学写法</b>
-          <p>课件典型题 + 历年真题，先自己算一遍再展开答案与解析。</p>
+          <p>历年真题与补充练习，先自己算一遍再展开答案与解析。</p>
         </a>
         <a class="route-card" href="#traps">
           <span class="route-kicker">03 / TRAPS</span>
@@ -212,14 +210,29 @@
       <a class="read-more" href="#t-${t.id}/notes">查看完整笔记 →</a></section>`;
   }
 
+  function workedExample(g) {
+    const e = exampleById(g.id);
+    const [question, detail] = g.extra;
+    return `<section class="worked">
+      <div class="lesson-no">真题示范 · <a href="#e-${e.id}">${esc(e.no)}</a> · ${esc(e.source)}</div>
+      <h2>${esc(g.title)}</h2>
+      <div class="given">${e.question}</div>
+      <p>${esc(g.why)}</p>
+      ${g.steps.map(([name, body], i) => `<h3>${i + 1}. ${esc(name)}</h3>
+        <p>${esc(body)}</p>`).join('')}
+      <details><summary>${esc(question)}</summary><p>${esc(detail)}</p></details>
+    </section>`;
+  }
+
   function reading(ch) {
     const g = guide.chapters[ch.id];
-    const exam = EXAMPLES.find(e => e.id === g.example);
+    const exam = exampleById(g.example);
     return `<div class="reading">
       <div class="lesson-intro"><h2>${esc(g.title)}</h2><p>${esc(g.start)}</p></div>
       ${ch.topics.map(t => lesson(t)).join('')}
       ${ch.intro?.includes('<svg') ? `<details class="aside-lesson">
         <summary>图解补充 · ${esc(ch.title)}</summary>${ch.intro}</details>` : ''}
+      ${workedExample(g.worked)}
       <section class="check-work">
         <div class="lesson-no">章末自测 · ${esc(g.focus)}</div>
         <h2>先独立做一遍</h2><p>${esc(g.task)}</p>
@@ -227,7 +240,7 @@
         <details><summary>核对解题过程</summary><p>${esc(g.solution)}</p></details>
         <div class="lesson-links">
           <a href="#quiz" data-chapter-quiz="${ch.id}">练本章题目 →</a>
-          <a href="#e-${exam.id}">${esc(exam.source.slice(0,9))} 真题 · ${esc(g.focus)} →</a>
+          <a href="#e-${exam.id}">再练一道 · ${esc(exam.no)} ${esc(exam.title)} →</a>
         </div>
         ${g.evidence ? `<small>${esc(g.evidence)}</small>` : ''}
       </section>
@@ -332,7 +345,24 @@
       + `<b>${esc(code)}</b><span>${esc(name)}</span></a>`;
   }
 
+  // 分类集 L 编号与站内笔记分节不同，按主考点指向具体小节。
+  const lessonByCode = new Map();
+  [
+    [2, 3, 3, 5, 4, 4, 5, 6],
+    [1, 2, 1, 3, 4, 3, 5, 5, 5, 6, 5, 6],
+    [2, 3, 4, 4],
+    [2, 2, 3, 4, 4, 5],
+    [1, 1, 2, 3, 3],
+    [1, 1, 1, 2, 3, 3],
+    [1, 1, 2, 3, 3, 3, 4, 4, 4, 5, 5],
+    [1, 2, 3, 3],
+    [1, 2, 3, 4]
+  ].forEach((sections, i) => sections.forEach(n => {
+    lessonByCode.set('L' + (lessonByCode.size + 1), `${i + 1}-${n}`);
+  }));
+
   function exampleCard(e) {
+    const lessonId = lessonByCode.get(e.lmain.code);
     const tags = [];
     if (e.lmain) tags.push(lchip(e.lmain.code, e.lmain.name, 'main'));
     (e.lsub || []).forEach((t) => tags.push(lchip(t.code, t.name, 'sub')));
@@ -340,18 +370,18 @@
     const notes = [];
     if (e.synth) notes.push('<span class="ex-flag synth">综合题</span>');
     if (e.prereq && e.prereq.length) {
-      notes.push(`<span class="ex-flag">前置 §${esc(e.prereq.join('、'))}</span>`);
+      notes.push(`<span class="ex-flag">分类集前置 §${esc(e.prereq.join('、'))}</span>`);
     }
     if (e.pages && e.pages.ex) {
-      const sol = e.pages.sol ? ` · 解答 P${e.pages.sol}` : '';
-      notes.push(`<span class="ex-flag">原书 P${e.pages.ex}${sol}</span>`);
+      const sol = e.pages.sol ? ` · 详解 P${e.pages.sol}` : '';
+      notes.push(`<span class="ex-flag">分类集 PDF P${e.pages.ex}${sol}</span>`);
     }
     if (e.alsoIn) notes.push(`<span class="ex-flag also">同题另见 ${esc(e.alsoIn)}</span>`);
 
     return `
       <article class="example" data-example="${esc(e.id)}">
         <div class="example-head">
-          <span class="ex-no">${esc(e.no)}</span>
+          <a class="ex-no" href="#e-${e.id}">${esc(e.no)}</a>
           <h3>${esc(e.title)}</h3>
         </div>
         ${e.source ? `<div class="ex-source">${esc(e.source)}</div>` : ''}
@@ -359,6 +389,7 @@
         ${notes.length ? `<div class="ex-meta">${notes.join('')}</div>` : ''}
         <div class="example-body">
           <div class="example-q">${e.question}</div>
+          <a class="to-lesson" href="#t-${lessonId}">回看方法 · ${esc(guide.lessons[lessonId].title)}</a>
           <details>
             <summary>展开答案与解析</summary>
             <div class="answer">
@@ -377,7 +408,7 @@
       return `
         <a class="chapter-card" href="#x-${ch.id}">
           <div class="cc-top"><span class="cc-no">${esc(ch.no)}</span><h3>${esc(ch.title)}</h3></div>
-          <p>${real ? `历年真题 ${real} 道，标明年份、卷别与题号` : '课件与教材典型题'}</p>
+          <p>${real ? `历年真题 ${real} 道${real < list.length ? " · 补充练习 " + (list.length - real) + " 道" : ""}` : '课件与教材典型题'}</p>
           <span class="cc-foot">${ch.topics.length} 个考点 · 共 ${list.length} 道</span>
         </a>`;
     }).join('');
@@ -386,7 +417,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">EXAMPLES · ${EXAMPLES.length} 道</div>
         <h1>例题库</h1>
-        <p>按章分页。课件典型题与历年期末真题混排，题下标了出处与考点；每题都配简答与解析，先自己算一遍再展开核对。</p>
+        <p>题号与《大邮分类集》线性代数 Demo 1.3.1 一致。可搜索题号，如 6.2.9。跨卷重题合并展示，保留各卷出处。补充练习不计入考频。</p>
       </div>
       <div class="chapter-board">${cards}</div>`;
   }
@@ -813,14 +844,14 @@
       idx.push({
         kind: '例题', href: `#e-${e.id}`,
         title: `${e.no} ${e.title}`,
-        text: plain(e.question + ' ' + (e.answer || '') + ' ' + (e.explain || ''))
+        text: [e.source, e.alsoIn, plain(e.question)].filter(Boolean).join(' ')
       });
     });
     TRAPS.forEach((t) => {
       idx.push({ kind: '易错', href: `#trap-${t.id}`, title: t.title, text: plain(t.html) });
     });
     QUIZ.forEach((q) => {
-      idx.push({ kind: '题库', href: `#quiz`, title: plain(q.q), text: plain(q.q + ' ' + (q.explain || '')) });
+      idx.push({ kind: '题库', href: `#quiz`, title: plain(q.q), text: plain(q.q) });
     });
     return idx;
   }
@@ -837,10 +868,15 @@
     if (!searchIndex) searchIndex = buildIndex();
     const kw = raw.trim();
     if (!kw) {
-      searchResults.innerHTML = '<p class="muted">输入关键词，比如「秩」「特征值」「正定」。</p>';
+      searchResults.innerHTML = '<p class="muted">可输入题号或关键词，如「5.2.24」「特征值」「正定」。</p>';
       return;
     }
-    const hits = searchIndex.filter((x) => (x.title + ' ' + x.text).toLowerCase().includes(kw.toLowerCase())).slice(0, 40);
+    // 精确题号优先，避免 1.4.1 同时命中 1.4.10 至 1.4.19。
+    const exact = /^\d+\.\d+\.\d+$/.test(kw) && exampleById('w-' + kw.replaceAll('.', '-'));
+    const hits = exact ? [{
+      kind: '例题', href: `#e-${exact.id}`, title: `${exact.no} ${exact.title}`,
+      text: exact.no === kw ? exact.source : exact.alsoIn
+    }] : searchIndex.filter((x) => (x.title + ' ' + x.text).toLowerCase().includes(kw.toLowerCase())).slice(0, 40);
     if (!hits.length) {
       searchResults.innerHTML = `<p class="search-empty">没有找到「${esc(kw)}」，换个说法试试。</p>`;
       return;
@@ -875,8 +911,8 @@
     else if (/^t-/.test(hash)) { state.view = 'topics'; setTab('topics'); renderTopic(hash.slice(2).split('/')[0], hash.endsWith('/notes')); }
     else if (hash === 'examples') { state.view = 'examples'; setTab('examples'); renderExamples(); }
     else if (/^x-(ch\d+)$/.test(hash)) { state.view = 'examples'; setTab('examples'); renderChapterExamples(RegExp.$1); }
-    else if (hash.startsWith('e-')) {
-      const example = EXAMPLES.find(e => e.id === hash.slice(2));
+    else if (hash.startsWith('e-') || /^ex-\d+$/.test(hash)) {
+      const example = exampleById(hash.replace(/^e-/, ""));
       state.view = 'examples'; setTab('examples');
       if (example) {
         renderChapterExamples(example.chapter);
