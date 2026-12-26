@@ -424,10 +424,10 @@
     { from: 1, to: 8, ch: 'ch1' },
     { from: 9, to: 20, ch: 'ch2' },
     { from: 21, to: 24, ch: 'ch3' },
-    { from: 25, to: 32, ch: 'ch4' },
-    { from: 33, to: 35, ch: 'ch5' },
-    { from: 36, to: 44, ch: 'ch6' },
-    { from: 45, to: 52, ch: 'ch7' },
+    { from: 25, to: 30, ch: 'ch4' },
+    { from: 31, to: 35, ch: 'ch5' },
+    { from: 36, to: 41, ch: 'ch6' },
+    { from: 42, to: 52, ch: 'ch7' },
     { from: 53, to: 56, ch: 'ch8' },
     { from: 57, to: 60, ch: 'ch9' }
   ];
@@ -481,8 +481,7 @@
         <h1>考点编号</h1>
         <p>每个考点都有一个固定编号（L 加序号），从行列式一直到线性变换。题目按「主考点 / 次考点」两档标注：主考点是这道题真正在考的东西，次考点是解它时顺带用到的工具。全书 ${tagged} 道题用到了其中 ${named} 个编号，点进去就是这个考点的全部题目。</p>
       </div>
-      ${groups}
-      <p class="l-foot">编号体系与章对应：L1–L8 行列式 · L9–L20 矩阵 · L21–L24 向量代数与几何 · L25–L32 向量组 · L33–L35 方程组 · L36–L44 特征值 · L45–L52 二次型 · L53–L56 空间曲面 · L57–L60 线性空间与线性变换。</p>`;
+      ${groups}`;
     markChapter('');
     markTopic('');
   }
@@ -495,6 +494,8 @@
     const subs = EXAMPLES.filter((e) =>
       (e.lsub || []).some((t) => t.code === code) && !(e.lmain && e.lmain.code === code));
 
+    const group = L_GROUPS.find(g => lnum(code) >= g.from && lnum(code) <= g.to);
+    const chapter = findChapter(group.ch);
     const idx = LCODES.findIndex((c) => c.code === code);
     const prev = LCODES[idx - 1];
     const next = LCODES[idx + 1];
@@ -504,7 +505,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">${esc(item.code)} · 主考点 ${mains.length} 道 · 次考点 ${subs.length} 道</div>
         <h1>${esc(item.name)}</h1>
-        <p>以 ${esc(item.code)} 为<b>主考点</b>的题有 ${mains.length} 道，这些是该考点的正面战场；另有 ${subs.length} 道把它当<b>次考点</b>，属于顺手用到的情形。</p>
+        <p><a href="#c-${chapter.id}">回到第 ${esc(chapter.no)} 章 · ${esc(chapter.title)}</a>　先复习方法，再做下方以本考点为主的题目。</p>
       </div>
       ${mains.length
         ? `<div class="section-head"><h2>主考点题</h2><span class="section-note">${mains.length} 道</span></div>${mains.map(exampleCard).join('')}`
