@@ -667,7 +667,7 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
    },
    {
     "en": "pile in",
-    "zh": "无格无组织地蜂拥而进"
+    "zh": "蜂拥而入"
    },
    {
     "en": "soak (sth.) up",
