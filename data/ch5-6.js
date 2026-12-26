@@ -54,7 +54,7 @@ int cube(int y) {       // 定义在后，调用在先 → 必须先声明
         title: '库函数、头文件与 STL',
         tags: ['标准库'],
         html: `
-<p>C++ 标准库（STL）提供大量现成函数：数学计算、字符串操作、字符处理、输入输出、错误检查等。它是建立在<strong>模板函数</strong>和<strong>模板类</strong>之上的库：模板函数实现通用算法（排序、查找、统计），模板类实现容器（链表、队列）。</p>
+<p>C++ 标准库包含输入输出、数学、字符串等设施。通常所说的 STL 指其中以容器、迭代器和通用算法为核心的部分。比如用 vector 保存数据，用 begin 和 end 表示范围，交给 sort 排序。</p>
 <h4>数学函数（&lt;cmath&gt;）</h4>
 <table class="tbl">
   <thead><tr><th>函数</th><th>作用</th><th>示例</th></tr></thead>
@@ -124,7 +124,7 @@ f(3.7);        // 双精度被截断成 3，可能不是你想要的结果</code
     <tr><td>作用范围</td><td>本函数（或本块）内</td><td>从定义处到本源文件结束</td></tr>
     <tr><td>内存位置</td><td>栈区</td><td>全局数据区</td></tr>
     <tr><td>生存期</td><td>随函数调用产生、结束消失</td><td>整个程序运行期</td></tr>
-    <tr><td>未初始化时</td><td><strong>随机值</strong></td><td>自动为 <strong>0</strong></td></tr>
+    <tr><td>普通 int 未初始化时</td><td><strong>值不确定，不能直接读</strong></td><td>自动为 <strong>0</strong></td></tr>
     <tr><td>优缺点</td><td>省内存、数据安全</td><td>方便共享，但容易被误改</td></tr>
   </tbody>
 </table>
@@ -309,16 +309,13 @@ int main() {
         tags: ['必考', 'C++ 特性'],
         html: `
 <h4>内联函数 inline</h4>
-<p>函数调用要先保存现场、转交控制权，有额外的时间和空间开销。内联函数在<strong>编译时</strong>把函数体代码直接插入调用处，省掉这层开销。</p>
+<p>编译器可以把函数体展开到调用处，省去调用开销。声明 inline 并不保证发生展开，普通函数也可能被优化。inline 允许符合规则的同一份定义放在头文件中供多个翻译单元使用。</p>
 <pre class="code" data-lang="cpp"><code>inline int max(int x, int y, int z) {
     return (x &gt;= y ? (x &gt;= z ? x : z) : (y &gt;= z ? y : z));
 }</code></pre>
 <ul>
   <li>适合<strong>短小、频繁调用</strong>的函数；</li>
-  <li>函数体不能包含循环、switch、异常接口声明；</li>
-  <li>必须<strong>先定义后调用</strong>，因为编译器要用函数体替换调用；</li>
-  <li>不符合要求时，编译器把它当普通函数处理；</li>
-  <li>代价是主调函数代码变长（空间换时间）。</li>
+  <li>可以包含循环或 switch。是否展开由编译器决定，展开后代码体积有可能增加。</li>
 </ul>
 <h4>重载函数 overload</h4>
 <p>同一作用域内，几个<strong>功能类似、名字相同</strong>但<strong>形参不同</strong>的函数构成重载。形参不同指个数、类型或顺序不同，<strong>不包括参数名不同</strong>。</p>
@@ -355,16 +352,13 @@ CircleArea();       // 用默认值 1.0</code></pre>
         title: '存储类型与生存期',
         tags: ['必考', '内存'],
         html: `
-<p>变量在内存中存在的时间叫<strong>生存期</strong>，由<strong>存储类型</strong>决定。C++ 有四种存储类型：<code>auto</code>、<code>register</code>、<code>extern</code>、<code>static</code>。</p>
-<table class="tbl">
-  <thead><tr><th>类型</th><th>写法</th><th>存放位置</th><th>生存期</th></tr></thead>
-  <tbody>
-    <tr><td>auto（自动）</td><td><code>auto int a;</code> 或省略</td><td>栈区</td><td>函数调用期间</td></tr>
-    <tr><td>register（寄存器）</td><td><code>register int i;</code></td><td>CPU 寄存器（尽量）</td><td>函数调用期间</td></tr>
-    <tr><td>extern（外部）</td><td><code>extern int x;</code></td><td>全局区（别处的定义）</td><td>整个程序</td></tr>
-    <tr><td>static（静态）</td><td><code>static int s;</code></td><td>全局区</td><td>整个程序</td></tr>
-  </tbody>
-</table>
+<p>对象生存期指它从完成初始化到被销毁等事件之间的时间。存储期描述存储空间保留多久。按 C++17 区分以下四类。</p>
+<ul>
+  <li>自动存储期。普通块内变量进入时创建，离开时销毁。</li>
+  <li>静态存储期。全局变量和静态局部变量的存储贯穿程序执行。</li>
+  <li>线程存储期。thread_local 让各线程拥有各自的实例。</li>
+  <li>动态存储期。例如通过 new 创建的对象需要匹配的释放操作。</li>
+</ul>
 <h4>静态局部变量：作用域不变，生存期变长</h4>
 <pre class="code" data-lang="cpp"><code>void function() {
     static int staticVar = 10;   // 只在第一次调用时初始化
@@ -379,15 +373,7 @@ int main() {
 <div class="note"><b>三个要点</b>① 静态局部变量只在<strong>第一次</strong>进入函数时初始化一次；② 未指定初值时系统自动初始化为 <strong>0</strong>；③ 作用域仍限于本函数，别的函数访问不到。</div>
 <h4>静态全局变量</h4>
 <p><code>static</code> 加在全局变量定义前，变量就只能在<strong>本文件</strong>使用，多文件程序的其他文件无法访问（相当于“文件私有”）。</p>
-<h4>两种生存期</h4>
-<table class="tbl">
-  <thead><tr><th>生存期</th><th>包含</th><th>未初始化时</th></tr></thead>
-  <tbody>
-    <tr><td>静态生存期</td><td>全局变量、静态变量</td><td>自动为 0</td></tr>
-    <tr><td>动态生存期</td><td>auto 变量、register 变量</td><td>随机值</td></tr>
-  </tbody>
-</table>
-<div class="warn"><b>register 的现实</b>CPU 寄存器数量有限，定义太多 register 变量时编译器会把它们当普通局部变量放回栈区，所以 <code>register</code> 只是“建议”，不是强制。现代编译器基本会忽略这个关键字。</div>`
+<div class="warn"><b>留意旧版题目</b>现代 C++ 用 auto 推断类型。register 在 C++17 中已不能作存储类说明符。extern 常用于声明在其他位置定义的对象，和动态分配无关。</div>`
       },
       {
         id: '5-11',
@@ -414,7 +400,7 @@ int main() {
 │            │   │ CalDistance 的局部变量│
 └────────────┘   └────────────────────┘</code></pre>
 <p>当前正在使用的那条工作记录叫<strong>活动工作记录</strong>。函数返回时它被弹出，空间自动回收——这就是局部变量“函数结束就消失”的原因。</p>
-<div class="tip"><b>串起三个知识点</b>① 局部变量未初始化是随机值 → 因为栈上残留着上一次调用的数据；② 递归太深会栈溢出 → 每层都压一条工作记录；③ 不能返回局部变量的地址 → 函数一返回，那块栈空间就被回收了。</div>`
+<div class="tip"><b>串起三个知识点</b>① 普通局部 int 变量必须先写入再读取；② 递归太深会栈溢出 → 每层都压一条工作记录；③ 不能返回局部变量的地址 → 函数一返回，那块栈空间就被回收了。</div>`
       },
       {
         id: '5-12',
@@ -456,7 +442,7 @@ d = MUL(a + b, c);      // 展开成 a + b * c = 1 + 2*3 = 7，不是 9！
 
 // 正确写法：每个参数都加括号，整体再加括号
 #define MUL(A, B) ((A) * (B))</code></pre>
-<div class="warn"><b>宏的三个问题</b>① 没有类型检查；② 参数不加括号会出边界效应；③ 带副作用的参数会被求值多次，如 <code>MUL(i++, 2)</code> 会让 i 加两次。所以 C++ 更推荐用 <code>const</code> 常量和 <code>inline</code> 函数代替宏。</div>
+<div class="warn"><b>宏的三个问题</b>① 没有类型检查；② 参数不加括号会出边界效应；③ 宏体若多次引用同一参数，副作用可能重复发生。例如 <code>#define SQR(x) ((x)*(x))</code> 中传入 <code>i++</code> 会导致两次没有定序的修改，行为未定义。所以 C++ 更推荐用 <code>const</code> 常量和 <code>inline</code> 函数代替宏。</div>
 <h4>头文件保护</h4>
 <pre class="code" data-lang="cpp"><code>#ifndef MONTH_H
 #define MONTH_H
@@ -887,7 +873,7 @@ delete q;</code></pre>
   <tbody>
     <tr><td>本质</td><td>C++ 的<strong>运算符</strong></td><td>C 库<strong>函数</strong></td></tr>
     <tr><td>分配单位</td><td>以<strong>类型</strong>为单位：<code>new int</code></td><td>以<strong>字节</strong>为单位：<code>malloc(4)</code></td></tr>
-    <tr><td>初始化</td><td>可初始化：<code>new int(5)</code></td><td>不初始化，内容是随机值</td></tr>
+    <tr><td>初始化</td><td>可初始化：<code>new int(5)</code></td><td>不初始化，内容不确定</td></tr>
     <tr><td>失败时</td><td>抛 <code>bad_alloc</code> 异常</td><td>返回 <code>NULL</code></td></tr>
     <tr><td>释放</td><td><code>delete</code> / <code>delete[]</code></td><td><code>free</code></td></tr>
     <tr><td>构造/析构</td><td>会调用构造和析构函数</td><td>不会</td></tr>

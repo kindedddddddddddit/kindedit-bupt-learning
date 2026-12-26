@@ -154,7 +154,7 @@ DateClass a;                 // 调无参构造
 DateClass b(2026, 11, 29);   // 调带参构造
 DateClass c = DateClass(2026, 11, 29);   // 显式调用</code></pre>
 <h4>默认构造函数</h4>
-<div class="note"><b>关键规则</b>用户<strong>没有</strong>定义任何构造函数 → 编译器自动生成一个默认构造函数（函数体为空，成员是随机值）；用户<strong>定义了</strong>构造函数 → 编译器<strong>不再</strong>自动生成。所以一旦写了带参构造，<code>DateClass a;</code> 就会编译报错。</div>
+<div class="note"><b>默认构造</b>没有用户声明的构造函数或构造函数模板时，编译器会隐式声明默认构造函数，它也可能被定义为删除。若自行声明了构造函数，需检查是否仍有可无参调用的版本，包括各参数都有默认值的情况。普通局部对象的内置类型成员要显式初始化。</div>
 <pre class="code" data-lang="cpp"><code>class Clock {
 public:
     Clock() {}                  // 手动补一个默认构造
@@ -167,7 +167,7 @@ public:
     Point(int a, int b) : x(a), y(b) {}   // 初始化列表
     Point(int a) : x(a), y(0) {}
 };</code></pre>
-<p>初始化列表在<strong>进入函数体之前</strong>执行，对 const 成员、引用成员和没有默认构造的成员对象来说是<strong>唯一</strong>的初始化方式（函数体内赋值不行）。</p>
+<p>初始化列表在<strong>进入函数体之前</strong>执行，若没有类内初值，引用成员、const int 成员和不能默认构造的成员对象要在这里完成初始化，不能等到函数体内再赋值。</p>
 <div class="warn"><b>构造函数陷阱：形参名遮蔽成员名</b><code>void input(int a, int y) { int y = y; }</code> 这种写法里形参 y 遮住了成员 y，等于自己给自己赋值，成员永远是垃圾值。规范写法：成员加 <code>m_</code> 前缀，或用初始化列表，或用 <code>this-&gt;y = y;</code>。</div>`
       },
       {
@@ -235,7 +235,7 @@ student b = a;      // 浅拷贝：a.name 和 b.name 指向同一块内存
   <li>函数名是<strong>类名前加 ~</strong>：<code>~Clock();</code></li>
   <li><strong>无参数、无返回值</strong>；</li>
   <li><strong>不能重载</strong>（没有参数就没有重载的余地）；</li>
-  <li>由系统在对象消亡时<strong>自动调用</strong>；不定义则编译器自动生成一个空的默认析构函数。</li>
+  <li>由系统在对象消亡时<strong>自动调用</strong>；未自行声明时通常由编译器隐式声明，销毁时也会处理成员和基类。</li>
 </ul>
 <pre class="code" data-lang="cpp"><code>class student {
     char *name;
@@ -289,7 +289,7 @@ CFlyingBug fb;
 <pre class="code" data-lang="cpp"><code>class student {
     string name;
 public:
-    student() {}                       // 必须有默认构造！
+    student() {}                       // 下方未逐一指定初值的数组需要默认构造
     student(string n) { name = n; }
     void set(string n) { name = n; }
     void printstu() { cout &lt;&lt; name &lt;&lt; endl; }
@@ -300,7 +300,7 @@ student stu[5];                        // 5 个对象，各自调默认构造
 stu[0].set("wang");
 stu[1].set("Li");
 for (int i = 0; i &lt; 5; i++) stu[i].printstu();</code></pre>
-<div class="warn"><b>没有默认构造就定义不了对象数组</b><code>student stu[5];</code> 要求每个元素都能被无参构造。如果类里只写了带参构造，必须补一个默认构造，或者用初始化列表逐个指定：<code>student stu[2] = {student("a"), student("b")};</code></div>
+<div class="warn"><b>未指定初值的元素须能默认构造</b><code>student stu[5];</code> 要求每个元素都能被无参构造。如果类里只写了带参构造，必须补一个默认构造，或者用初始化列表逐个指定：<code>student stu[2] = {student("a"), student("b")};</code></div>
 <h4>对象作函数参数</h4>
 <pre class="code" data-lang="cpp"><code>void someFunc(Tdate someday) {     // 值传递：调复制构造
     someday.Print();
@@ -502,13 +502,7 @@ public:
     void Draw();
 };</code></pre>
 <h4>派生类继承了什么</h4>
-<p>派生类继承了基类<strong>所有成员</strong>（包括私有成员，它们占据空间但不可直接访问），但<strong>不包括</strong>：</p>
-<ul>
-  <li>构造函数；</li>
-  <li>析构函数；</li>
-  <li>默认赋值运算符。</li>
-</ul>
-<p>这三样需要派生类自己定义，或者由编译器生成。</p>
+<p>派生对象包含基类子对象。基类私有成员依然存在，派生类一般不能直接访问。派生类有自己的特殊成员函数，是否能自动生成要看基类和成员的条件。从 C++11 起，还能在派生类中用 <code>using Base::Base;</code> 引入基类构造函数。析构函数不能这样继承。</p>
 <h4>三种继承方式对访问权限的影响</h4>
 <table class="tbl">
   <thead>

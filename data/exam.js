@@ -47,12 +47,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-30', no: '真 6', chapter: 'ch5', kind: 'exam',
-    source: "2022–2023 期末 · 一、填空题",
-    title: "在C++中有两种参数传递方式即值传递和____传…",
-    quiz: {"type": "fill", "answer": "地址", "qtype": "填空"},
-    question: "<p>在C++中有两种参数传递方式即值传递和<b class=\"blank\">____</b>传递。</p>",
-    answer: "<p>地址</p>",
-    explain: "<p>C++ 的传参方式分为值传递和地址传递：值传递把实参复制一份给形参，地址传递（指针或引用）让形参与实参指向同一块内存，函数内能改到实参。</p>"
+    source: "2022–2023 期末 · 一、填空题 · 题干校订",
+    title: "形参作为实参的别名",
+    quiz: {"type": "fill", "answer": "引用", "qtype": "填空", "accept": ["引用传递", "按引用"]},
+    question: "<p>在 C++ 中，若形参直接作为实参的别名，这种传递方式称为____传递。</p>",
+    answer: "<p>引用</p>",
+    explain: "<p>例如 void f(int&amp; x) 中的 x 引用实参。若形参写成 int* p，传入的是指针值的副本，虽然能通过 *p 改对象，但指针自身仍按值传递。</p>"
   },
   {
     id: 'ex-31', no: '真 7', chapter: 'ch1', kind: 'exam',
@@ -103,7 +103,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-36', no: '真 12', chapter: 'ch8', kind: 'exam',
     source: "2022–2023 期末 · 一、填空题",
     title: "C++支持的两种多态性分别是____多态性和运行…",
-    quiz: {"type": "fill", "answer": "静态或编译", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "静态", "qtype": "填空", "accept": ["编译", "编译时", "编译期", "静态多态", "编译时多态"]},
     question: "<p>C++支持的两种多态性分别是<b class=\"blank\">____</b>多态性和运行多态性。</p>",
     answer: "<p>静态（编译时）</p>",
     explain: "<p>C++ 的多态分两种：编译时多态（函数重载、运算符重载、模板）和运行时多态（虚函数配合基类指针或引用）。</p>"
@@ -227,12 +227,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-50', no: '真 26', chapter: 'ch6', kind: 'exam',
-    source: "2022–2023 期末 · 二、单项选择题",
-    title: "使用地址作为实参传递给形参",
-    quiz: {"type": "mcq", "options": ["实参是形参的备份", "实参与形参无联系", "形参是实参的备份", "实参与形参是同一对象"], "answer": 3, "qtype": "选择"},
-    question: "<p>使用地址作为实参传递给形参，下列说法正确的是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> 实参是形参的备份</li><li><b>B.</b> 实参与形参无联系</li><li><b>C.</b> 形参是实参的备份</li><li><b>D.</b> 实参与形参是同一对象</li></ol>",
-    answer: "<p>D．实参与形参是同一对象</p>",
-    explain: "<p>传地址时形参是指向实参的指针，*形参就是实参本身，对它的修改会反映到实参；只有值传递才是复制一份。</p>"
+    source: "2022–2023 期末 · 二、单项选择题 · 题干校订",
+    title: "指针按值传递时复制了什么",
+    quiz: {"type": "mcq", "options": ["修改 p 的值会改变 x 的地址", "p 和 x 是同一对象", "形参 p 得到地址值的副本，*p 可修改 x", "形参 p 是指针的引用"], "answer": 2, "qtype": "选择"},
+    question: "<p>已知 <code>void f(int* p)</code>，用 <code>int x=1; f(&amp;x);</code> 调用。进入函数时，哪项正确？</p><ol class=\"opt-list\"><li><b>A.</b> 修改 p 的值会改变 x 的地址</li><li><b>B.</b> p 和 x 是同一对象</li><li><b>C.</b> 形参 p 得到地址值的副本，*p 可修改 x</li><li><b>D.</b> 形参 p 是指针的引用</li></ol>",
+    answer: "<p>C．形参得到地址值的副本。</p>",
+    explain: "<p>p 和 x 的类型都不同。进入函数时，p 存放 &amp;x 的副本，<code>*p=2</code> 会改写 x，<code>p=nullptr</code> 只改局部指针。指针的引用需要写作 <code>int*&amp; p</code>。</p>"
   },
   {
     id: 'ex-51', no: '真 27', chapter: 'ch6', kind: 'exam',
@@ -290,12 +290,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-57', no: '真 33', chapter: 'ch4', kind: 'exam',
-    source: "2022–2023 期末 · 三、判断题",
-    title: "字符数组中每一个元素可存放一个字符",
+    source: "2022–2023 期末 · 三、判断题 · 题干校订",
+    title: "字符指针变量本身存放的是指针值，而不是整串字符。",
     quiz: {"type": "tf", "answer": true, "qtype": "判断"},
-    question: "<p>字符数组中每一个元素可存放一个字符，而字符指针变量存放字符串首地址。</p>",
+    question: "<p>字符指针变量本身存放的是指针值，而不是整串字符。</p>",
     answer: "<p>正确</p>",
-    explain: "<p>char s[10] 有 10 个字符的存储空间；char *p = \"abc\" 中 p 只占一个指针大小，存放的是字符串常量的首地址。</p>"
+    explain: "<p>例如 <code>const char* p=\"abc\";</code> 中的 p 指向字符串的首字符。字符指针也能指向单个字符、数组内部的字符，或者为空。</p>"
   },
   {
     id: 'ex-58', no: '真 34', chapter: 'ch4', kind: 'exam',
@@ -308,12 +308,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-59', no: '真 35', chapter: 'ch8', kind: 'exam',
-    source: "2022–2023 期末 · 三、判断题",
-    title: "在私有继承中，基类中所有成员对派生类的对象都是不…",
+    source: "2022–2023 期末 · 三、判断题 · 题干校订",
+    title: "私有继承时，若派生类未另行公开基类成员，类外普通函",
     quiz: {"type": "tf", "answer": true, "qtype": "判断"},
-    question: "<p>在私有继承中，基类中所有成员对派生类的对象都是不可见的。</p>",
+    question: "<p>私有继承时，若派生类未另行公开基类成员，类外普通函数不能通过派生类对象直接访问继承来的基类公有成员。</p>",
     answer: "<p>正确</p>",
-    explain: "<p>私有继承把基类 public、protected 成员都降为 private，基类 private 成员本来就不可访问，所以派生类对象看不到任何基类成员。</p>"
+    explain: "<p>私有继承使这些公有成员在派生类中成为私有成员。派生类的成员函数仍能访问它们。</p>"
   },
   {
     id: 'ex-60', no: '真 36', chapter: 'ch7', kind: 'exam',
@@ -335,21 +335,21 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-62', no: '真 38', chapter: 'ch8', kind: 'exam',
-    source: "2022–2023 期末 · 三、判断题",
-    title: "派生类是它的基类的组合",
+    source: "2022–2023 期末 · 三、判断题 · 题干校订",
+    title: "普通单继承中，派生类对象包含一个直接基类子对象。",
     quiz: {"type": "tf", "answer": true, "qtype": "判断"},
-    question: "<p>派生类是它的基类的组合。</p>",
+    question: "<p>普通单继承中，派生类对象包含一个直接基类子对象。</p>",
     answer: "<p>正确</p>",
-    explain: "<p>派生类对象里包含一个基类子对象，再叠加自己新增的成员，可以看作基类部分与新增部分的组合。</p>"
+    explain: "<p>构造时先构造基类子对象，再初始化派生类成员。继承与用成员变量实现的组合在语义上有区别。</p>"
   },
   {
     id: 'ex-63', no: '真 39', chapter: 'ch8', kind: 'exam',
-    source: "2022–2023 期末 · 三、判断题",
-    title: "构造函数可以被继承",
-    quiz: {"type": "tf", "answer": false, "qtype": "判断"},
-    question: "<p>构造函数可以被继承。</p>",
-    answer: "<p>错误</p>",
-    explain: "<p>构造函数不能被继承。派生类构造时必须自己定义构造函数，并在其中（隐式或显式）调用基类构造函数。</p>"
+    source: "2022–2023 期末 · 三、判断题 · 题干校订",
+    title: "C++11 起，派生类可以通过 using Bas",
+    quiz: {"type": "tf", "answer": true, "qtype": "判断"},
+    question: "<p>C++11 起，派生类可以通过 using Base::Base; 引入基类构造函数。</p>",
+    answer: "<p>正确</p>",
+    explain: "<p>派生类可以显式继承基类构造函数。派生类新增的成员仍需按自身的默认初始化规则处理，不能认为基类构造函数会为它们赋值。</p>"
   },
   {
     id: 'ex-64', no: '真 40', chapter: 'ch8', kind: 'exam',
@@ -502,7 +502,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-81', no: '真 57', chapter: 'ch4', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题 · 自解",
     title: "字符串的结束标志是____",
-    quiz: {"type": "fill", "answer": "'\\0'", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "'\\0'", "qtype": "填空", "accept": ["\\0", "空字符", "零字符", "NUL"]},
     question: "<p>字符串的结束标志是<b class=\"blank\">____</b>。</p>",
     answer: "<p>'\\0'（空字符，ASCII 值为 0）</p>",
     explain: "<p>字符串以空字符结尾，strlen、strcpy、cout 输出字符串都靠它判断结束；没有它就会一直读到内存中的随机字节。</p>"
@@ -555,7 +555,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-87', no: '真 63', chapter: 'ch7', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题 · 自解",
     title: "类有私有（private）成员、公有（publi…",
-    quiz: {"type": "fill", "answer": "保护（protected）", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "保护", "qtype": "填空", "accept": ["protected", "保护成员"]},
     question: "<p>类有私有（private）成员、公有（public）成员和<b class=\"blank\">____</b>成员。</p>",
     answer: "<p>保护（protected）</p>",
     explain: "<p>类成员有三种访问控制：private（本类）、protected（本类及派生类）、public（任何位置）。</p>"
@@ -564,7 +564,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-88', no: '真 64', chapter: 'ch8', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题 · 自解",
     title: "类的继承是在现有类的基础之上",
-    quiz: {"type": "fill", "answer": "派生类（子类）", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "派生类", "qtype": "填空", "accept": ["子类"]},
     question: "<p>类的继承是在现有类的基础之上，创建新类的机制。称现有的类为基类或父类，新建立的类为<b class=\"blank\">____</b>。</p>",
     answer: "<p>派生类（子类）</p>",
     explain: "<p>被继承的原有类叫基类或父类，新建立的类叫派生类或子类，派生类自动拥有基类的成员。</p>"
@@ -937,7 +937,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-132', no: '真 106', chapter: 'ch6', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题",
     title: "将数组 a 的首地址赋给指针变量 p 的语句是_…",
-    quiz: {"type": "fill", "answer": "p=a; 或 p=&a[0];（两个答案均算对）", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "p=a;", "qtype": "填空", "accept": ["p=&a[0];"]},
     question: "<p>将数组 a 的首地址赋给指针变量 p 的语句是<b class=\"blank\">____</b>。</p>",
     answer: "<p>p = a; 或 p = &amp;a[0];</p>",
     explain: "<p>数组名在表达式中就是首元素地址，两种写法完全等价。</p>"
@@ -991,7 +991,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-138', no: '真 112', chapter: 'ch2', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题",
     title: "若 x 为 int 类型",
-    quiz: {"type": "fill", "answer": "x==0", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "x==0", "qtype": "填空", "accept": ["0==x"]},
     question: "<p>若 x 为 int 类型，请以最简单的形式写出与逻辑表达式 !x 等价的 C/C++ 语言关系表达式<b class=\"blank\">____</b>。</p>",
     answer: "<p>x == 0</p>",
     explain: "<p>!x 在 x 为 0 时为真，所以等价于判断 x 是否等于 0；注意不能写成 x=0（那是赋值）。</p>"
@@ -1027,7 +1027,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-142', no: '真 116', chapter: 'ch2', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题",
     title: "表达式 3 and 0 and 5 的结果是什么…",
-    quiz: {"type": "fill", "answer": "False 或者 0", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "false", "qtype": "填空", "accept": ["0", "False"]},
     question: "<p>表达式 3 and 0 and 5 的结果是什么<b class=\"blank\">____</b>。（写出布尔值结果）</p>",
     answer: "<p>false（即 0）</p>",
     explain: "<p>and 是 &amp;&amp; 的替代记号，3 &amp;&amp; 0 已经为假，短路后不再看 5，整个表达式为假。</p>"
@@ -1045,16 +1045,16 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-144', no: '真 118', chapter: 'ch5', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题",
     title: "一个 C++ 的源文件（.cpp）可以由多个函数…",
-    quiz: {"type": "fill", "answer": "全局变量", "qtype": "填空"},
-    question: "<p>一个 C++ 的源文件（.cpp）可以由多个函数组成，可以在函数外部定义变量，即<b class=\"blank\">____</b>变量，其作用域是整个源文件。</p>",
-    answer: "<p>全局变量</p>",
-    explain: "<p>在函数外定义的变量是全局变量，作用域从定义处到文件末尾，生命周期贯穿整个程序。</p>"
+    quiz: {"type": "fill", "answer": "全局", "qtype": "填空", "accept": ["全局变量"]},
+    question: "<p>在函数和类之外、全局命名空间中定义的普通变量通常称为____变量。</p>",
+    answer: "<p>全局</p>",
+    explain: "<p>全局变量属于全局命名空间。使用它之前需要可见的声明，局部同名变量还可能遮蔽它。</p>"
   },
   {
     id: 'ex-145', no: '真 119', chapter: 'ch5', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题",
     title: "一个 C/C++ 程序总是从____函数开始执行",
-    quiz: {"type": "fill", "answer": "main()（没有括号也算对）", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "main()", "qtype": "填空", "accept": ["main"]},
     question: "<p>一个 C/C++ 程序总是从<b class=\"blank\">____</b>函数开始执行。</p>",
     answer: "<p>main()</p>",
     explain: "<p>程序入口固定为 main 函数，操作系统加载程序后从这里开始执行。</p>"
@@ -1063,7 +1063,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-146', no: '真 120', chapter: 'ch5', kind: 'exam',
     source: "2021–2022 期末 · 一、填空题",
     title: "C++允许几个功能类似的函数同名",
-    quiz: {"type": "fill", "answer": "形式参数", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "形式参数列表", "qtype": "填空", "accept": ["形参列表", "参数列表", "形参", "形式参数", "参数类型或个数"]},
     question: "<p>C++允许几个功能类似的函数同名，但这些同名函数的<b class=\"blank\">____</b>必须不同，称这些同名函数为重载函数。</p>",
     answer: "<p>形式参数（参数表）</p>",
     explain: "<p>重载的判定依据是参数的个数、类型或顺序不同；只有返回值不同不能构成重载。</p>"
@@ -1605,12 +1605,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-207', no: '真 181', chapter: 'ch8', kind: 'exam',
-    source: "2020–2021 期末 · 五、读程序题 · 自解",
-    title: "读程序，把代码补充完整，并回答问题。",
-    quiz: {"type": "fill", "answer": ": public animal", "qtype": "填空"},
-    question: "<p>读程序，把代码补充完整，并回答问题。</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>class whale ____ //①补充代码，使类 whale 以 public 的方式继承类 animal</code></pre>",
-    answer: "<p>: public animal</p>",
-    explain: "<p>公有继承的写法是 class 派生类 : public 基类，冒号不能少，public 表示继承方式。</p>"
+    source: "2020–2021 期末 · 五、读程序题 · 按原卷整理",
+    title: "鲸鱼类的继承、构造与析构",
+    quiz: {"type": "fill", "answer": ": public animal", "qtype": "填空", "stem": "补全公有继承声明，只填空缺部分：class whale ____ { /* 成员 */ };"},
+    question: "<p>补全①公有继承和②构造函数头。判断③能否编译，若有错写出④改法，再写出改正后的六行输出。变量名与原卷一致。</p><pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nclass animal {\n    int leg;\n    string color;\npublic:\n    animal(int l, string c) {\n        leg = l;\n        color = c;\n        cout &lt;&lt; \"animal出场了\" &lt;&lt; endl;\n    }\n    int getLeg() { return leg; }\n    string getColor() { return color; }\n    ~animal() { cout &lt;&lt; \"animal消失了\" &lt;&lt; endl; }\n};\nclass whale : ____ { // ①\n    string name;\n    string wishes = \"爱护环境,人人有责！\";\npublic:\n    ____ // ② 参数依次为 int l, string c, string n\n    {\n        name = n;\n        cout &lt;&lt; getColor() &lt;&lt; \"的鲸鱼\" &lt;&lt; n &lt;&lt; \"出场了\" &lt;&lt; endl;\n    }\n    string getName() { return name; }\n    void whaleSays() { cout &lt;&lt; wishes &lt;&lt; endl; }\n    ~whale() { cout &lt;&lt; \"鲸鱼\" &lt;&lt; getName() &lt;&lt; \"消失了\" &lt;&lt; endl; }\n};\nint main() {\n    whale Blue_whale(0, \"BLUE\", \"Peace\");\n    cout &lt;&lt; \"蓝鲸的颜色是：\" &lt;&lt; Blue_whale.color &lt;&lt; endl; // ③\n    cout &lt;&lt; \"蓝鲸说：\";\n    Blue_whale.whaleSays();\n    return 0;\n}</code></pre>",
+    answer: "<p>① <code>public animal</code>。② <code>whale(int l, string c, string n) : animal(l,c)</code>。③ 有错。④ 将 <code>Blue_whale.color</code> 改为 <code>Blue_whale.getColor()</code>。</p><pre class=\"code\" data-lang=\"cpp\"><code>animal出场了\nBLUE的鲸鱼Peace出场了\n蓝鲸的颜色是：BLUE\n蓝鲸说：爱护环境,人人有责！\n鲸鱼Peace消失了\nanimal消失了</code></pre>",
+    explain: "<p>先构造 animal，后进入 whale 的构造函数体。基类没有默认构造函数，必须在初始化列表传入 l 和 c。color 是基类私有成员，类外要用公开接口读取。离开 main 时先执行派生类析构函数，再析构基类。</p>"
   },
   {
     id: 'ex-208', no: '真 182', chapter: 'ch2', kind: 'exam',
@@ -1625,7 +1625,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-209', no: '真 183', chapter: 'ch2', kind: 'exam',
     source: "2019–2020 期末 · 一、填空题 · 自解",
     title: "C++表达式____能够表达数学关系 a>1 或…",
-    quiz: {"type": "fill", "answer": "a>1 || a<-1", "qtype": "填空"},
+    quiz: {"type": "fill", "answer": "a>1 || a<-1", "qtype": "填空", "accept": ["a<-1 || a>1", "a>1 or a<-1", "a<-1 or a>1"]},
     question: "<p>C++表达式<b class=\"blank\">____</b>能够表达数学关系 a&gt;1 或 a&lt;-1。</p>",
     answer: "<p>a &gt; 1 || a &lt; -1</p>",
     explain: "<p>「或」用逻辑或 || 连接两个条件；不能写成 1&lt;a&lt;-1 这种连续比较。</p>"
@@ -1703,21 +1703,21 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-218', no: '真 192', chapter: 'ch4', kind: 'exam',
-    source: "2019–2020 期末 · 二、选择题 · 自解",
+    source: "2019–2020 期末 · 二、选择题 · 自解 · 题干校订",
     title: "已知 struct s { long d; ch…",
     quiz: {"type": "mcq", "options": ["5", "8", "12", "16"], "answer": 3, "qtype": "选择"},
-    question: "<p>已知 struct s { long d; char* p; } s1;在 64 位机上，s1 占用的内存是（ ）字节</p>\n<ol class=\"opt-list\"><li><b>A.</b> 5</li><li><b>B.</b> 8</li><li><b>C.</b> 12</li><li><b>D.</b> 16</li></ol>",
+    question: "<p>已知 struct s { long d; char* p; } s1; 假设 long 和指针均占 8 字节，结构体按 8 字节自然对齐，sizeof(s1) 是多少字节？</p><ol class=\"opt-list\"><li>A. 5</li><li>B. 8</li><li>C. 12</li><li>D. 16</li></ol>",
     answer: "<p>D．16</p>",
-    explain: "<p>64 位机上 long 占 8 字节、指针占 8 字节，合计 16 字节，按 8 字节对齐后仍是 16。</p>"
+    explain: "<p>d 占偏移 0～7，p 占 8～15，合计 16 字节，无需额外填充。仅说“64 位机”不能确定 long 的大小。</p>"
   },
   {
     id: 'ex-219', no: '真 193', chapter: 'ch6', kind: 'exam',
-    source: "2019–2020 期末 · 二、选择题 · 自解",
-    title: "已知 char* p = \"I like C++…",
+    source: "2019–2020 期末 · 二、选择题 · 自解 · 题干校订",
+    title: "已知 const char* p = \"I like C++…",
     quiz: {"type": "mcq", "options": ["cout<<p<<endl;", "p = \"I like All\";", "p = s;", "cin>>p;"], "answer": 3, "qtype": "选择"},
-    question: "<p>已知 char* p = \"I like C++\"; char s[] = \"Beijing\";下列语句错误的是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> cout&lt;&lt;p&lt;&lt;endl;</li><li><b>B.</b> p = \"I like All\";</li><li><b>C.</b> p = s;</li><li><b>D.</b> cin&gt;&gt;p;</li></ol>",
+    question: "<p>已知 const char* p = \"I like C++\"; char s[] = \"Beijing\";下列语句错误的是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> cout&lt;&lt;p&lt;&lt;endl;</li><li><b>B.</b> p = \"I like All\";</li><li><b>C.</b> p = s;</li><li><b>D.</b> cin&gt;&gt;p;</li></ol>",
     answer: "<p>D．cin &gt;&gt; p;</p>",
-    explain: "<p>p 指向字符串常量（只读区），cin&gt;&gt;p 会往只读内存写数据，运行时崩溃；C 只是让 p 改指向 s，合法。</p>"
+    explain: "<p>p 指向 const char，不能作为输入缓冲区，cin &gt;&gt; p 无法通过编译。p 本身不是常量指针，可以改指向另一个字符串或字符数组。</p>"
   },
   {
     id: 'ex-220', no: '真 194', chapter: 'ch7', kind: 'exam',
@@ -1730,18 +1730,18 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-221', no: '真 195', chapter: 'ch8', kind: 'exam',
-    source: "2019–2020 期末 · 四、程序题 · 自解",
-    title: "阅读以下代码，并填写答案（共12分）",
-    quiz: {"type": "fill", "answer": "class b1 : public a1 {", "qtype": "填空"},
-    question: "<p>阅读以下代码，并填写答案（共12分）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass a1 {\nprivate:\n    int x;    int y;\npublic:\n    a1();a1(int x, int y); ~a1();\n    int getx() { return x; }\n    int gety() { return y; }\n};</code></pre>\n<p>//基于基类 a1，采用公有继承方式，补充完成 b1 的派生类定义。</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>① class b1 ____ {\nprivate:\n    int z;\npublic:\n    b1() { z = 0; cout &lt;&lt; \"初始化 z\" &lt;&lt; endl; }</code></pre>\n<p>（续第60页）…};</p>",
-    answer: "<p>class b1 : public a1 {</p>",
-    explain: "<p>公有继承的派生类定义头：class 派生类名 : public 基类名 { ... }，冒号和继承方式都不能省。</p>"
+    source: "2019–2020 期末 · 四、程序题 · 自解 · 题干校订",
+    title: "补全 b1 的公有继承声明",
+    quiz: {"type": "fill", "answer": ": public a1", "qtype": "填空"},
+    question: "<p>第①空。已定义基类 a1，请只填类名与左花括号之间的代码，使 b1 公有继承 a1。</p><pre class=\"code\" data-lang=\"cpp\"><code>class b1 ____ {\n    int z;\npublic:\n    b1() : z(0) {}\n};</code></pre>",
+    answer: "<p><code>: public a1</code></p>",
+    explain: "<p>完整的定义头是 <code>class b1 : public a1 {</code>。题干已给类名和左花括号，空内只写冒号、继承方式和基类名。省略 public 会变成私有继承。</p>"
   },
   {
     id: 'ex-222', no: '真 196', chapter: 'ch7', kind: 'exam',
-    source: "2019–2020 期末 · 四、程序题 · 自解",
-    title: "//定义 a1 类的一个 oa2 对象",
-    question: "<pre class=\"code\" data-lang=\"cpp\"><code>a1 oa1;</code></pre>\n<p>//定义 a1 类的一个 oa2 对象，其数据成员 x=2，y=5;</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>⑥____;\nb1 ob1;</code></pre>\n<p>//定义 b1 类的一个 ob2 对象，其数据成员 x=4，y=6,z=8;</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>⑦____;</code></pre>",
+    source: "2019–2020 期末 · 四、程序题 · 自解 · 题干校订",
+    title: "按指定初值定义两个类对象",
+    question: "<p>已知 a1 的公有构造函数 <code>a1(int x, int y)</code> 和 b1 的公有构造函数 <code>b1(int x, int y, int z)</code>。补全两条定义语句。</p><p>⑥ 定义 a1 对象 oa2，初值 x=2、y=5。</p><p>⑦ 定义 b1 对象 ob2，初值 x=4、y=6、z=8。</p>",
     answer: "<p>⑥ a1 oa2(2, 5); ⑦ b1 ob2(4, 6, 8);</p>",
     explain: "<p>用带参构造函数创建对象，实参按顺序对应形参；派生类要把自己的 z 和基类的 x、y 一起传进去。</p>"
   },
@@ -1819,10 +1819,10 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-232', no: '真 206', chapter: 'ch2', kind: 'exam',
-    source: "2020–2021 期末 · 一、 填空题 · 自解",
+    source: "2020–2021 期末 · 一、 填空题 · 自解 · 题干校订",
     title: "运行以下程序",
     quiz: {"type": "fill", "answer": "7.5", "qtype": "填空"},
-    question: "<p>运行以下程序 # define PI 3.5 # define S(x) PI*x*x void main (void)</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>{\nint a=1,b=2;\n  cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(1)&lt;&lt; S(a+b) &lt;&lt;endl;\n}</code></pre>\n<p>输出结果是<b class=\"blank\">____</b>。</p>",
+    question: "<p>按标准 C++ 补齐头文件和 main 的返回类型后，程序输出什么？</p><pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\n#include &lt;iomanip&gt;\n#define PI 3.5\n#define S(x) PI*x*x\nint main() {\n    int a=1,b=2;\n    std::cout &lt;&lt; std::fixed &lt;&lt; std::setprecision(1) &lt;&lt; S(a+b);\n}</code></pre>",
     answer: "<p>7.5</p>",
     explain: "<p>宏展开 S(a+b) 得 3.5*a+b*a+b = 3.5×1+2×1+2 = 7.5。宏只做文本替换、不加括号，运算顺序会被改变。</p>"
   },
@@ -1984,9 +1984,9 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-251', no: '真 225', chapter: 'ch8', kind: 'exam',
-    source: "2020–2021 期末 · 四、程序题",
-    title: "下列语句的输出结果是（空格大小不影响结果）___…",
-    question: "<p>下列语句的输出结果是（空格大小不影响结果）<b class=\"blank\">____</b><b class=\"blank\">____</b><b class=\"blank\">____</b><b class=\"blank\">____</b>；</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>cout &lt;&lt; oa1.getx() &lt;&lt; “ ” &lt;&lt; oa1.gety() &lt;&lt; endl;</code></pre>",
+    source: "2020–2021 期末 · 四、程序题 · 题干校订",
+    title: "读取对象坐标并推导输出",
+    question: "<p>已知对象 oa1 的成员 x=4、y=6，getx() 和 gety() 分别返回这两个成员。写出以下语句的输出。</p><pre class=\"code\" data-lang=\"cpp\"><code>cout &lt;&lt; oa1.getx() &lt;&lt; \" \" &lt;&lt; oa1.gety() &lt;&lt; endl;</code></pre>",
     answer: "<p>4 6</p>",
     explain: "<p>oa1 的数据成员 x=4、y=6，getx()、gety() 依次输出 4 和 6，中间是一个空格。</p>"
   },
@@ -2185,19 +2185,19 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-274', no: '真 248', chapter: 'ch5', kind: 'exam',
-    source: "2022–2023 期末 · 二、判断正误题",
-    title: "内联函数的定义必须出现在第一次调用内联函数之前",
-    quiz: {"type": "tf", "answer": true, "qtype": "判断"},
-    question: "<p>内联函数的定义必须出现在第一次调用内联函数之前。 （ ）</p>",
-    answer: "<p>正确</p>",
-    explain: "<p>编译器要在调用点展开函数体，必须先看到完整定义，所以内联函数的定义要在首次调用之前（通常放头文件）。</p>"
+    source: "2022–2023 期末 · 二、判断正误题 · 题干校订",
+    title: "在普通单文件程序里，inline 函数的定义必须出",
+    quiz: {"type": "tf", "answer": false, "qtype": "判断"},
+    question: "<p>在普通单文件程序里，inline 函数的定义必须出现在第一次调用之前。</p>",
+    answer: "<p>错误</p>",
+    explain: "<p>调用处有可见声明即可。例：<code>inline int f(); int main(){return f();} inline int f(){return 0;}</code>。使用该函数的翻译单元必须能得到定义，但定义可以写在调用之后。inline 也不强制编译器展开调用。</p>"
   },
   {
     id: 'ex-275', no: '真 249', chapter: 'ch5', kind: 'exam',
-    source: "2022–2023 期末 · 三、填空题",
+    source: "2022–2023 期末 · 三、填空题 · 题干校订",
     title: "设函数 max 是由函数模板实现的",
     quiz: {"type": "fill", "answer": "2", "qtype": "填空"},
-    question: "<p>设函数 max 是由函数模板实现的，并且 max(3.5, 5)和 max(3, 5)都是正确的函数调用，则此函数模板具有（<b class=\"blank\">____</b>）个类型参数。</p>",
+    question: "<p>若函数模板 max 的两个形参按值接收，类型分别独立推导，且要同时支持 max(3.5, 5) 和 max(3, 5)，需要 ____ 个独立的类型模板参数。</p>",
     answer: "<p>2</p>",
     explain: "<p>max(3.5, 5) 的两个实参类型不同，模板要用两个类型参数（template&lt;class T1, class T2&gt;）才能同时匹配。</p>"
   },

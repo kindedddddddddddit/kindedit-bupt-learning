@@ -356,7 +356,7 @@ int c[5] = {};                     // 全 0
 int d[]  = {80, 70, 90, 95, 60};   // 省略长度，编译器数出 5
 int e[5] = {1, 2, 3, 4, 5, 6};     // 错：初始值不能比元素多
 int f[5] = {};                     // 对
-int g[5];                          // 局部数组不初始化 → 元素是随机值</code></pre>
+int g[5];                          // 普通局部 int 数组未初始化，不能直接读取元素</code></pre>
 <div class="warn"><b>把数组清零的最简写法</b><code>int score[100] = {0};</code>。注意 <code>{0}</code> 不是“只把第一个元素设为 0”，而是“其余元素按规则补 0”，所以整数组都为 0。写 <code>int a[100] = {};</code> 也可以。</div>
 <h4>访问与遍历</h4>
 <pre class="code" data-lang="cpp"><code>int score[10];
@@ -378,7 +378,7 @@ char b[10] = "hello";      // 同上
 // 实际占用：h e l l o \\0 _ _ _ _   （系统自动补 '\\0'）
 
 char c[10] = {'h', 'e', 'l', 'l', 'o', '\\0'};   // 逐个字符初始化，要自己写 '\\0'</code></pre>
-<div class="warn"><b>数组要留出 '\\0' 的位置</b><code>char s[5] = "hello";</code> 放不下 5 个字符加结束符，编译可能报错或截断。至少写 <code>char s[6]</code>。</div>
+<div class="warn"><b>数组要留出 '\\0' 的位置</b><code>char s[5] = "hello";</code> 放不下 5 个字符加结束符，标准 C++ 中编译不通过。至少写 <code>char s[6]</code>。</div>
 <h4>赋值：不能直接 =</h4>
 <pre class="code" data-lang="cpp"><code>char str1[10], str2[] = "hello";
 
@@ -404,7 +404,7 @@ buffer[10] = '\\0';                              // 别忘了补结束符</code>
 <table class="tbl">
   <thead><tr><th>功能</th><th>原型</th><th>说明</th></tr></thead>
   <tbody>
-    <tr><td>求长度</td><td><code>int strlen(const char *s)</code></td><td>不计 <code>'\\0'</code></td></tr>
+    <tr><td>求长度</td><td><code>size_t strlen(const char *s)</code></td><td>不计 <code>'\\0'</code></td></tr>
     <tr><td>复制</td><td><code>char *strcpy(char *s1, const char *s2)</code></td><td>s1 要有足够空间</td></tr>
     <tr><td>按长度复制</td><td><code>char *strncpy(char *s1, const char *s2, int n)</code></td><td>更安全</td></tr>
     <tr><td>比较</td><td><code>int strcmp(const char *s1, const char *s2)</code></td><td>&lt;0、=0、&gt;0 对应小于、相等、大于</td></tr>
