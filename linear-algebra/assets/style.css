@@ -954,3 +954,54 @@ a.qcard:hover { background: var(--warn-bg); }
   .ans-row { display:block; }
   .ans-tag { display:inline-block; margin-bottom:.35rem; }
 }
+/* 例题与逐题练习共用的筛选和难度标记 */
+.bank-tools { padding: 1rem; margin-bottom: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.bank-levels, .bank-row, .self-buttons, .q-source { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; }
+.bank-levels { gap: .45rem; margin-bottom: .8rem; }
+.bank-levels a { font-size: .9rem; text-decoration: none; padding: .45rem .9rem; background: var(--paper-subtle); color: var(--primary); border-radius: var(--radius-sm); }
+.bank-levels a[aria-current], .bank-levels a:hover { background: var(--primary); color: var(--paper); }
+.bank-levels b { margin-left: .2em; font: 600 .82rem var(--font-mono); }
+.bank-row select { max-width: 100%; font: inherit; font-size: .89rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: .5rem; border-radius: var(--radius-sm); }
+.bank-go { color: var(--primary); font-weight: 600; font-size: .92rem; }
+.bank-row .bank-go { margin-left: auto; }
+.rating-tip { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+.rating-tip summary, .trap-body summary { color: var(--primary); cursor: pointer; }
+.grade { background: var(--tag-bg); color: var(--tag-ink); font-weight: 600; font-size: .78rem; border-radius: .25rem; padding: .12rem .5rem; }
+.grade[data-level="1"] { background: var(--paper-subtle); color: var(--muted); }
+.grade[data-level="3"] { background: var(--warn-bg); color: var(--warn-ink); }
+.q-source { font-size: .82rem; color: var(--muted); margin-bottom: 1rem; }
+.q-card .q-text, .q-card .opt { font-size: 1rem; line-height: 1.85; }
+.self-intro, .self-status { border-top: 1px solid var(--line); padding-top: .5rem; font-size: .9rem; color: var(--muted); }
+.self-work { scroll-margin-top: 7rem; font-size: .95rem; }
+.self-work p { margin: .4rem 0 .75rem; }
+.self-work:focus { outline: none; }
+.self-buttons { margin: .7rem 0; }
+.practice-filters { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.practice-actions .practice-reset { margin-left: auto; background: transparent; color: var(--primary); border: none; padding: .25rem; font-size: .83rem; }
+:is(.q-card, .trap-body, .example) .katex { overflow-wrap: normal; }
+:is(.q-card, .trap-body, .example) :not(.katex-display) > .katex {
+  display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; padding: .22em .04em;
+}
+:is(.q-card, .trap-body) .katex-display > .katex { white-space: nowrap; width: max-content; min-width: 100%; }
+.q-card .option, .q-card .opt > span, .ans-text, .trap-body { min-width: 0; }
+@media (max-width:680px) {
+  .bank-levels { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .bank-levels a { text-align: center; font-size: .8rem; padding: .35rem .1rem; }
+  .bank-levels b { display: block; }
+  .bank-row select[data-bank="section"] { order: 3; width: 100%; }
+  .practice-filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+  .practice-filters label:nth-child(-n+2) { grid-column: 1/-1; }
+  .self-buttons .button { padding: .62rem .8rem; }
+  .q-card { padding: 1rem; }
+  .q-head { display: block; }
+  .q-no { display: none; }
+  .practice-actions .practice-reset { margin-left: 0; }
+  .practice-count { order: 4; }
+  .q-card .q-text { margin-bottom: 1rem; }
+  .q-card .opt { padding: .6rem; }
+}
+.q-card .q-explain, .trap-body, .ans-text { max-width: 100%; overflow-x: auto; }
+.q-card .formula { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.q-card .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* 让公式内部的绝对定位元素随公式滚动，避免撑宽手机视口。 */
+:is(.q-card, .example, .trap-body) .katex { position: relative; }
