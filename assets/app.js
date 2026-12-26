@@ -12,6 +12,7 @@
   addGlossaryQuestions();
   const CET4 = window.EN_CET4 || null;
   const R2 = window.EN_R2 || [];
+  const STUDY = window.EN_STUDY;
   const GLOSS = window.EN_GLOSS || {};
   const main = $('#main');
 
@@ -102,8 +103,8 @@
         </a>
         <a class="route-card" href="#topics">
           <span class="route-kicker">02 / UNITS</span>
-          <b>按单元背课内</b>
-          <p>从单词、短语、课文、精读、翻译和写作中选一项，切换单元时可以接着复习同一项。</p>
+          <b>从单元课文读懂词义</b>
+          <p>在「单词」看搭配，跳回原文看判断依据，再换个句子试一试。</p>
         </a>
         <a class="route-card" href="#cet4">
           <span class="route-kicker">03 / CET-4</span>
@@ -141,7 +142,7 @@
       <div class="section-head"><h2>复习顺序建议</h2></div>
       <div class="topic">
         <div class="topic-body">
-          <p><b>第一步</b>：背八个单元的 Viewing / Reading 1 词汇与短语，这是词汇结构、选词填空、翻译三块共用的词源。</p>
+          <p><b>第一步</b>：从单元课文了解话题，再用精读段落理解 Reading 2 的搭配，最后回词表补齐 Viewing 和 Reading 1。</p>
           <p><b>第二步</b>：逐单元过汉译英段落，先自己翻译再对照参考译文，重点记「中文→英文」的固定搭配，因为考试不给提示词。</p>
           <p><b>第三步</b>：用<a href="#quiz">随堂测验</a>按单元抽题验收，错题回到对应单元。</p>
           <p><b>第四步</b>：考前一周过一遍 <a href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">复习 PDF</a> 里的四级答案速查与写作范文，再到<a href="#cet4">四级专区</a>听真题听力，练节奏。</p>
@@ -214,7 +215,139 @@
   }
 
   /* ---------------- 单元笔记 ---------------- */
-  function vocabTable(list, vocab) {
+  function readingPair(u) {
+    const pair = STUDY[u.id].pair;
+    const links = pair.words.map(w =>
+      `<a href="#u-${u.id}/word-${u.vocab.findIndex(v => v.part === 'R1' && v.w === w)}">${esc(w)}</a>`);
+    return `<div class="reading-pair">
+      <b>${esc(pair.question)}</b>
+      <p lang="en">${esc(pair.example)}</p>
+      <div>${esc(pair.note)}</div>
+      <div class="pair-links">主题例句 · 另编　${links.join(' / ')}</div>
+    </div>`;
+  }
+
+  function studyIntro(u, mode) {
+    const s = STUDY[u.id];
+    const base = '#u-' + u.id + '/';
+    if (mode === 'texts') return `<div class="study-bridge"><b>把两篇连起来读</b> ${esc(s.bridge)}</div>`;
+    const links = mode === 'words'
+      ? s.focus.map(f => `<a href="${base}para-${f.n}"><b lang="en">${esc(f.chunk)}</b><span>${esc(f.meaning)}</span><small>第 ${f.n} 段 →</small></a>`).join('')
+      : s.route.map(r => `<a href="${base}para-${r.start}">${esc(r.label)}</a>`).join('');
+    return `<section class="study-start">
+      <div class="study-meta">Reading 2 · ${mode === 'words' ? '先读这三个搭配' : '带着问题读'}</div>
+      <h3>${esc(s.question)}</h3>
+      <div class="study-${mode}">${links}</div>
+      <div class="study-actions">${mode === 'words' ? `<a href="${base}reading">从头读原文</a>` : ''}
+        <a href="${base}drill">换个语境练 ${s.focus.length} 题 →</a></div>
+    </section>`;
+  }
+
+  // 只为原文中能定位的词条提供跳转，优先定位到有讲解的段落。
+  const textForms = {
+    mold: 'molding', biosignature: 'biosignatures', amine: 'amine-based',
+    ion: 'lithium-ion', aluminum: 'lithium-nickel-cobalt-aluminum',
+    manganese: 'lithium-nickel-manganese-cobalt', phosphate: 'lithium-iron-phosphate'
+  };
+  const entryKey = v => v.w.toLowerCase().replace(/ \(.+?\)$/, '');
+
+  function readingMatches(u) {
+    const r = R2.find(x => Number(x.no) === Number(u.no));
+    const first = new Map();
+    for (const p of r.paras) {
+      for (const form of p.text.match(R2_TOKEN) || []) {
+        const key = r2Key(form);
+        for (const w of [key, GLOSS[key]?.[2]]) {
+          if (w && !first.has(w)) first.set(w, p.n);
+        }
+      }
+    }
+    for (const f of STUDY[u.id].focus) first.set(f.word, f.n);
+    return u.vocab.map((v, i) => {
+      const key = entryKey(v);
+      const n = first.get(key) || first.get(textForms[key]) ||
+        (key.includes(' ') && r.paras.find(p => p.text.toLowerCase().includes(key))?.n);
+      return n ? `<a class="source-jump" href="#u-${u.id}/para-${n}-${i}">原文 ${n} ↗</a>` : '';
+    });
+  }
+
+  function readingParagraph(u, r, p, target) {
+    const f = STUDY[u.id].focus.find(item => item.n === p.n);
+    const from = /^para-(\d+)-(\d+)$/.exec(target);
+    const i = from && Number(from[1]) === p.n ? Number(from[2]) : -1;
+    const v = u.vocab[i];
+    const back = v ? `<a class="study-back" href="#u-${u.id}/word-${i}">← 回词表 · ${esc(v.w)}</a>` : '';
+    const note = f ? `<aside class="study-note">
+      <b lang="en">${esc(f.chunk)}</b>　${esc(f.meaning)}
+      <div>${esc(f.note)}</div></aside>` : '';
+    return `${p.h ? `<h4 class="r2-sub">${esc(p.h)}</h4>` : ''}
+      <div class="passage" data-para="${p.n}">
+        ${back}
+        <p class="r2-p" lang="en"><span class="r2-n" aria-hidden="true">${p.n}</span>${r2Annotate(p.text, f, v)}<button type="button" class="r2-say r2-say-p" data-say-para="${esc(r.no)}:${p.n}" title="朗读本段" aria-label="朗读第 ${p.n} 段">🔊</button></p>
+        ${note}
+        ${p.zh ? `<button type="button" class="peek-zh" aria-expanded="false">看本段译文</button><p class="r2-zh">${esc(p.zh)}</p>` : ''}
+      </div>`;
+  }
+
+  function drill(u, index = 0) {
+    const focus = STUDY[u.id].focus;
+    const q = focus[index].practice;
+    return `<section class="topic drill" data-unit="${u.id}" data-index="${index}">
+      <div class="topic-head"><h2 tabindex="-1">换个语境选词</h2><span class="tag">${index + 1} / ${focus.length}</span></div>
+      <div class="topic-body">
+        <p class="muted">根据本单元另编 · 先看空格前后，再选最贴切的词。</p>
+        <p class="drill-sentence" lang="en">${esc(q.sentence)}</p>
+        <div class="opts">${Object.keys(q.choices).map((word, i) => `<button type="button" class="opt" data-choice="${esc(word)}"><span class="opt-key">${'ABC'[i]}</span><span lang="en">${esc(word)}</span></button>`).join('')}</div>
+        <details><summary>给我一点提示</summary>${esc(q.hint)}</details>
+        <div class="drill-feedback" role="status"></div>
+      </div></section>`;
+  }
+
+  function handleDrill(box, button) {
+    const u = unitById(box.dataset.unit);
+    const index = Number(box.dataset.index);
+    const focus = STUDY[u.id].focus;
+    const f = focus[index], q = f.practice;
+    const last = index + 1 === focus.length;
+    if (button.hasAttribute('data-advance')) {
+      box.outerHTML = drill(u, last ? 0 : index + 1);
+      $('.drill h2', main).focus({ preventScroll: true });
+      $('.drill', main).scrollIntoView({ block: 'start' });
+      return;
+    }
+    const choice = button.dataset.choice;
+    const ok = choice === q.answer;
+    const feedback = $('.drill-feedback', box);
+    const keyboard = button.matches(':focus-visible');
+    button.disabled = true;
+    button.classList.add(ok ? 'is-correct' : 'is-wrong');
+    if (!ok) {
+      feedback.innerHTML = `<b>再想想 · ${esc(choice)}</b>　${esc(q.choices[choice])}`;
+    } else {
+      $$('.opt', box).forEach(b => { b.disabled = true; });
+      $('details', box).hidden = true;
+      $('.drill-sentence', box).innerHTML = esc(q.sentence).replace('____', `<strong>${esc(choice)}</strong>`);
+      feedback.innerHTML = `<b>选对了</b>　${esc(q.choices[choice])}
+        <div class="study-actions"><a href="#u-${u.id}/para-${f.n}">原文第 ${f.n} 段 · ${esc(f.chunk)}</a>
+        <button class="btn-start sm" type="button" data-advance>${last ? '再练一轮' : '下一题 →'}</button></div>`;
+    }
+    if (keyboard) $('button:not(:disabled)', box)?.focus({ preventScroll: true });
+    feedback.scrollIntoView({ block: 'nearest' });
+  }
+
+  main.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    if (button.matches('.peek-zh')) {
+      const show = button.closest('.passage').classList.toggle('peek');
+      button.textContent = show ? '收起本段译文' : '看本段译文';
+      button.setAttribute('aria-expanded', String(show));
+    }
+    if (button.matches('.drill [data-choice], .drill [data-advance]')) handleDrill(button.closest('.drill'), button);
+  });
+
+
+  function vocabTable(list, vocab, matches) {
     if (!list || !list.length) return '<p class="muted">（本页照片未包含该部分词汇）</p>';
     return `<table class="tbl">
       <thead><tr><th>单词</th><th>词性</th><th>释义</th></tr></thead>
@@ -222,22 +355,25 @@
         <tr data-entry="word-${vocab.indexOf(v)}">
           <td><b class="vocab-w">${esc(v.w)}</b>${v.lv ? ` <span class="lv-tag">${esc(v.lv)}</span>` : ''}</td>
           <td>${esc(v.pos || '')}</td>
-          <td>${esc(v.zh || '')}</td>
+          <td>${esc(v.zh || '')} ${matches[vocab.indexOf(v)]}</td>
         </tr>`).join('')}</tbody>
     </table>`;
   }
-  function phraseTable(list) {
+  function phraseTable(list, examples) {
     if (!list || !list.length) return '<p class="muted">（本单元照片未见短语表）</p>';
     return `<table class="tbl">
       <thead><tr><th>短语</th><th>中文</th></tr></thead>
-      <tbody>${list.map((p, i) => `<tr data-entry="phrase-${i}"><td><b>${esc(p.en)}</b></td><td>${esc(p.zh || '')}</td></tr>`).join('')}</tbody>
+      <tbody>${list.map((p, i) => `<tr data-entry="phrase-${i}"><td><b>${esc(p.en)}</b></td><td>${esc(p.zh || '')}
+        <details class="usage"><summary>例句与用法</summary>
+          <div lang="en">${esc(examples[p.en].en)}</div>${esc(examples[p.en].tip)}
+        </details></td></tr>`).join('')}</tbody>
     </table>`;
   }
 
   const sections = { words: '单词', phrases: '短语', texts: '课文', reading: '精读', translation: '翻译', writing: '写作' };
   function sectionFor(target = '') {
     if (target.startsWith('phrase-')) return 'phrases';
-    if (target.startsWith('r2-')) return 'reading';
+    if (target.startsWith('r2-') || target.startsWith('para-') || target === 'drill') return 'reading';
     return Object.hasOwn(sections, target) ? target : 'words';
   }
 
@@ -293,13 +429,23 @@
   const R2_TOKEN = /(CO₂|(?:[A-Za-z]\.){2,}|[A-Za-z][A-Za-z'’\-]*)/g;
   const r2Key = (raw) => String(raw || '').toLowerCase().replace(/’/g, "'").replace(/[-'’]+$/, '');
 
-  function r2Annotate(text) {
+  function r2Annotate(text, focus, lookup) {
     const parts = String(text || '').split(R2_TOKEN);
+    const word = lookup && entryKey(lookup);
+    const start = word?.includes(' ') ? text.toLowerCase().indexOf(word) : -1;
+    let offset = 0;
     return parts.map((seg, i) => {
+      const inPhrase = start >= 0 && offset >= start && offset < start + word.length;
+      offset += seg.length;
       if (i % 2 === 0) return esc(seg);
       const key = r2Key(seg);
-      if (key && GLOSS[key]) return `<button type="button" class="r2w" data-w="${esc(key)}">${esc(seg)}</button>`;
-      return esc(seg);
+      const highlight = inPhrase || (word && (word === key || GLOSS[key]?.[2] === word ||
+        textForms[word] === key || (focus?.word === word && focus.form === key)));
+      if (key && GLOSS[key]) {
+        const match = focus?.form === key;
+        return `<button type="button" class="r2w${match ? ' focus-word' : ''}${highlight ? ' found-word' : ''}" data-w="${esc(key)}"${match ? ` data-context="${esc(focus.chunk + ' · ' + focus.meaning)}"` : ''}>${esc(seg)}</button>`;
+      }
+      return highlight ? `<span class="found-word">${esc(seg)}</span>` : esc(seg);
     }).join('');
   }
 
@@ -338,6 +484,7 @@
     if (!g) return;
     const pop = ensureR2Pop();
     const [ipa, zh, base] = g;
+    const context = btn.dataset.context;
     const surface = btn.classList.contains('r2-list-item') ? key : btn.textContent;
     const baseLine = base && base !== key ? `<div class="r2-pop-base">原型：<b>${esc(base)}</b>${GLOSS[base] && GLOSS[base][1] && GLOSS[base][1] !== zh ? '（' + esc(clip(GLOSS[base][1], 26)) + '）' : ''}</div>` : '';
     pop.innerHTML = `
@@ -347,8 +494,7 @@
         <button type="button" class="r2-say r2-pop-say" data-say="${esc(key)}" title="朗读单词" aria-label="朗读 ${esc(surface)}">🔊</button>
         <button type="button" class="r2-pop-close" aria-label="关闭">×</button>
       </div>
-      ${baseLine}
-      <div class="r2-pop-zh">${esc(zh || '（暂无释义）')}</div>`;
+      ${context ? `<div class="r2-pop-zh"><b>文中</b>　${esc(context)}</div>` : `${baseLine}<div class="r2-pop-zh">${esc(zh || '（暂无释义）')}</div>`}`;
     pop.hidden = false;
     pop._anchor = btn;
     $$('.r2w.is-active, .r2-list-item.is-active').forEach((x) => x.classList.remove('is-active'));
@@ -401,12 +547,17 @@
     if (!box) return;
     const hide = !box.classList.contains('hide-zh');
     box.classList.toggle('hide-zh', hide);
+    $$('.peek .peek-zh', box).forEach(b => {
+      b.closest('.passage').classList.remove('peek');
+      b.textContent = '看本段译文';
+      b.setAttribute('aria-expanded', 'false');
+    });
     btn.textContent = hide ? '显示译文' : '隐藏译文';
     btn.setAttribute('aria-pressed', hide ? 'true' : 'false');
     try { localStorage.setItem('en_r2_zh', hide ? '1' : '0'); } catch (e) {}
   }
 
-  function renderR2Section(u) {
+  function renderR2Section(u, target) {
     const r = R2.find((x) => Number(x.no) === Number(u.no));
     if (!r) return '';
     const keys = new Set();
@@ -418,25 +569,23 @@
     });
     const wordList = Array.from(keys).sort().map((k) => {
       const g = GLOSS[k];
-      return `<button type="button" class="r2-list-item" data-w="${esc(k)}"><b>${esc(k)}</b><span class="r2-li-ipa">${g[0] ? '/' + esc(g[0]) + '/' : ''}</span><span class="r2-li-zh">${esc(g[1])}</span></button>`;
+      const item = STUDY[u.id].focus.find(f => f.form === k);
+      const context = item ? item.chunk + ' · ' + item.meaning : '';
+      return `<button type="button" class="r2-list-item" data-w="${esc(k)}" data-context="${esc(context)}"><b>${esc(k)}</b><span class="r2-li-ipa">${g[0] ? '/' + esc(g[0]) + '/' : ''}</span><span class="r2-li-zh">${esc(context || g[1])}</span></button>`;
     }).join('');
     const zhHide = r2ZhHidden();
-    const zhCount = r.paras.filter((p) => p.zh).length;
     return `
-      <div class="section-head"><h2>Reading 2 精读</h2><span class="section-note">全文 ${r.words} 词 · 标注 ${keys.size} 个重点词 · 中英逐段对照 · 点词看音标、释义与发音</span></div>
       <div class="topic r2-topic">
-        <div class="topic-head"><span class="topic-no">精读</span><h3>${esc(r.title)}</h3><div class="topics-tags"><span class="tag">${r.paras.length} 段</span><span class="tag">${keys.size} 重点词</span><span class="tag">${r.words} 词</span></div></div>
+        <div class="topic-head"><span class="topic-no">精读</span><h2 lang="en">${esc(r.title)}</h2></div>
         <div class="topic-body">
-          <div class="note"><b>怎么用</b><p>除最基础的虚词（a / the / of / and 等）外全文标注，宁多勿漏：<b>虚线下划线</b>的词都能点，弹出音标、中文释义和 🔊 朗读；每段末尾的 🔊 可朗读整段；每段英文下方附<b>中文译文</b>（共 ${zhCount} 段），点右上「隐藏译文」可遮住中文自测。词表见文末「本单元精读重点词表」。</p></div>
-          <div class="r2-bar"><span class="r2-bar-tip">中英逐段对照 · 可隐藏译文自测</span><button type="button" class="r2-zh-toggle" data-r2-zh-toggle aria-pressed="${zhHide ? 'true' : 'false'}">${zhHide ? '显示译文' : '隐藏译文'}</button></div>
+          ${studyIntro(u, 'reading')}
+          <div class="r2-bar"><span class="r2-bar-tip">点词查义、听发音 · 加粗词有讲解</span><button type="button" class="r2-zh-toggle" data-r2-zh-toggle aria-pressed="${zhHide ? 'true' : 'false'}">${zhHide ? '显示译文' : '隐藏译文'}</button></div>
           <div class="r2-text${zhHide ? ' hide-zh' : ''}">
-            ${r.paras.map((p) => `
-              ${p.h ? `<h4 class="r2-sub">${esc(p.h)}</h4>` : ''}
-              <p class="r2-p"><span class="r2-n" aria-hidden="true">${p.n}</span>${r2Annotate(p.text)}<button type="button" class="r2-say r2-say-p" data-say-para="${esc(r.no)}:${p.n}" title="朗读本段" aria-label="朗读第 ${p.n} 段">🔊</button></p>
-              ${p.zh ? `<p class="r2-zh">${esc(p.zh)}</p>` : ''}`).join('')}
+            ${r.paras.map(p => readingParagraph(u, r, p, target)).join('')}
           </div>
+          <a class="reading-link" href="#u-${u.id}/drill">读完了？换个语境练选词 →</a>
           <details class="r2-list-wrap">
-            <summary>本单元精读重点词表（${keys.size} 词，点词看音标、听发音）</summary>
+            <summary>全文查词表（${keys.size} 词，点词看音标、听发音）</summary>
             <div class="r2-list">${wordList}</div>
           </details>
         </div>
@@ -455,27 +604,36 @@
     ];
 
     const section = sectionFor(target);
+    const matches = section === 'words' ? readingMatches(u) : [];
     const pages = {
       words: () => `
-        <div class="section-head"><h2>核心词汇</h2><span class="section-note">★ 四级词 · ▲ 六级词</span></div>
+        <div class="topic"><div class="topic-body">${studyIntro(u, 'words')}</div></div>
+        <div class="section-head"><h2>完整词表</h2><span class="section-note">★ 四级词 · ▲ 六级词</span></div>
         ${groups.map((g) => `
           <div class="topic">
             <div class="topic-head"><span class="topic-no">词</span><h3>${esc(g.name)}</h3><div class="topics-tags"><span class="tag">${(g.items || []).length} 词</span></div></div>
-            <div class="topic-body">${vocabTable(g.items || [], u.vocab)}</div>
+            <div class="topic-body">
+              ${g.items?.[0]?.part === 'R1' ? readingPair(u) : ''}
+              ${vocabTable(g.items || [], u.vocab, matches)}
+            </div>
           </div>`).join('')}`,
       phrases: () => `
-        <div class="section-head"><h2>短语与搭配</h2><span class="section-note">翻译、选词填空的高频考点</span></div>
-        <div class="topic"><div class="topic-body">${phraseTable(u.phrases || [])}</div></div>`,
+        <div class="section-head"><h2>短语与搭配</h2><span class="section-note">先试着造句，再展开看单元主题例句（另编）</span></div>
+        <div class="topic"><div class="topic-body">${phraseTable(u.phrases || [], STUDY[u.id].examples)}</div></div>`,
       texts: () => `
         <div class="section-head"><h2>课文概览</h2><span class="section-note">每单元 Reading 1 / Reading 2 各一篇，共 16 篇</span></div>
+        ${studyIntro(u, 'texts')}
         <div class="note"><p>${esc(u.summary)}</p>${u.theme ? `<p>${esc(u.theme)}</p>` : ''}</div>
         ${(u.readings || []).map((r) => `
           <div class="topic">
             <div class="topic-head"><span class="topic-no">${esc(r.kind || '读')}</span><h3>${esc(r.title)}</h3></div>
-            <div class="topic-body"><p>${esc(r.zh || '')}</p></div>
+            <div class="topic-body">
+              ${r.kind === 'R1' ? readingPair(u) : ''}
+              <p>${esc(r.zh || '')}</p>
+            </div>
           </div>`).join('')}
         <a class="reading-link" href="#u-${u.id}/reading">进入 Reading 2 逐段精读 →</a>`,
-      reading: () => renderR2Section(u),
+      reading: () => target === 'drill' ? drill(u) : renderR2Section(u, target),
       translation: () => `
         <div class="section-head"><h2>汉译英段落</h2><span class="section-note">先独立翻译，再核对表达</span></div>
         <div class="topic">
@@ -509,7 +667,15 @@
       </nav>
       <p class="back-chapter"><a href="#topics">返回单元列表</a> · <a href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">下载复习 PDF</a></p>`;
     markSide(id);
-    if (target) {
+    if (target?.startsWith('para-')) {
+      const passage = $$('.passage', main).find(el => el.dataset.para === target.split('-')[1]);
+      if (passage) {
+        passage.classList.add('is-located');
+        passage.scrollIntoView({ block: 'start' });
+      }
+    } else if (target === 'drill') {
+      $('.drill', main).scrollIntoView({ block: 'start' });
+    } else if (target) {
       const row = target.startsWith('r2-')
         ? $$('.r2w', main).find(btn => encodeURIComponent(btn.dataset.w) === target.slice(3))
         : $$('tr', main).find(tr => tr.dataset.entry === target);
@@ -966,7 +1132,16 @@
           const k = r2Key(t);
           if (!seen.has(k) && GLOSS[k]) {
             seen.add(k);
-            searchIndex.push({ kind: '精读词', title: k, sub: (GLOSS[k][0] ? '/' + GLOSS[k][0] + '/ ' : '') + GLOSS[k][1], text: k + ' ' + GLOSS[k][1], href: '#u-' + u.id + '/r2-' + encodeURIComponent(k), where: 'Unit ' + u.no + ' 精读' });
+            const f = STUDY[u.id].focus.find(item => item.form === k);
+            if (f) {
+              searchIndex.push({
+                kind: '文中用法', title: f.chunk, sub: f.meaning + ' · ' + f.note,
+                text: [f.word, f.chunk, f.meaning, f.note].join(' '),
+                href: `#u-${u.id}/para-${f.n}`, where: `Unit ${u.no} 第 ${f.n} 段`
+              });
+            } else {
+              searchIndex.push({ kind: '精读词', title: k, sub: (GLOSS[k][0] ? '/' + GLOSS[k][0] + '/ ' : '') + GLOSS[k][1], text: k + ' ' + GLOSS[k][1], href: '#u-' + u.id + '/r2-' + encodeURIComponent(k), where: 'Unit ' + u.no + ' 精读' });
+            }
           }
         }));
       }
