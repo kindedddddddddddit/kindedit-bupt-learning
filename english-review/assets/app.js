@@ -8,7 +8,8 @@
 
   const UNITS = (window.EN_UNITS || []).slice();
   const EXAM = window.EN_EXAM || { sections: [], plan: [], tips: [] };
-  const QUIZ = window.EN_QUIZ || [];
+  const QUIZ = (window.EN_QUIZ || []).slice();
+  addGlossaryQuestions();
   const CET4 = window.EN_CET4 || null;
   const R2 = window.EN_R2 || [];
   const GLOSS = window.EN_GLOSS || {};
@@ -55,7 +56,10 @@
     }
   }
   function markSide(id) {
-    $$('#chapter-nav a').forEach((a) => a.classList.toggle('is-active', a.dataset.side === id));
+    $$('#chapter-nav a').forEach((a) => {
+      a.classList.toggle('is-active', a.dataset.side === id);
+      a.href = '#u-' + a.dataset.side + (id ? '/' + sectionFor(location.hash.split('/')[1]) : '');
+    });
   }
 
   /* ---------------- 首页 ---------------- */
@@ -76,7 +80,7 @@
       <section class="hero">
         <p class="hero-eyebrow">College English · New Engineering · Level A</p>
         <h1>新工科大学英语（A级）· 期末复习簿</h1>
-        <p>按你拍的课本整理成 ${UNITS.length} 个单元、${totalWords} 个词条、${totalPhrases} 条短语，加上按考试题型拆开的攻略、一份可打印的复习 PDF，以及四级真题与听力。课内 45 分是基本盘，先把它拿稳。</p>
+        <p>全册共 ${UNITS.length} 个单元、${totalWords} 个词条、${totalPhrases} 条短语，加上按考试题型拆开的攻略、一份可打印的复习 PDF，以及四级真题与听力。课内 45 分是基本盘，先把它拿稳。</p>
         <div class="hero-stats">
           <div class="hero-stat"><b>${UNITS.length}</b><span>个单元</span></div>
           <div class="hero-stat"><b>${totalWords}</b><span>词条</span></div>
@@ -99,7 +103,7 @@
         <a class="route-card" href="#topics">
           <span class="route-kicker">02 / UNITS</span>
           <b>按单元背课内</b>
-          <p>词汇、短语、课文概览、Reading 2 精读原文与逐段译文（点词看音标/释义/发音）、汉译英段落与参考译文。</p>
+          <p>从单词、短语、课文、精读、翻译和写作中选一项，切换单元时可以接着复习同一项。</p>
         </a>
         <a class="route-card" href="#cet4">
           <span class="route-kicker">03 / CET-4</span>
@@ -108,7 +112,7 @@
         </a>
         <a class="route-card" href="#quiz">
           <span class="route-kicker">04 / QUIZ</span>
-          <b>随机抽 20 题开测</b>
+          <b>分单元练习与错题重练</b>
           <p>词汇结构、选词填空、短语搭配，点选项即判，成绩记在本机。</p>
         </a>
         <a class="route-card" href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">
@@ -130,7 +134,7 @@
 
       <div class="section-head">
         <h2>单元索引</h2>
-        <span class="section-note">点进去看该单元词汇、课文与翻译</span>
+        <span class="section-note">进入单元后按栏目复习</span>
       </div>
       <div class="chapter-board">${cards}</div>
 
@@ -139,7 +143,7 @@
         <div class="topic-body">
           <p><b>第一步</b>：背八个单元的 Viewing / Reading 1 词汇与短语，这是词汇结构、选词填空、翻译三块共用的词源。</p>
           <p><b>第二步</b>：逐单元过汉译英段落，先自己翻译再对照参考译文，重点记「中文→英文」的固定搭配，因为考试不给提示词。</p>
-          <p><b>第三步</b>：用<a href="#quiz">随堂测验</a>抽 20 题验收，错题回到对应单元。</p>
+          <p><b>第三步</b>：用<a href="#quiz">随堂测验</a>按单元抽题验收，错题回到对应单元。</p>
           <p><b>第四步</b>：考前一周过一遍 <a href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">复习 PDF</a> 里的四级答案速查与写作范文，再到<a href="#cet4">四级专区</a>听真题听力，练节奏。</p>
           <div class="tip"><b>用法提示</b>按 <kbd>/</kbd> 搜单词或中文释义，比如「可持续」「adhere」，会直接跳到所在单元。</div>
         </div>
@@ -210,12 +214,12 @@
   }
 
   /* ---------------- 单元笔记 ---------------- */
-  function vocabTable(list) {
+  function vocabTable(list, vocab) {
     if (!list || !list.length) return '<p class="muted">（本页照片未包含该部分词汇）</p>';
     return `<table class="tbl">
       <thead><tr><th>单词</th><th>词性</th><th>释义</th></tr></thead>
       <tbody>${list.map((v) => `
-        <tr>
+        <tr data-entry="word-${vocab.indexOf(v)}">
           <td><b class="vocab-w">${esc(v.w)}</b>${v.lv ? ` <span class="lv-tag">${esc(v.lv)}</span>` : ''}</td>
           <td>${esc(v.pos || '')}</td>
           <td>${esc(v.zh || '')}</td>
@@ -226,24 +230,62 @@
     if (!list || !list.length) return '<p class="muted">（本单元照片未见短语表）</p>';
     return `<table class="tbl">
       <thead><tr><th>短语</th><th>中文</th></tr></thead>
-      <tbody>${list.map((p) => `<tr><td><b>${esc(p.en)}</b></td><td>${esc(p.zh || '')}</td></tr>`).join('')}</tbody>
+      <tbody>${list.map((p, i) => `<tr data-entry="phrase-${i}"><td><b>${esc(p.en)}</b></td><td>${esc(p.zh || '')}</td></tr>`).join('')}</tbody>
     </table>`;
   }
+
+  const sections = { words: '单词', phrases: '短语', texts: '课文', reading: '精读', translation: '翻译', writing: '写作' };
+  function sectionFor(target = '') {
+    if (target.startsWith('phrase-')) return 'phrases';
+    if (target.startsWith('r2-')) return 'reading';
+    return Object.hasOwn(sections, target) ? target : 'words';
+  }
+
+  function unitNav(u, active) {
+    return `<nav class="unit-nav" aria-label="Unit ${u.no} 学习目录">
+      ${Object.entries(sections).map(([key, label]) =>
+        `<a href="#u-${u.id}/${key}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+    </nav>`;
+  }
+
+  function renderWriting(u) {
+    const guide = window.EN_WRITING[u.id];
+    const w = u.writing || guide;
+    const links = guide.terms.map(word => {
+      const i = u.vocab.findIndex(v => v.w === word);
+      const j = u.phrases.findIndex(p => p.en === word);
+      const item = i >= 0 ? u.vocab[i] : u.phrases[j];
+      return `<a href="#u-${u.id}/${i >= 0 ? 'word-' + i : 'phrase-' + j}">${esc(word)} <span>${esc(item.zh)}</span></a>`;
+    }).join('');
+    return `<div class="section-head"><h2>单元写作</h2>
+      <span class="section-note">${u.writing ? '原有单元练习' : '依据课文与词表拟题'} · 120–150 词 · 25 分钟</span></div>
+      <article class="topic writing-task"><div class="topic-body">
+        <h3>${esc(w.topic)}</h3>
+        <p>${esc(guide.bridge)} <a href="#u-${u.id}/texts">回看两篇课文概览</a></p>
+        <div class="word-bank">${links}</div>
+        <details><summary>写作思路</summary><ol>${w.frame.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
+        <details><summary>参考范文 · ${w.sample.trim().split(/\s+/).length} 词</summary>
+          ${w.sample.trim().split(/\n+/).map(x => `<p lang="en">${esc(x)}</p>`).join('')}
+        </details>
+      </div></article>`;
+  }
+
 
   function renderTopics() {
     main.innerHTML = `
       <div class="crumb"><a href="#home">复习首页</a><span class="crumb-sep">/</span><span aria-current="page">单元笔记</span></div>
-      <div class="section-head"><h2>八个单元 · 课内范围</h2><span class="section-note">点单元进入词汇、短语、课文概览、精读与翻译</span></div>
+      <div class="section-head"><h2>八个单元 · 课内范围</h2><span class="section-note">选择单元下的栏目直接开始</span></div>
       <div class="chapter-board">
         ${UNITS.map((u) => `
-          <a class="chapter-card" href="#u-${esc(u.id)}">
-            <div class="cc-top"><span class="cc-no">${esc(u.no)}</span><h3>${esc(u.titleZh || u.title)}</h3></div>
+          <article class="chapter-card"><a href="#u-${esc(u.id)}">
+            <div class="cc-top"><span class="cc-no">${esc(u.no)}</span><h3>${esc(u.titleZh || u.title)}</h3></div></a>
             <p>${esc(u.title)}</p>
             <ul class="cc-list">
               ${(u.readings || []).slice(0, 2).map((r) => `<li>${esc(r.title)}</li>`).join('')}
             </ul>
-            <span class="cc-foot">${(u.vocab || []).length} 词 · ${(u.phrases || []).length} 短语 · 精读 · 翻译</span>
-          </a>`).join('')}
+            <span class="cc-foot">${(u.vocab || []).length} 词 · ${(u.phrases || []).length} 短语</span>
+          ${unitNav(u)}
+          </article>`).join('')}
       </div>`;
   }
 
@@ -381,7 +423,7 @@
     const zhHide = r2ZhHidden();
     const zhCount = r.paras.filter((p) => p.zh).length;
     return `
-      <div class="section-head"><h2>四、Reading 2 精读</h2><span class="section-note">全文 ${r.words} 词 · 标注 ${keys.size} 个重点词 · 中英逐段对照 · 点词看音标、释义与发音</span></div>
+      <div class="section-head"><h2>Reading 2 精读</h2><span class="section-note">全文 ${r.words} 词 · 标注 ${keys.size} 个重点词 · 中英逐段对照 · 点词看音标、释义与发音</span></div>
       <div class="topic r2-topic">
         <div class="topic-head"><span class="topic-no">精读</span><h3>${esc(r.title)}</h3><div class="topics-tags"><span class="tag">${r.paras.length} 段</span><span class="tag">${keys.size} 重点词</span><span class="tag">${r.words} 词</span></div></div>
         <div class="topic-body">
@@ -401,7 +443,7 @@
       </div>`;
   }
 
-  function renderUnit(id) {
+  function renderUnit(id, target) {
     const u = unitById(id);
     if (!u) { main.innerHTML = '<p class="muted">没有找到该单元。</p>'; return; }
     const idx = UNITS.indexOf(u);
@@ -412,6 +454,43 @@
       { name: 'Reading 2', items: (u.vocab || []).filter((v) => v.part === 'R2') }
     ];
 
+    const section = sectionFor(target);
+    const pages = {
+      words: () => `
+        <div class="section-head"><h2>核心词汇</h2><span class="section-note">★ 四级词 · ▲ 六级词</span></div>
+        ${groups.map((g) => `
+          <div class="topic">
+            <div class="topic-head"><span class="topic-no">词</span><h3>${esc(g.name)}</h3><div class="topics-tags"><span class="tag">${(g.items || []).length} 词</span></div></div>
+            <div class="topic-body">${vocabTable(g.items || [], u.vocab)}</div>
+          </div>`).join('')}`,
+      phrases: () => `
+        <div class="section-head"><h2>短语与搭配</h2><span class="section-note">翻译、选词填空的高频考点</span></div>
+        <div class="topic"><div class="topic-body">${phraseTable(u.phrases || [])}</div></div>`,
+      texts: () => `
+        <div class="section-head"><h2>课文概览</h2><span class="section-note">每单元 Reading 1 / Reading 2 各一篇，共 16 篇</span></div>
+        <div class="note"><p>${esc(u.summary)}</p>${u.theme ? `<p>${esc(u.theme)}</p>` : ''}</div>
+        ${(u.readings || []).map((r) => `
+          <div class="topic">
+            <div class="topic-head"><span class="topic-no">${esc(r.kind || '读')}</span><h3>${esc(r.title)}</h3></div>
+            <div class="topic-body"><p>${esc(r.zh || '')}</p></div>
+          </div>`).join('')}
+        <a class="reading-link" href="#u-${u.id}/reading">进入 Reading 2 逐段精读 →</a>`,
+      reading: () => renderR2Section(u),
+      translation: () => `
+        <div class="section-head"><h2>汉译英段落</h2><span class="section-note">先独立翻译，再核对表达</span></div>
+        <div class="topic">
+          <div class="topic-head"><span class="topic-no">译</span><h3>${esc(u.translation.title || 'Translating technical materials')}</h3></div>
+          <div class="topic-body">
+            <div class="note"><b>中文原文</b><p>${esc(u.translation.zh)}</p></div>
+            ${(u.translation.points || []).length ? `<details><summary>查看重点词组</summary><p>${u.translation.points.map(esc).join('；')}</p></details>` : ''}
+            <details class="example" style="border:none;padding:0;background:transparent;box-shadow:none">
+              <summary>展开英文参考译文</summary>
+              <div class="answer"><p>${esc(u.translation.en || '')}</p></div>
+            </details>
+          </div>
+        </div>`,
+      writing: () => renderWriting(u)
+    };
     main.innerHTML = `
       <div class="crumb"><a href="#home">复习首页</a><span class="crumb-sep">/</span><a href="#topics">单元笔记</a><span class="crumb-sep">/</span><span aria-current="page">Unit ${esc(u.no)}</span></div>
       <article class="topic topic-solo">
@@ -420,58 +499,25 @@
           <h1>${esc(u.titleZh ? u.titleZh + ' · ' : '')}${esc(u.title)}</h1>
           <div class="topics-tags">${(u.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
         </div>
-        <div class="topic-body">
-          <p>${esc(u.summary || '')}</p>
-          ${u.theme ? `<p><b>单元主题：</b>${esc(u.theme)}</p>` : ''}
-        </div>
+        ${unitNav(u, section)}
       </article>
-
-      <div class="section-head"><h2>一、核心词汇</h2><span class="section-note">★ 四级词 · ▲ 六级词</span></div>
-      ${groups.map((g) => `
-        <div class="topic">
-          <div class="topic-head"><span class="topic-no">词</span><h3>${esc(g.name)}</h3><div class="topics-tags"><span class="tag">${(g.items || []).length} 词</span></div></div>
-          <div class="topic-body">${vocabTable(g.items || [])}</div>
-        </div>`).join('')}
-
-      <div class="section-head"><h2>二、短语与搭配</h2><span class="section-note">翻译、选词填空的高频考点</span></div>
-      <div class="topic"><div class="topic-body">${phraseTable(u.phrases || [])}</div></div>
-
-      <div class="section-head"><h2>三、课文概览</h2><span class="section-note">每单元 Reading 1 / Reading 2 各一篇，共 16 篇</span></div>
-      ${(u.readings || []).map((r) => `
-        <div class="topic">
-          <div class="topic-head"><span class="topic-no">${esc(r.kind || '读')}</span><h3>${esc(r.title)}</h3></div>
-          <div class="topic-body"><p>${esc(r.zh || '')}</p></div>
-        </div>`).join('')}
-
-      ${renderR2Section(u)}
-
-      ${u.translation ? `
-      <div class="section-head"><h2>五、汉译英段落</h2><span class="section-note">考试翻译题源 · 不给提示词</span></div>
-      <div class="topic">
-        <div class="topic-head"><span class="topic-no">译</span><h3>${esc(u.translation.title || 'Translating technical materials')}</h3></div>
-        <div class="topic-body">
-          <div class="note"><b>中文原文</b><p>${esc(u.translation.zh)}</p></div>
-          ${(u.translation.points || []).length ? `<p><b>得分词组：</b>${u.translation.points.map(esc).join('；')}</p>` : ''}
-          <details class="example" style="border:none;padding:0;background:transparent;box-shadow:none">
-            <summary>展开英文参考译文</summary>
-            <div class="answer"><p>${esc(u.translation.en || '')}</p></div>
-          </details>
-        </div>
-      </div>` : ''}
-
-      ${u.writing ? `
-      <div class="section-head"><h2>六、写作话题</h2></div>
-      <div class="topic"><div class="topic-body">
-        <p><b>话题：</b>${esc(u.writing.topic)}</p>
-        ${(u.writing.frame || []).length ? `<p><b>写作提纲：</b></p><ul>${u.writing.frame.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      </div></div>` : ''}
+      ${pages[section]()}
 
       <nav class="pager">
-        ${prev ? `<a class="pg prev" href="#u-${esc(prev.id)}"><span>← 上一单元</span><b>${esc(prev.no)} ${esc(prev.titleZh || prev.title)}</b></a>` : '<span class="pg is-empty"></span>'}
-        ${next ? `<a class="pg next" href="#u-${esc(next.id)}"><span>下一单元 →</span><b>${esc(next.no)} ${esc(next.titleZh || next.title)}</b></a>` : '<span class="pg is-empty"></span>'}
+        ${prev ? `<a class="pg prev" href="#u-${esc(prev.id)}/${section}"><span>← 上一单元</span><b>${esc(prev.no)} ${esc(prev.titleZh || prev.title)}</b></a>` : '<span class="pg is-empty"></span>'}
+        ${next ? `<a class="pg next" href="#u-${esc(next.id)}/${section}"><span>下一单元 →</span><b>${esc(next.no)} ${esc(next.titleZh || next.title)}</b></a>` : '<span class="pg is-empty"></span>'}
       </nav>
       <p class="back-chapter"><a href="#topics">返回单元列表</a> · <a href="assets/pdf/english-review.pdf" target="_blank" rel="noopener">下载复习 PDF</a></p>`;
     markSide(id);
+    if (target) {
+      const row = target.startsWith('r2-')
+        ? $$('.r2w', main).find(btn => encodeURIComponent(btn.dataset.w) === target.slice(3))
+        : $$('tr', main).find(tr => tr.dataset.entry === target);
+      if (row) {
+        row.classList.add('search-match');
+        row.scrollIntoView({ block: 'center' });
+      }
+    }
   }
 
   /* ---------------- 四级专区 ---------------- */
@@ -513,6 +559,27 @@
     </div>`;
   }
 
+  function readingBlank(question, choices) {
+    const no = esc(question.no);
+    return `<div class="cet-blank q-card" data-ans="${esc(question.answer)}">
+      <label>${no}　${esc(question.q || question.statement || '')}
+        <select aria-label="第 ${no} 题答案">
+          <option value="">请选择</option>
+          ${choices.map(choice => `<option value="${esc(choice[0])}">${esc(choice)}</option>`).join('')}
+        </select>
+      </label>
+      <button type="button" class="button" disabled>核对</button>
+      <div class="q-explain" hidden><b>答案：${esc(question.answer)}</b>　${esc(question.explain)}</div>
+    </div>`;
+  }
+
+  function updateCetScore() {
+    const total = $$('.q-card[data-ans]', main).length;
+    const done = $$('.q-card.is-answered', main).length;
+    const right = $$('.q-card.is-answered[data-correct="true"]', main).length;
+    $('#cet-score').textContent = `已答 ${done} / ${total}　答对 ${right}　答错 ${done - right}`;
+  }
+
   function renderCET4() {
     if (!CET4) {
       main.innerHTML = '<div class="crumb"><a href="#home">复习首页</a><span class="crumb-sep">/</span><span aria-current="page">四级专区</span></div><p class="muted">四级资料尚未载入。</p>';
@@ -536,6 +603,8 @@
         ${(meta.sources || []).length ? `<p class="hero-note">来源：${meta.sources.slice(0, 3).map((s) => `<a href="${esc(s.url || '#')}" target="_blank" rel="noopener">${esc(s.name || s.url || 'source')}</a>`).join(' · ')}</p>` : ''}
       </section>`;
 
+    html += `<div class="quiz-bar"><span id="cet-score" aria-live="polite"></span>
+      <button type="button" class="button" id="cet-retry" disabled>重做错题</button></div>`;
     html += `<div class="section-head"><h2>一、听力理解</h2><span class="section-note">先盲听，再对答案，最后看原文</span></div>`;
     ['news', 'conversation', 'passage'].forEach((k) => {
       (L[k] || []).forEach((s, i) => { html += listeningCard(s, i); });
@@ -547,12 +616,7 @@
       <div class="topic"><div class="topic-body">
         <div class="note"><b>词库</b><p>${esc(bc.wordbank || '')}</p></div>
         ${bc.passage ? `<p>${esc(bc.passage).replace(/\n+/g, '</p><p>')}</p>` : ''}
-        <table class="tbl"><thead><tr><th>空号</th><th>答案</th><th>简析</th></tr></thead><tbody>
-          ${(bc.items || bc.answers || []).map((a, i) => {
-            const it = (typeof a === 'string') ? { no: i + 1, answer: a, explain: '' } : a;
-            return `<tr><td>${esc(it.no || i + 1)}</td><td><b>${esc(it.answer)}</b></td><td>${esc(it.explain || '')}</td></tr>`;
-          }).join('')}
-        </tbody></table>
+        ${bc.items.map(q => readingBlank(q, bc.wordbank.split(' · '))).join('')}
       </div></div>`;
     }
 
@@ -562,9 +626,7 @@
       <div class="topic"><div class="topic-body">
         <p><b>${esc(m.title || '')}</b></p>
         ${(m.paragraphs || []).map((p) => `<p><b>${esc(p.label || '')}</b>　${esc(p.text || '')}</p>`).join('')}
-        <table class="tbl"><thead><tr><th>题号</th><th>陈述</th><th>答案</th><th>简析</th></tr></thead><tbody>
-          ${(m.questions || []).map((q) => `<tr><td>${esc(q.no || '')}</td><td>${esc(q.q || q.statement || '')}</td><td><b>${esc(q.answer || '')}</b></td><td>${esc(q.explain || '')}</td></tr>`).join('')}
-        </tbody></table>
+        ${m.questions.map(q => readingBlank(q, m.paragraphs.map(p => p.label))).join('')}
       </div></div>`;
     }
 
@@ -575,7 +637,7 @@
         ${(p.questions || []).map((q) => `
           <div class="q-card" data-ans="${esc(q.answer)}">
             <div class="q-head"><span class="q-no">${esc(q.no || '')}</span><p class="q-text">${esc(q.q || '')}</p></div>
-            <div class="opts">${(q.options || []).map((o, oi) => `<button class="opt" type="button" data-q><span class="opt-key">${'ABCD'[oi]}</span><span class="opt-body">${esc(o)}</span></button>`).join('')}</div>
+            <div class="opts">${(q.options || []).map((o, oi) => `<button class="opt" type="button" data-key="${'ABCD'[oi]}" data-q><span class="opt-key">${'ABCD'[oi]}</span><span class="opt-body">${esc(o)}</span></button>`).join('')}</div>
             <div class="q-explain" hidden><b>答案：${esc(q.answer)}</b><span class="q-why">${esc(q.explain || '')}</span></div>
           </div>`).join('')}
       </div></div>`;
@@ -600,6 +662,45 @@
     }
 
     main.innerHTML = html;
+    updateCetScore();
+    for (const card of $$('.cet-blank', main)) {
+      const select = $('select', card);
+      const submit = $('button', card);
+      select.onchange = () => { submit.disabled = !select.value; };
+      submit.onclick = () => {
+        if (!select.value || select.disabled) return;
+        select.disabled = submit.disabled = true;
+        gradeCet(card, select.value);
+      };
+    }
+    $('#cet-retry').onclick = () => {
+      const errors = $$('.q-card[data-correct="false"]', main);
+      for (const card of errors) {
+        delete card.dataset.correct;
+        card.classList.remove('is-answered');
+        $('.q-explain', card).hidden = true;
+        for (const btn of $$('[data-q]', card)) {
+          btn.disabled = false;
+          btn.classList.remove('is-correct', 'is-wrong');
+        }
+        const select = $('select', card);
+        if (select) { select.disabled = false; select.value = ''; }
+      }
+      $('#cet-retry').disabled = true;
+      updateCetScore();
+      errors[0]?.scrollIntoView({ block: 'center' });
+    };
+  }
+
+  function gradeCet(card, key) {
+    const ok = key === card.dataset.ans;
+    card.dataset.correct = String(ok);
+    card.classList.add('is-answered');
+    const explanation = $('.q-explain', card);
+    $('b', explanation).textContent = (ok ? '正确' : '答错了') + ' · 答案 ' + card.dataset.ans;
+    explanation.hidden = false;
+    if (!ok) $('#cet-retry').disabled = false;
+    updateCetScore();
   }
 
   /* 四级题选项点击即时判分 */
@@ -610,18 +711,51 @@
     if (!card || card.classList.contains('is-answered')) return;
     const ans = card.dataset.ans || '';
     const key = btn.dataset.key || (btn.querySelector('.opt-key') ? btn.querySelector('.opt-key').textContent.trim() : '');
-    card.classList.add('is-answered');
     $$('.opt', card).forEach((b) => {
       b.disabled = true;
       const k = b.dataset.key || '';
       if (k && k === ans) b.classList.add('is-correct');
     });
     if (key && key !== ans) btn.classList.add('is-wrong');
-    const ex = $('.q-explain', card);
-    if (ex) ex.hidden = false;
+    gradeCet(card, key);
   });
 
   /* ---------------- 随堂测验 ---------------- */
+  // 每个单元补齐尚未出题的课内词条和搭配，题号与选项次序分离。
+  function addGlossaryQuestions() {
+    for (const unit of UNITS) {
+      const base = QUIZ.filter(q => q.chapter === unit.id);
+      const words = new Set(base.filter(q => q.kind === '词汇').map(q => q.q.split('」')[0].slice(1)));
+      const phrases = new Set(base.filter(q => q.kind === '短语').map(q => q.answer));
+      const entries = [
+        ...unit.vocab.filter(v => !words.has(v.w)).map(v => ({ text: v.w, zh: v.zh, kind: '词汇' })),
+        ...unit.phrases.filter(p => !phrases.has(p.en)).map(p => ({ text: p.en, zh: p.zh, kind: '短语' }))
+      ];
+      const options = unit.vocab.map(v => ({ text: v.w, zh: v.zh }));
+      const collocations = UNITS.flatMap(u => u.phrases.map(p => ({ text: p.en, zh: p.zh })));
+      for (const item of entries) {
+        const bank = item.kind === '词汇' ? options : collocations;
+        const choices = [item];
+        for (const other of shuffled(bank)) {
+          if (choices.some(c => c.text === other.text || c.zh === other.zh)) continue;
+          choices.push(other);
+          if (choices.length === 4) break;
+        }
+        const mix = shuffled(choices);
+        QUIZ.push({
+          id: unit.id + '-' + item.kind + '-' + item.text, chapter: unit.id, type: 'choice', kind: item.kind,
+          q: `Unit ${unit.no} 词表中，「${item.text}」对应的释义是？`,
+          options: mix.map(c => c.zh), answer: 'ABCD'[mix.indexOf(item)],
+          explain: `${item.text}：${item.zh}。其余选项对应 ${mix.map((c, i) => c === item ? '' : 'ABCD'[i] + '. ' + c.text).filter(Boolean).join('、')}。`
+        });
+      }
+    }
+  }
+
+  const practice = createPractice({
+    key: 'en-review-wrong-v1', chapters: UNITS, shuffle: shuffled, quota: { '词汇': 8, '拼写': 5, '短语': 3, '语境': 4 },
+    kinds: Object.fromEntries([...new Set(QUIZ.map(q => q.kind))].map(k => [k, k]))
+  });
   const QUIZ_KEY = 'en-review-quiz-history';
   let quiz = null;
 
@@ -631,7 +765,10 @@
     return a;
   }
   function loadHistory() {
-    try { return JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]'); } catch (e) { return []; }
+    try {
+      const list = JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]');
+      return Array.isArray(list) ? list.filter(h => h && Number.isFinite(h.correct) && h.total > 0) : [];
+    } catch (e) { return []; }
   }
   function saveHistory(rec) {
     const list = loadHistory(); list.unshift(rec);
@@ -641,41 +778,44 @@
   function renderQuizHome() {
     const hist = loadHistory();
     const pool = QUIZ;
-    const types = Array.from(new Set(pool.map((q) => q.kind || '词汇')));
     main.innerHTML = `
       <div class="crumb"><a href="#home">复习首页</a><span class="crumb-sep">/</span><span aria-current="page">随堂测验</span></div>
       <section class="quiz-hero">
-        <p class="hero-eyebrow">Quiz · 20 questions</p>
+        <p class="hero-eyebrow">Quiz · Unit practice</p>
         <h1>随堂测验</h1>
-        <p>从 <b>${pool.length}</b> 道题里随机抽 20 道，题型覆盖：${types.map(esc).join(' / ')}。选择题点选项即判分，填空题按关键词比对。</p>
+        <p>按单元练习词义、拼写、短语和语境选词。拼写题不区分大小写，短语可省略表示宾语的 sth. 或 sb.。</p>
         <div class="qh-stats">
           <div class="qh-stat"><b>${pool.length}</b><span>题库</span></div>
-          <div class="qh-stat"><b>20</b><span>每轮题数</span></div>
-          <div class="qh-stat"><b>${types.length}</b><span>题型</span></div>
-          <div class="qh-stat"><b>${hist.length ? Math.max.apply(null, hist.map((h) => h.score)) : 0}</b><span>历史最高</span></div>
+          <div class="qh-stat"><b>20</b><span>默认题量</span></div>
+          <div class="qh-stat"><b>${new Set(pool.map(q => q.kind)).size}</b><span>题型</span></div>
+          <div class="qh-stat"><b>${hist.length ? Math.max(...hist.map(h => Math.round(h.correct / h.total * 100))) + '%' : '—'}</b><span>最高正确率</span></div>
         </div>
         <div class="qh-actions">
           <button class="button" type="button" id="quiz-start" style="background:var(--primary);color:var(--paper);border-color:var(--primary)">开始抽题</button>
           <span class="muted" style="font-size:.82rem">键盘：1–4 / A–D 选选项，Enter 下一题</span>
         </div>
       </section>
+      <div id="practice-controls"></div>
       ${hist.length ? `<div class="section-head"><h2>最近成绩</h2><span class="section-note">存在本机浏览器里</span></div>
       <table class="tbl"><thead><tr><th>时间</th><th>得分</th><th>正确率</th><th>用时</th></tr></thead><tbody>
       ${hist.slice(0, 8).map((h) => `<tr><td>${esc(new Date(h.at).toLocaleString('zh-CN'))}</td><td><b>${h.correct}/${h.total}</b></td><td>${Math.round(h.correct / h.total * 100)}%</td><td>${fmtTime(Math.round(h.seconds || 0))}</td></tr>`).join('')}
       </tbody></table>` : ''}`;
+    practice.mount(pool);
     const btn = $('#quiz-start');
     if (btn) btn.addEventListener('click', startQuiz);
   }
 
-  function startQuiz() {
-    const n = Math.min(20, QUIZ.length);
-    const items = shuffled(QUIZ).slice(0, n);
+  function startQuiz(retry) {
+    const items = Array.isArray(retry) ? retry : practice.draw(QUIZ);
+    if (!items.length) { quiz = null; renderQuizHome(); return; }
+    window.scrollTo(0, 0);
     quiz = { items, i: 0, correct: 0, wrong: [], startedAt: Date.now(), answered: false };
     renderQuizQuestion();
   }
 
   function renderQuizQuestion() {
     const q = quiz.items[quiz.i];
+    const previous = quiz.response;
     quiz.answered = false;
     const pct = Math.round(quiz.i / quiz.items.length * 100);
     let body = '';
@@ -690,7 +830,7 @@
     main.innerHTML = `
       <div class="quiz-bar">
         <span class="label">第 ${quiz.i + 1} / ${quiz.items.length} 题</span>
-        <span class="tag">${esc(q.kind || '')}</span>
+        <span class="tag">Unit ${q.chapter.slice(1)} · ${esc(q.kind || '')}</span>
         <span class="quiz-score">已答对 <b>${quiz.correct}</b></span>
         <button class="quiz-reset" type="button" id="quiz-quit">退出</button>
       </div>
@@ -700,13 +840,21 @@
         <div class="q-explain" id="quiz-explain" hidden></div>
         <div style="margin-top:.8rem;display:flex;gap:8px"><button class="button" type="button" id="quiz-next" hidden>下一题</button></div>
       </div>
-      <div class="quiz-bar" style="justify-content:space-between"><span class="label">进度 ${pct}%</span><span class="label">${quiz.items.length - quiz.i - 1} 题待答</span></div>`;
+      <div class="quiz-bar" style="justify-content:space-between"><span class="label" id="quiz-progress">进度 ${pct}%</span><span class="label">${quiz.items.length - quiz.i - 1} 题待答</span></div>`;
     if (q.type === 'fill') {
       const input = $('#quiz-fill');
-      if (input) { input.focus(); input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitFill(); }); }
+      if (input) { input.focus(); input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); submitFill(); } }); }
       const sb = $('#quiz-submit'); if (sb) sb.addEventListener('click', submitFill);
     } else {
       $$('#quiz-card .opt').forEach((b) => b.addEventListener('click', () => chooseOpt(b)));
+    }
+    if (previous) {
+      if (q.type === 'fill') {
+        $('#quiz-fill').value = previous.given;
+        submitFill();
+      } else {
+        chooseOpt($('[data-opt="' + previous.given + '"]'));
+      }
     }
     const qb = $('#quiz-quit'); if (qb) qb.addEventListener('click', () => { quiz = null; location.hash = '#quiz'; renderQuizHome(); });
     const nb = $('#quiz-next'); if (nb) nb.addEventListener('click', nextQuiz);
@@ -714,16 +862,23 @@
 
   function judge(q, given) {
     if (q.type === 'fill') {
-      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-      const ok = (q.accept || [q.answer]).some((a) => norm(a) === norm(given));
+      const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/’/g, "'")
+        .replace(/[.()]/g, '').replace(/\s+/g, ' ').trim();
+      const ok = [q.answer, ...(q.accept || [])].some((a) => norm(a) === norm(given));
       return ok;
     }
     return String(given).toUpperCase() === String(q.answer).toUpperCase();
   }
   function reveal(given, ok) {
     const q = quiz.items[quiz.i];
+    if (!quiz.response) {
+      quiz.response = { given };
+      practice.mark(q, ok);
+      if (ok) quiz.correct++; else quiz.wrong.push({ q, given });
+    }
     quiz.answered = true;
-    if (ok) quiz.correct++; else quiz.wrong.push({ q, given });
+    $('.quiz-score b').textContent = quiz.correct;
+    $('#quiz-progress').textContent = '进度 ' + Math.round(100 * (quiz.i + 1) / quiz.items.length) + '%';
     const ex = $('#quiz-explain');
     if (ex) {
       ex.hidden = false;
@@ -756,13 +911,17 @@
     if (!quiz.answered) return;
     if (quiz.i === quiz.items.length - 1) return finishQuiz();
     quiz.i++;
+    quiz.response = null;
+    quiz.answered = false;
     renderQuizQuestion();
+    window.scrollTo(0, 0);
   }
   function finishQuiz() {
     const seconds = Math.round((Date.now() - quiz.startedAt) / 1000);
     const rec = { at: Date.now(), correct: quiz.correct, total: quiz.items.length, seconds };
     saveHistory(rec);
     const wrong = quiz.wrong;
+    window.scrollTo(0, 0);
     main.innerHTML = `
       <section class="quiz-hero">
         <p class="hero-eyebrow">Result</p>
@@ -777,8 +936,9 @@
       ${wrong.length ? wrong.map((w) => `
         <div class="q-card">
           <div class="q-head"><span class="q-no">${esc(w.q.kind || '')}</span><p class="q-text">${esc(w.q.q)}</p></div>
-          <div class="q-explain" style="display:block"><b>你的答案：${esc(w.given || '（未答）')}　正确答案：${esc(w.q.answer)}</b><span class="q-why">${esc(w.q.explain || '')}</span></div>
+          <div class="q-explain" style="display:block"><b>你的答案：${esc(w.given || '（未答）')}　正确答案：${esc(w.q.answer)} ${esc(w.q.options?.["ABCD".indexOf(w.q.answer)] || "")}</b> · <a href="#u-${w.q.chapter}/${w.q.kind === '短语' ? 'phrases' : 'words'}">复习本单元</a><span class="q-why">${esc(w.q.explain || '')}</span></div>
         </div>`).join('') : '<div class="topic"><div class="topic-body"><p>这一轮全部答对，可以直接去 <a href="#cet4">四级专区</a> 练听力了。</p></div></div>'}`;
+    practice.review(wrong.map(w => w.q), startQuiz);
     const again = $('#quiz-again');
     if (again) again.addEventListener('click', startQuiz);
     const back = $('#quiz-back');
@@ -790,9 +950,15 @@
   const searchIndex = [];
   function buildIndex() {
     UNITS.forEach((u) => {
-      (u.vocab || []).forEach((v) => searchIndex.push({ kind: '词汇', title: v.w, sub: (v.pos ? v.pos + ' · ' : '') + (v.zh || ''), text: v.w + ' ' + (v.zh || ''), href: '#u-' + u.id, where: 'Unit ' + u.no + ' ' + (u.titleZh || u.title) }));
-      (u.phrases || []).forEach((p) => searchIndex.push({ kind: '短语', title: p.en, sub: p.zh || '', text: p.en + ' ' + (p.zh || ''), href: '#u-' + u.id, where: 'Unit ' + u.no + ' ' + (u.titleZh || u.title) }));
-      if (u.translation) searchIndex.push({ kind: '翻译', title: '汉译英 · ' + (u.translation.title || u.title), sub: (u.translation.zh || '').slice(0, 40) + '…', text: (u.translation.zh || '') + ' ' + (u.translation.en || ''), href: '#u-' + u.id, where: 'Unit ' + u.no });
+      (u.vocab || []).forEach((v, i) => searchIndex.push({ kind: '词汇', title: v.w, sub: (v.pos ? v.pos + ' · ' : '') + (v.zh || ''), text: v.w + ' ' + (v.zh || ''), href: '#u-' + u.id + '/word-' + i, where: 'Unit ' + u.no + ' ' + (u.titleZh || u.title) }));
+      (u.phrases || []).forEach((p, i) => searchIndex.push({ kind: '短语', title: p.en, sub: p.zh || '', text: p.en + ' ' + (p.zh || ''), href: '#u-' + u.id + '/phrase-' + i, where: 'Unit ' + u.no + ' ' + (u.titleZh || u.title) }));
+      for (const r of u.readings) {
+        searchIndex.push({ kind: '课文', title: r.title, sub: r.zh.slice(0, 48), text: r.title + ' ' + r.zh, href: '#u-' + u.id + '/texts', where: 'Unit ' + u.no });
+      }
+      const guide = window.EN_WRITING[u.id];
+      const topic = (u.writing || guide).topic;
+      searchIndex.push({ kind: '写作', title: topic, sub: guide.bridge, text: '写作 ' + [topic, guide.bridge, ...guide.terms].join(' '), href: '#u-' + u.id + '/writing', where: 'Unit ' + u.no });
+      if (u.translation) searchIndex.push({ kind: '翻译', title: '汉译英 · ' + (u.translation.title || u.title), sub: (u.translation.zh || '').slice(0, 40) + '…', text: (u.translation.zh || '') + ' ' + (u.translation.en || ''), href: '#u-' + u.id + '/translation', where: 'Unit ' + u.no });
       const r = R2.find((x) => Number(x.no) === Number(u.no));
       if (r) {
         const seen = new Set();
@@ -800,7 +966,7 @@
           const k = r2Key(t);
           if (!seen.has(k) && GLOSS[k]) {
             seen.add(k);
-            searchIndex.push({ kind: '精读词', title: k, sub: (GLOSS[k][0] ? '/' + GLOSS[k][0] + '/ ' : '') + GLOSS[k][1], text: k + ' ' + GLOSS[k][1], href: '#u-' + u.id, where: 'Unit ' + u.no + ' 精读' });
+            searchIndex.push({ kind: '精读词', title: k, sub: (GLOSS[k][0] ? '/' + GLOSS[k][0] + '/ ' : '') + GLOSS[k][1], text: k + ' ' + GLOSS[k][1], href: '#u-' + u.id + '/r2-' + encodeURIComponent(k), where: 'Unit ' + u.no + ' 精读' });
           }
         }));
       }
@@ -826,8 +992,8 @@
     if (!q) { box.innerHTML = '<p class="muted">输入英文单词或中文释义，比如「sustainable」「可持续」「翻译」。</p>'; return; }
     const hits = searchIndex.filter((it) => it.text.toLowerCase().includes(q)).slice(0, 30);
     if (!hits.length) { box.innerHTML = '<p class="search-empty">没有找到。换个更短的关键词试试。</p>'; return; }
-    box.innerHTML = hits.map((h) => `<a href="${h.href}" data-close-search><span class="sr-title">${esc(h.title)}</span><span class="sr-meta">　${esc(h.where)} · ${esc(h.kind)}</span><div class="sr-snippet">${esc(clip(h.sub, 90))}</div></a>`).join('');
-    $$('a[data-close-search]', box).forEach((a) => a.addEventListener('click', () => closeSearch()));
+    box.innerHTML = hits.map((h) => `<a href="${esc(h.href)}" data-close-search><span class="sr-title">${esc(h.title)}</span><span class="sr-meta">　${esc(h.where)} · ${esc(h.kind)}</span><div class="sr-snippet">${esc(clip(h.sub, 90))}</div></a>`).join('');
+    $$('a[data-close-search]', box).forEach((a) => a.addEventListener('click', () => { closeSearch(); if (location.hash === a.hash) route(); }));
   }
   const clip = (s, n) => (String(s).length > n ? String(s).slice(0, n) + '…' : String(s));
 
@@ -841,10 +1007,11 @@
     const [head, arg] = hash.split('/');
     const sidebar = $('#sidebar');
     if (sidebar) sidebar.classList.remove('is-open');
+    $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
     window.scrollTo(0, 0);
     if (head === 'exam') { setTab('exam'); markSide(''); renderExam(); return; }
     if (head === 'topics') { setTab('topics'); markSide(''); renderTopics(); return; }
-    if (head.startsWith('u-')) { setTab('topics'); renderUnit(head.slice(2)); return; }
+    if (head.startsWith('u-')) { setTab('topics'); renderUnit(head.slice(2), arg); return; }
     if (head === 'cet4') { setTab('cet4'); markSide(''); renderCET4(); return; }
     if (head === 'quiz') { setTab('quiz'); markSide(''); if (!quiz) renderQuizHome(); else renderQuizQuestion(); return; }
     setTab('home'); markSide(''); renderHome();
@@ -880,25 +1047,33 @@
     if (e.target && e.target.id === 'search-query') runSearch(e.target.value);
   });
   document.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
     const dlg = $('#search-dialog');
     if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || ''))) { e.preventDefault(); openSearch(); return; }
     if (e.key === 'Escape') { if (r2Pop && !r2Pop.hidden) closeR2Pop(); if (dlg && dlg.hasAttribute('open')) closeSearch(); return; }
+    if (dlg && dlg.open) {
+      if (e.key === 'Enter' && !e.isComposing && e.target.id === 'search-query') {
+        e.preventDefault();
+        $('#search-results a')?.click();
+      }
+      return;
+    }
     if (location.hash === '#quiz' && quiz) {
       const q = quiz.items[quiz.i];
       if (!quiz.answered && q && q.type !== 'fill') {
         const idx = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
         if (idx != null) { const b = $$('#quiz-card .opt')[idx]; if (b) chooseOpt(b); }
       }
-      if (e.key === 'Enter' && quiz.answered) { e.preventDefault(); nextQuiz(); }
+      if (e.key === 'Enter' && quiz.answered && !e.target.closest('button, a')) { e.preventDefault(); nextQuiz(); }
       return;
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       if (/^(INPUT|TEXTAREA)$/.test((e.target.tagName || ''))) return;
-      const m = /^#u-(.+)$/.exec(location.hash);
+      const m = /^#u-([^/]+)/.exec(location.hash);
       if (m) {
         const idx = UNITS.findIndex((u) => u.id === m[1]);
         const nxt = UNITS[idx + (e.key === 'ArrowRight' ? 1 : -1)];
-        if (nxt) location.hash = '#u-' + nxt.id;
+        if (nxt) location.hash = '#u-' + nxt.id + '/' + sectionFor(location.hash.split('/')[1]);
       }
     }
   });
@@ -909,7 +1084,7 @@
     buildIndex();
     syncThemeUi();
     route();
-    const q = $('#search-query'); if (q) q.focus();
+
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

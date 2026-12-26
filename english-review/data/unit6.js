@@ -669,7 +669,7 @@ window.EN_UNITS = (window.EN_UNITS || []).concat([
     "zh": "达不到（目的、期望、标准）"
    },
    {
-    "en": "pit (sb. sth.)",
+    "en": "pit sb. / sth. against sb. / sth.",
     "zh": "使相斗；使竞争；使较量"
    },
    {
