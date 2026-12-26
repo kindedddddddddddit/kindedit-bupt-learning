@@ -835,3 +835,39 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
     explain: '<p><code>class</code> 的默认继承方式是 private，<code>struct</code> 才是 public。所以继承时一定要显式写出 <code>public</code>，否则成员全被降为私有。</p>'
   }
 ]);
+
+/* 分章补充练习，按课程知识点另编。 */
+window.CPP_QUIZ.push(
+  {"id": "cpp-extra-1", "chapter": "ch1", "q": "用 8 位补码表示 −18，结果是（　）", "options": ["10010010", "11101101", "11101110", "00010010"], "answer": 2, "explain": "18 是 00010010，逐位取反得到 11101101，再加 1 得 11101110。"},
+  {"id": "cpp-extra-2", "chapter": "ch1", "q": "十六进制 0x2D 对应的十进制数是（　）", "options": ["45", "42", "47", "29"], "answer": 0, "explain": "D 表示 13，高位 2 的权为 16，故为 2×16+13=45。"},
+  {"id": "cpp-extra-3", "chapter": "ch1", "q": "采用 8 位补码的有符号整数，最小值是（　）", "options": ["−255", "−128", "−127", "0"], "answer": 1, "explain": "最高位权为 −128，其余位全为零时取到最小值。"},
+  {"id": "cpp-extra-4", "chapter": "ch1", "q": "两个源文件分别编译都成功，其中一个调用了只声明却未提供定义的普通外部函数。通常在哪个阶段发现缺少定义？", "options": ["预处理", "词法分析", "编译为目标文件", "链接"], "answer": 3, "explain": "编译时有声明便能检查调用是否合法，链接时才要把外部符号解析到实际定义。"},
+  {"id": "cpp-extra-5", "chapter": "ch2", "q": "执行 double x = 7 / 2 + 0.5; 后，x 等于多少？", "options": ["4.0", "3.5", "3.0", "4.5"], "answer": 1, "explain": "7 和 2 都是 int，先做整数除法得 3，再与 0.5 相加。接收变量的类型不改变前面除法的类型。"},
+  {"id": "cpp-extra-6", "chapter": "ch2", "q": "int i=2; int a=i++; int b=++i; 执行后 a、b、i 依次为（　）", "options": ["2,4,4", "3,4,4", "2,3,4", "3,3,4"], "answer": 0, "explain": "第一条自增表达式先给出旧值 2，i 变为 3。第二条先加到 4，再赋给 b。"},
+  {"id": "cpp-extra-7", "chapter": "ch2", "q": "int x=0; bool b = x &amp;&amp; ++x; 执行后 x 的值是多少？", "options": ["1", "2", "未定义", "0"], "answer": 3, "explain": "内置逻辑与的左侧为假，右侧短路，++x 不执行。"},
+  {"id": "cpp-extra-8", "chapter": "ch2", "q": "int x=5; x *= 1+2; 执行后 x 为（　）", "options": ["7", "11", "15", "30"], "answer": 2, "explain": "复合赋值的右操作数是整个 1+2，故计算 5×3。"},
+  {"id": "cpp-extra-9", "chapter": "ch3", "q": "int s=0; for(int i=0;i&lt;5;i+=2) s+=i; 执行后 s 为（　）", "options": ["4", "6", "9", "10"], "answer": 1, "explain": "进入循环体时 i 依次是 0、2、4，下一次为 6，条件不成立。"},
+  {"id": "cpp-extra-10", "chapter": "ch3", "q": "int i=5; do { --i; } while(i&lt;0); 执行后 i 为（　）", "options": ["4", "5", "0", "−1"], "answer": 0, "explain": "do 循环先执行一次再判断。第一次自减后是 4，条件为假即退出。"},
+  {"id": "cpp-extra-11", "chapter": "ch3", "q": "int x=1; switch(x){ case 1:x+=2; case 3:x+=4; break; default:x=0; } 最终 x 为（　）", "options": ["0", "3", "5", "7"], "answer": 3, "explain": "从 case 1 进入后没有 break，继续执行 case 3 后面的语句，直到 break。"},
+  {"id": "cpp-extra-12", "chapter": "ch3", "q": "int s=0; for(int i=1;i&lt;=4;++i){ if(i==2) continue; s+=i; } 结果为（　）", "options": ["6", "7", "8", "10"], "answer": 2, "explain": "continue 只跳过 i 为 2 的这一次累加，仍会执行 ++i，故总和为 1+3+4。"},
+  {"id": "cpp-extra-13", "chapter": "ch4", "q": "char s[]=&quot;ab\\0cd&quot;; 则 sizeof(s) 与 strlen(s) 依次为（　）", "options": ["5,2", "6,2", "6,5", "2,2"], "answer": 1, "explain": "数组有 a、b、内嵌零、c、d、末尾零共六个字符。strlen 在第一个零处停止。"},
+  {"id": "cpp-extra-14", "chapter": "ch4", "q": "int a[2][3]={{1},{2,3}}; a[0][2]+a[1][1] 的值为（　）", "options": ["1", "2", "3", "4"], "answer": 2, "explain": "第一行剩余元素补零，第二行是 2、3、0，所以相加得 0+3。"},
+  {"id": "cpp-extra-15", "chapter": "ch4", "q": "若 int a[2][3]; 在表达式 a+1 中，结果的类型是（　）", "options": ["int (*)[3]", "int **", "int (*)[2]", "int *"], "answer": 0, "explain": "数组名在这里转换为指向第一行的指针。每行是含 3 个 int 的数组，加 1 移到第二行。"},
+  {"id": "cpp-extra-16", "chapter": "ch4", "q": "struct P { int x,y; }; P a{2,3}, b=a; b.x=7; 那么 a.x 是（　）", "options": ["7", "3", "0", "2"], "answer": 3, "explain": "这两个成员都是 int。复制产生独立对象，修改 b.x 不会改变 a.x。"},
+  {"id": "cpp-extra-17", "chapter": "ch5", "q": "void f(int a, int&amp; b){ a+=2; b+=a; } int x=3; f(x,x); 调用后 x 是（　）", "options": ["5", "8", "6", "10"], "answer": 1, "explain": "a 是副本，先变为 5。b 引用 x，执行 b+=5 后 x 从 3 变为 8。"},
+  {"id": "cpp-extra-18", "chapter": "ch5", "q": "已有 int f(int); 下列哪项不能只凭给出的差异构成新重载？", "options": ["int f(double)", "int f(int,int)", "double f(int)", "int f(int*)"], "answer": 2, "explain": "第一、二、四项的参数列表不同，第三项只改了返回类型，无法用调用参数区分。"},
+  {"id": "cpp-extra-19", "chapter": "ch5", "q": "int f(int n){return n&lt;=1 ? 1 : n+f(n-2);} 则 f(5) 是（　）", "options": ["9", "8", "6", "15"], "answer": 0, "explain": "按递归式展开，f(5)=5+f(3)=5+3+f(1)=9。"},
+  {"id": "cpp-extra-20", "chapter": "ch5", "q": "void f(int a[10]); 中形参 a 调整后的类型为（　）", "options": ["int[10]", "int (*)[10]", "int&amp;", "int*"], "answer": 3, "explain": "函数形参中的一维数组写法调整为元素指针，10 不会自动传入函数。"},
+  {"id": "cpp-extra-21", "chapter": "ch6", "q": "int a[]={2,4,6}; int* p=a; int x=*p++; 执行后 x 和 *p 分别为（　）", "options": ["4,4", "2,2", "2,4", "3,4"], "answer": 2, "explain": "后置 ++ 优先于解引用，表达式为 *(p++)。用旧地址取值后，p 指向 a[1]。"},
+  {"id": "cpp-extra-22", "chapter": "ch6", "q": "对于 const int* p，以下哪一项正确？", "options": ["p 不能改变指向", "不能通过 p 改写所指整数", "所指对象必为常量", "p 必为空指针"], "answer": 1, "explain": "const 约束通过该指针访问的 int。指针本身可重新赋值，目标对象也可能是普通变量。"},
+  {"id": "cpp-extra-23", "chapter": "ch6", "q": "int a=2,b=5; int&amp; r=a; r=b; ++r; 此后 a、b 分别为（　）", "options": ["6,5", "2,6", "5,6", "3,5"], "answer": 0, "explain": "引用初始化后不能改绑。r=b 等价于 a=b，随后 ++r 修改 a。"},
+  {"id": "cpp-extra-24", "chapter": "ch6", "q": "int a[5]={}; 指针 (a+4)−(a+1) 的值是多少？", "options": ["取决于 sizeof(int)", "12", "4", "3"], "answer": 3, "explain": "同一数组内指针相减以元素为单位，下标差为 4−1=3。"},
+  {"id": "cpp-extra-25", "chapter": "ch7", "q": "类中先声明 int x; 再声明 int y; 构造函数初始化列表写为 y(4), x(2)。初始化次序为（　）", "options": ["y 后 x", "x 后 y", "由编译器任意选择", "按初值从小到大"], "answer": 1, "explain": "非静态数据成员按声明次序初始化。交换列表顺序不会改变 x 在 y 前这一事实。"},
+  {"id": "cpp-extra-26", "chapter": "ch7", "q": "class X { int value; }; 中 value 的访问权限是（　）", "options": ["public", "protected", "private", "由构造函数决定"], "answer": 2, "explain": "class 的默认成员访问权限为 private，struct 的默认权限为 public。"},
+  {"id": "cpp-extra-27", "chapter": "ch7", "q": "类中同时定义前置和后置 ++ 成员运算符，后置版本用什么区分？", "options": ["多一个占位 int 形参", "只改变返回值", "多一个 bool 形参", "多一个对象形参"], "answer": 0, "explain": "前置签名为 operator++()，后置签名为 operator++(int)。后置表达式会传入占位的 0。"},
+  {"id": "cpp-extra-28", "chapter": "ch7", "q": "void f(){ static int n=0; std::cout&lt;&lt;++n; } 在同一程序中连续调用 f() 两次输出（　）", "options": ["00", "01", "11", "12"], "answer": 3, "explain": "局部静态变量只初始化一次。第一次调用后保留 1，第二次再加 1 输出 2。"},
+  {"id": "cpp-extra-29", "chapter": "ch8", "q": "基类声明 virtual int f(int x=1){return x;}，派生类覆盖为 int f(int x=2) override {return x+10;}。基类指针 p 指向派生对象，p-&gt;f() 的值为（　）", "options": ["1", "2", "11", "12"], "answer": 2, "explain": "默认实参按调用点的静态类型取 1，虚函数体按动态类型选择派生版本，结果为 1+10。"},
+  {"id": "cpp-extra-30", "chapter": "ch8", "q": "单继承中派生类有一个类类型成员。构造派生对象时先后次序为（　）", "options": ["基类、成员、派生构造函数体", "成员、基类、派生构造函数体", "派生构造函数体、基类、成员", "基类、派生构造函数体、成员"], "answer": 0, "explain": "先构造基类子对象，再初始化成员，最后进入派生类构造函数体。"},
+  {"id": "cpp-extra-31", "chapter": "ch8", "q": "基类有 protected 成员 x。采用 public 继承后，x 在派生类中的访问权限为（　）", "options": ["public", "protected", "private", "不再存在"], "answer": 1, "explain": "公有继承保持基类公有与保护成员原有的访问级别，类外仍不能通过对象直接访问 x。"},
+  {"id": "cpp-extra-32", "chapter": "ch8", "q": "基类有纯虚函数，派生类仍未提供该函数的最终非纯实现。派生类（　）", "options": ["必须是 final", "可以直接创建对象", "不能再被继承", "仍是抽象类"], "answer": 3, "explain": "只要还存在最终覆盖函数为纯虚函数的情况，类就保持抽象，可以继续派生但不能直接实例化。"}
+);

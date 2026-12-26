@@ -156,7 +156,7 @@
         <a class="route-card" href="#topics">
           <span class="route-kicker">01 / NOTES</span>
           <b>从头过一遍考点</b>
-          <p>一章一页、一节一页，每页只讲一个知识点，配公式与判别流程。</p>
+          <p>先看为什么这样算，再对照例题检查每一步成立的条件。</p>
         </a>
         <a class="route-card" href="#examples">
           <span class="route-kicker">02 / EXAMPLES</span>
@@ -170,24 +170,24 @@
         </a>
         <a class="route-card" href="#quiz">
           <span class="route-kicker">04 / QUIZ</span>
-          <b>随机抽 20 题开测</b>
-          <p>每轮题目不同，做完记成绩；选择、判断、填空三种题型混排。</p>
+          <b>分章练习与错题重练</b>
+          <p>选章节和题型，先做一小组，再集中订正错题。</p>
         </a>
       </div>
 
-      <div class="section-head"><h2>章节索引</h2><span class="section-note">点进去是该章考点目录</span></div>
+      <div class="section-head"><h2>章节索引</h2><span class="section-note">从概念、推导到章末自测</span></div>
       <div class="chapter-board">${cards}</div>
 
       <div class="section-head"><h2>复习路线</h2><span class="section-note">按依赖关系推进，不要跳着看</span></div>
       <div class="topic">
         <div class="topic-body">
-          <p>线代的特点是<em>前面塌了后面全塌</em>：行列式算不对，克拉默法则、特征多项式、正定性判断就全废；秩没弄明白，向量组、方程组、对角化都没法判断。建议按下面顺序推进：</p>
+          <p>解方程组先要会消元，求特征向量又会用到齐次方程组。遇到卡住的步骤，沿着这条关系回到前面补一小节，再接着算。</p>
           <ol>
             <li><strong>先铺底（第 1–2 章）</strong>：行列式的性质与展开、矩阵运算与逆。把“倍加不变、提公因子、互换变号”三条练成条件反射，把 <span class="m">A<sup>*</sup>A = |A|E</span> 这条主线记牢。</li>
-            <li><strong>补几何（第 3 章）</strong>：数量积、向量积、混合积的几何意义，以及平面、直线方程的建立。这一章题量小但送分，别丢。</li>
-            <li><strong>攻核心（第 4–5 章）</strong>：线性相关性与秩、基础解系与通解结构。这是整张卷子的重心，占分最高，务必把“列摆行变换”练熟。</li>
-            <li><strong>收口（第 6–7 章）</strong>：特征值、相似对角化、二次型与正定。按“求特征值 → 求特征向量 → 正交化 → 写正交阵”的固定流水线走。</li>
-            <li><strong>扫尾（第 8–9 章）</strong>：曲面、投影、线性空间与过渡矩阵。多为小题，记住公式即可。</li>
+            <li><strong>补几何（第 3 章）</strong>：数量积、向量积、混合积的几何意义，以及平面、直线方程的建立。先区分方向向量和法向量。</li>
+            <li><strong>攻核心（第 4–5 章）</strong>：线性相关性与秩、基础解系与通解结构。把向量排成列做行变换，找到主元后回原矩阵取列。</li>
+            <li><strong>收口（第 6–7 章）</strong>：特征值、相似对角化、二次型与正定。实对称矩阵可选正交单位特征向量，一般矩阵则先判断能否对角化。</li>
+            <li><strong>扫尾（第 8–9 章）</strong>：曲面、投影、线性空间与过渡矩阵。求投影留意取值范围，换基先检查坐标转换方向。</li>
           </ol>
           <div class="tip"><b>用法提示</b>按 <kbd>/</kbd> 可以搜“伴随”“基础解系”“惯性指数”这类关键词；<kbd>←</kbd> <kbd>→</kbd> 在考点之间翻页。</div>
         </div>
@@ -195,11 +195,64 @@
   }
 
   /* ---------------- 考点：总览 ---------------- */
+  const guide = window.COURSE_GUIDE;
+
+  function lesson(t, standalone = false) {
+    const g = guide.lessons[t.id];
+    const body = g.steps.map(step => typeof step === 'string'
+      ? `<p>${esc(step)}</p>`
+      : `<pre class="code" data-lang="cpp"><code>${esc(step.code)}</code></pre>`).join('');
+    const heading = `<h2>${esc(g.title)}</h2>`;
+    if (standalone) return `<section class="walkthrough">${heading}${body}</section>`;
+    const ref = `<a class="read-more" href="#t-${t.id}/notes">${esc(t.title)} · 完整笔记 →</a>`;
+    if (!g.core) return `<details class="aside-lesson">
+      <summary><span>${esc(t.no)}</span> ${esc(g.title)}</summary>${body}${ref}</details>`;
+    return `<section class="walkthrough">
+      <div class="lesson-no">${esc(t.no)}　${esc(t.title)}</div>${heading}${body}
+      <a class="read-more" href="#t-${t.id}/notes">查看完整笔记 →</a></section>`;
+  }
+
+  function reading(ch) {
+    const g = guide.chapters[ch.id];
+    const exam = EXAMPLES.find(e => e.id === g.example);
+    return `<div class="reading">
+      <div class="lesson-intro"><h2>${esc(g.title)}</h2><p>${esc(g.start)}</p></div>
+      ${ch.topics.map(t => lesson(t)).join('')}
+      ${ch.intro?.includes('<svg') ? `<details class="aside-lesson">
+        <summary>图解补充 · ${esc(ch.title)}</summary>${ch.intro}</details>` : ''}
+      <section class="check-work">
+        <div class="lesson-no">章末自测 · ${esc(g.focus)}</div>
+        <h2>先独立做一遍</h2><p>${esc(g.task)}</p>
+        <details><summary>卡住了，看一步提示</summary><p>${esc(g.hint)}</p></details>
+        <details><summary>核对解题过程</summary><p>${esc(g.solution)}</p></details>
+        <div class="lesson-links">
+          <a href="#quiz" data-chapter-quiz="${ch.id}">练本章题目 →</a>
+          <a href="#e-${exam.id}">${esc(exam.source.slice(0,9))} 真题 · ${esc(g.focus)} →</a>
+        </div>
+        ${g.evidence ? `<small>${esc(g.evidence)}</small>` : ''}
+      </section>
+    </div>`;
+  }
+
+  main.addEventListener('click', e => {
+    const link = e.target.closest('[data-chapter-quiz]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (state.quiz && !state.quiz.finishedAt &&
+        !window.confirm('还有一轮未完成，退出并切换到本章练习？')) {
+      e.preventDefault();
+      return;
+    }
+    state.quiz = null;
+    practice.chooseChapter(link.dataset.chapterQuiz);
+  });
+
+
+
   function renderTopics() {
     const cards = CHAPTERS.map((ch) => `
       <a class="chapter-card" href="#c-${ch.id}">
         <div class="cc-top"><span class="cc-no">${esc(ch.no)}</span><h3>${esc(ch.title)}</h3></div>
-        <p>${esc(ch.summary)}</p>
+        <p>${esc(guide.chapters[ch.id].lead)}</p>
         <ol class="cc-list">
           ${ch.topics.slice(0, 3).map((t) => `<li>${esc(t.no)} ${esc(t.title)}</li>`).join('')}
           ${ch.topics.length > 3 ? `<li class="more">… 还有 ${ch.topics.length - 3} 个考点</li>` : ''}
@@ -211,7 +264,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">NOTES · ${CHAPTERS.length} 章 ${totalTopics} 节</div>
         <h1>考点笔记</h1>
-        <p>每章按节拆分，点进任意一节就能看到完整讲解、对照表和常见错误。左侧目录可以随时跳转。</p>
+        <p>主线直接读，熟悉的补充内容可跳过。每章最后先独立做一道题，再对照真题。</p><p>按课程顺序组织。近三个完整学年中仅收录 2023–24 和 2025–26 两个学年，反复出现的相邻方法放在一起练。</p>
       </div>
       <div class="chapter-board">${cards}</div>`;
   }
@@ -224,26 +277,14 @@
     const prevCh = CHAPTERS[idx - 1];
     const nextCh = CHAPTERS[idx + 1];
 
-    const rows = ch.topics.map((t) => {
-      const desc = clip(plain(t.html), 86);
-      return `
-        <a class="topic-row" href="#t-${t.id}">
-          <span class="tr-no">${esc(t.no)}</span>
-          <span class="tr-main"><b>${esc(t.title)}</b><em>${esc(desc)}</em></span>
-          <span class="tr-tags">${(t.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</span>
-          <span class="tr-go" aria-hidden="true">→</span>
-        </a>`;
-    }).join('');
-
     main.innerHTML = `
       ${crumb([{ label: '考点笔记', href: '#topics' }, { label: `第 ${ch.no} 章 ${ch.title}` }])}
       <div class="chapter-head">
-        <div class="ch-kicker">第 ${esc(ch.no)} 章 · ${ch.topics.length} 个考点${ch.exam ? ` · ${esc(ch.exam)}` : ''}</div>
+        <div class="ch-kicker">第 ${esc(ch.no)} 章 · ${ch.topics.length} 个考点</div>
         <h1>${esc(ch.title)}</h1>
-        <p>${esc(ch.summary)}</p>
+        <p>${esc(guide.chapters[ch.id].lead)}</p>
       </div>
-      ${ch.intro ? `<div class="note">${ch.intro}</div>` : ''}
-      <div class="topic-index">${rows}</div>
+      ${reading(ch)}
       <div class="pager">
         ${prevCh ? `<a class="pg prev" href="#c-${prevCh.id}"><span>上一章</span><b>${esc(prevCh.no)} ${esc(prevCh.title)}</b></a>` : '<span class="pg is-empty"></span>'}
         ${nextCh ? `<a class="pg next" href="#c-${nextCh.id}"><span>下一章</span><b>${esc(nextCh.no)} ${esc(nextCh.title)}</b></a>` : '<span class="pg is-empty"></span>'}
@@ -253,7 +294,7 @@
   }
 
   /* ---------------- 考点：单节 ---------------- */
-  function renderTopic(topicId) {
+  function renderTopic(topicId, notesOnly = false) {
     const found = findTopic(topicId);
     if (!found) { renderTopics(); return; }
     const { ch, t } = found;
@@ -273,7 +314,7 @@
           <h1 style="font-size:1.24rem;margin:0">${esc(t.title)}</h1>
           <div class="topics-tags">${(t.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>
         </div>
-        <div class="topic-body">${t.html}</div>
+        <div class="topic-body">${notesOnly ? `<a class="read-more" href="#t-${t.id}">← 回看引导例题</a>` : lesson(t, true)}${t.html}</div>
       </article>
       ${pager(
         prev ? { href: `#t-${prev.t.id}`, label: `${prev.t.no} ${prev.t.title}` } : null,
@@ -308,7 +349,7 @@
     if (e.alsoIn) notes.push(`<span class="ex-flag also">同题另见 ${esc(e.alsoIn)}</span>`);
 
     return `
-      <article class="example">
+      <article class="example" data-example="${esc(e.id)}">
         <div class="example-head">
           <span class="ex-no">${esc(e.no)}</span>
           <h3>${esc(e.title)}</h3>
@@ -485,7 +526,7 @@
       const list = TRAPS.filter((t) => t.chapter === ch.id);
       if (!list.length) return '';
       const rows = list.map((t) => `
-        <article class="trap">
+        <article class="trap" data-trap="${esc(t.id)}">
           <div class="trap-head">
             <span class="trap-no">${esc(t.no)}</span>
             <h3>${esc(t.title)}</h3>
@@ -550,29 +591,23 @@
     return a;
   }
 
-  function drawQuiz() {
-    const pool = quizPool();
-    const picked = [];
-    Object.keys(QUIZ_QUOTA).forEach((kind) => {
-      const group = shuffled(pool.filter((q) => q.kind === kind));
-      picked.push(...group.slice(0, QUIZ_QUOTA[kind]));
-    });
-    if (picked.length < QUIZ_SIZE) {
-      const rest = shuffled(pool.filter((q) => !picked.includes(q)));
-      picked.push(...rest.slice(0, QUIZ_SIZE - picked.length));
-    }
-    return shuffled(picked).slice(0, QUIZ_SIZE);
-  }
+  const practice = createPractice({
+    key: 'la-review-wrong-v1', chapters: CHAPTERS, kinds: QUIZ_LABEL, shuffle: shuffled, quota: QUIZ_QUOTA
+  });
 
-  function startQuiz() {
-    const items = drawQuiz();
-    if (!items.length) return;
+  function startQuiz(retry) {
+    const items = Array.isArray(retry) ? retry : practice.draw(quizPool());
+    if (!items.length) { state.quiz = null; renderQuizHome(); return; }
     state.quiz = { items, idx: 0, marks: {}, startedAt: Date.now(), finishedAt: 0 };
     renderQuiz();
+    window.scrollTo(0, 0);
   }
 
   function loadHistory() {
-    try { return JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]'); } catch (e) { return []; }
+    try {
+      const list = JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]');
+      return Array.isArray(list) ? list.filter(h => h && Number.isFinite(h.score) && h.total > 0) : [];
+    } catch (e) { return []; }
   }
   function pushHistory(rec) {
     const list = loadHistory();
@@ -603,17 +638,12 @@
       <div class="chapter-head">
         <div class="ch-kicker">QUIZ · ${pool.length} 道题库</div>
         <h1>随堂测验</h1>
-        <p>每轮从题库里随机抽 ${QUIZ_SIZE} 道：${QUIZ_LABEL.mcq} ${counts.mcq} 道、${QUIZ_LABEL.tf} ${counts.tf} 道、${QUIZ_LABEL.fill} ${counts.fill} 道。做完立刻判分，错题会给解析。</p>
+        <p>每章 10 题。全库共选择题 ${counts.mcq} 道、判断题 ${counts.tf} 道、填空题 ${counts.fill} 道。可按章练，也可混合抽题。</p>
       </div>
-      <div class="quiz-bar">
-        <span class="label">题量</span>
-        <span class="chip" aria-pressed="true">${QUIZ_SIZE} 题 / 轮</span>
-        <span class="label">题型</span>
-        <span class="chip">选择</span><span class="chip">判断</span><span class="chip">填空</span>
-        <button class="button" type="button" id="quiz-start" style="margin-left:auto">开始测试</button>
-      </div>
+      <div id="practice-controls"><button type="button" id="quiz-start">开始练习</button></div>
       <div class="note"><b>判分规则</b>选择题、判断题按选项判；填空题忽略空格与大小写，只比对关键结果，例如 <code>-2</code>、<code>3</code>、<code>线性相关</code>。填空请只填最终结果。</div>
       ${hist.length ? `<div class="history"><b>最近成绩</b><ul>${hist.map((h) => `<li>${fmtDate(h.at)} · ${h.score}/${h.total} · 用时 ${fmtClock(h.ms)}</li>`).join('')}</ul></div>` : ''}`;
+    practice.mount(pool);
     document.getElementById('quiz-start').addEventListener('click', startQuiz);
   }
 
@@ -621,7 +651,7 @@
     const s = state.quiz;
     const q = s.items[s.idx];
     const answered = s.marks[s.idx];
-    const pct = Math.round((s.idx / s.items.length) * 100);
+    const pct = Math.round(((s.idx + (answered ? 1 : 0)) / s.items.length) * 100);
     const right = Object.values(s.marks).filter((m) => m.ok).length;
 
     let body = '';
@@ -657,7 +687,7 @@
     main.innerHTML = `
       <div class="quiz-bar">
         <span class="label">第 ${s.idx + 1} / ${s.items.length} 题</span>
-        <span class="chip" aria-pressed="true">${QUIZ_LABEL[q.kind]}</span>
+        <span class="chip" aria-pressed="true">第 ${q.chapter.slice(2)} 章 · ${QUIZ_LABEL[q.kind]}</span>
         <span class="quiz-score">已答对 <b>${right}</b></span>
         <span class="quiz-score" style="margin-left:0">⏱ <span id="q-timer">${fmtClock(Date.now() - s.startedAt)}</span></span>
         <button class="quiz-reset" type="button" id="quiz-quit">退出</button>
@@ -682,7 +712,7 @@
         answerQuiz(v);
       };
       submit.addEventListener('click', go);
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); go(); } });
       if (!answered) inp.focus();
     }
     main.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => answerQuiz(Number(b.dataset.opt))));
@@ -693,7 +723,9 @@
   }
 
   function normText(s) {
-    return String(s).replace(/\s+/g, '').replace(/[，。；、,.;:：]/g, '').toLowerCase();
+    const text = String(s).normalize('NFKC').replace(/−/g, '-').trim().replace(/。$/, '');
+    if (/^[+-]?\d+(?:\.0+)?$/.test(text)) return String(Number(text));
+    return text.replace(/\s+/g, '').toLowerCase();
   }
 
   function judgeQuiz(q, value) {
@@ -709,12 +741,14 @@
     if (!s || s.marks[s.idx]) return;
     const q = s.items[s.idx];
     s.marks[s.idx] = { value, ok: judgeQuiz(q, value) };
+    practice.mark(q, s.marks[s.idx].ok);
     renderQuiz();
     typeset(main);
   }
 
   function nextQuiz() {
     const s = state.quiz;
+    if (!s || s.finishedAt || !s.marks[s.idx]) return;
     s.idx += 1;
     if (s.idx >= s.items.length) {
       s.finishedAt = Date.now();
@@ -732,7 +766,7 @@
     const total = s.items.length;
     const pct = Math.round((right / total) * 100);
     const wrong = s.items.map((q, i) => ({ q, m: s.marks[i] })).filter((x) => x.m && !x.m.ok);
-    const verdict = pct >= 90 ? '基本可以上考场了，剩下的是熟练度。' : pct >= 75 ? '框架没问题，把错题对应的考点再读一遍。' : pct >= 60 ? '基础不牢，建议回第 4、5 章重做一遍。' : '先别刷题，按复习路线把笔记过一遍再来。';
+    const verdict = wrong.length ? `本轮有 ${wrong.length} 道错题，可以直接重做，也可以回到对应章节。` : '本轮全部答对。';
 
     main.innerHTML = `
       <div class="quiz-result">
@@ -748,14 +782,16 @@
         </div>
         ${wrong.length ? `<div class="section-head"><h2>错题回顾</h2></div>${wrong.map(({ q, m }) => `
           <div class="trap" style="border-left-color:var(--danger-border)">
-            <div class="trap-head"><h3>${q.q}</h3></div>
+            <div class="trap-head"><h3>${q.q}</h3><a href="#c-${q.chapter}">第 ${q.chapter.slice(2)} 章</a></div>
             <div class="trap-body"><p>你的答案：<b>${esc(q.kind === 'mcq' ? 'ABCD'[m.value] : q.kind === 'tf' ? (m.value ? '正确' : '错误') : m.value)}</b>　正确答案：<b>${esc(q.answerText || (q.kind === 'mcq' ? 'ABCD'[q.answer] : q.kind === 'tf' ? (q.answer ? '正确' : '错误') : q.answer))}</b></p>${q.explain ? `<p>${q.explain}</p>` : ''}</div>
           </div>`).join('')}` : '<div class="tip"><b>全对</b>这一轮没有错题，可以直接换一轮再测。</div>'}
         <div class="q-foot" style="margin-top:18px">
           <button class="button" type="button" id="quiz-again">再测一轮</button>
-          <a class="button quiet" href="#traps">去查易错点</a>
+          <button type="button" class="button quiet" id="quiz-home">返回测验首页</button>
         </div>
       </div>`;
+    practice.review(wrong.map(x => x.q), startQuiz);
+    document.getElementById('quiz-home').onclick = () => { state.quiz = null; renderQuizHome(); window.scrollTo(0, 0); };
     document.getElementById('quiz-again').addEventListener('click', startQuiz);
   }
 
@@ -767,19 +803,20 @@
         idx.push({
           kind: '考点', href: `#t-${t.id}`,
           title: `${t.no} ${t.title}`,
-          text: plain(t.html)
+          text: plain(t.html) + ' ' + guide.lessons[t.id].title + ' ' + guide.lessons[t.id].steps.map(s => s.code || s).join(' ')
         });
       });
     });
+    LCODES.forEach(c => idx.push({ kind: '编号', href: '#l-' + c.code, title: c.code + ' ' + c.name, text: c.name }));
     EXAMPLES.forEach((e) => {
       idx.push({
-        kind: '例题', href: `#x-${e.chapter}`,
+        kind: '例题', href: `#e-${e.id}`,
         title: `${e.no} ${e.title}`,
         text: plain(e.question + ' ' + (e.answer || '') + ' ' + (e.explain || ''))
       });
     });
     TRAPS.forEach((t) => {
-      idx.push({ kind: '易错', href: `#traps`, title: t.title, text: plain(t.html) });
+      idx.push({ kind: '易错', href: `#trap-${t.id}`, title: t.title, text: plain(t.html) });
     });
     QUIZ.forEach((q) => {
       idx.push({ kind: '题库', href: `#quiz`, title: plain(q.q), text: plain(q.q + ' ' + (q.explain || '')) });
@@ -829,19 +866,37 @@
   }
 
   function route() {
-    const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const hash = location.hash.slice(1);
+    let target;
     window.scrollTo({ top: 0 });
     if (hash === 'topics') { state.view = 'topics'; setTab('topics'); renderTopics(); }
     else if (/^c-(ch\d+)$/.test(hash)) { state.view = 'topics'; setTab('topics'); renderChapter(RegExp.$1); }
-    else if (/^t-/.test(hash)) { state.view = 'topics'; setTab('topics'); renderTopic(hash.slice(2)); }
+    else if (/^t-/.test(hash)) { state.view = 'topics'; setTab('topics'); renderTopic(hash.slice(2).split('/')[0], hash.endsWith('/notes')); }
     else if (hash === 'examples') { state.view = 'examples'; setTab('examples'); renderExamples(); }
     else if (/^x-(ch\d+)$/.test(hash)) { state.view = 'examples'; setTab('examples'); renderChapterExamples(RegExp.$1); }
+    else if (hash.startsWith('e-')) {
+      const example = EXAMPLES.find(e => e.id === hash.slice(2));
+      state.view = 'examples'; setTab('examples');
+      if (example) {
+        renderChapterExamples(example.chapter);
+        target = Array.from(main.querySelectorAll('[data-example]')).find(el => el.dataset.example === example.id);
+      } else renderExamples();
+    }
+    else if (hash.startsWith('trap-')) {
+      state.view = 'traps'; setTab('traps'); renderTraps();
+      target = Array.from(main.querySelectorAll('[data-trap]')).find(el => el.dataset.trap === hash.slice(5));
+    }
     else if (hash === 'traps') { state.view = 'traps'; setTab('traps'); renderTraps(); }
     else if (hash === 'l-index') { state.view = 'lcodes'; setTab('lcodes'); renderLIndex(); }
     else if (/^l-L\d+$/.test(hash)) { state.view = 'lcodes'; setTab('lcodes'); renderLCode(hash.slice(2)); }
     else if (hash === 'quiz' || /^q-/.test(hash)) { state.view = 'quiz'; setTab('quiz'); renderQuiz(); }
     else { state.view = 'home'; setTab('home'); renderHome(); }
     typeset(main);
+    if (target) {
+      target.style.scrollMarginTop = (document.querySelector('.topbar').offsetHeight + 14) + 'px';
+      target.scrollIntoView();
+      target.style.outline = '2px solid var(--primary)';
+    }
     sidebar.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }
@@ -876,15 +931,22 @@
 
   document.querySelector('.search-open').addEventListener('click', openSearch);
   document.getElementById('search-close').addEventListener('click', () => searchDialog.close());
+  searchResults.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    searchDialog.close();
+    if (link.hash === location.hash) route();
+  });
   searchInput.addEventListener('input', () => runSearch(searchInput.value));
   searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const first = searchResults.querySelector('a');
-      if (first) { searchDialog.close(); location.hash = first.getAttribute('href'); }
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      searchResults.querySelector('a')?.click();
     }
   });
 
   document.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
     const tag = (e.target.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
     if (e.key === '/' && !typing) {
@@ -897,6 +959,7 @@
       const answered = !!s.marks[s.idx];
       const q = s.items[s.idx];
       if (e.key === 'Enter') {
+        if (e.target.closest('button, a')) return;
         e.preventDefault();
         if (typing) {
           const inp = document.getElementById('q-fill');

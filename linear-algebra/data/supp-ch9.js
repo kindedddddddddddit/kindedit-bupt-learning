@@ -18,7 +18,7 @@ window.LA_EXAMPLES = (window.LA_EXAMPLES || []).concat([
     source: "2012–2013 学年第一学期期末 A 卷八",
     title: "度量矩阵（Gram矩阵）与线性无关",
     question: "<p>设$\\mathbb{R}^n$中的向量组$\\alpha_1,\\alpha_2,\\dots ,\\alpha_m$线性无关，求证：</p><div class=\"formula\">$$\n\\begin{vmatrix} (\\alpha_1,\\alpha_1) &amp; (\\alpha_1,\\alpha_2) &amp; \\cdots &amp; (\\alpha_1,\\alpha_m) \\\\ (\\alpha_2,\\alpha_1) &amp; (\\alpha_2,\\alpha_2) &amp; \\cdots &amp; (\\alpha_2,\\alpha_m) \\\\ \\vdots &amp; \\vdots &amp; \\ddots &amp; \\vdots \\\\ (\\alpha_m,\\alpha_1) &amp; (\\alpha_m,\\alpha_2) &amp; \\cdots &amp; (\\alpha_m,\\alpha_m) \\end{vmatrix}\\neq 0\n$$</div><p>其中$(\\alpha_i,\\alpha_j)$表示$\\alpha_i$与$\\alpha_j$的内积．</p>",
-    answer: "",
+    answer: "<p>令 $C=(\\alpha_1,\\dots,\\alpha_m)$。所求为 $\\det(C^TC)$，因 $C$ 满列秩，$C^TC$ 正定，行列式严格大于零。</p>",
     explain: "<p>解记$C=(\\alpha_1,\\dots ,\\alpha_m)$，题中矩阵为Gram矩阵$G=C^TC$．它实对称．对任意$t=(t_1,\\dots ,t_m)^T\\neq 0$，原向量组无关保证$Ct=\\sum t_i\\alpha_i\\neq 0$，因此<br>$m 2$<br>$t^TGt=(Ct)^T(Ct)=\\|\\sum_{i=1}t_i\\alpha_i\\| &gt;0.$<br>故$G$正定，其所有特征值都为正，行列式为它们的乘积，严格大于零．因此题中行列式$detG&gt;0$，特别地不为零．<br>证毕<br>另解（正交化）对原向量组作施密特正交化，每步只从一列减去前面各列的线性组合．记所得非零正交列向量组成的矩阵为$B = CT$，其中$T$是对角线全为$1$的三角矩阵．于是$\\det (C^TC) = \\det (B^TB) =$<br>$\\prod_{i=1}^m\\|B_i\\|^2&gt;0$．</p>",
     lmain: {"code": "L60", "name": "度量矩阵（Gram矩阵）与线性无关"},
     lsub: [{"code": "L42", "name": "正交向量组与施密特正交化"}, {"code": "L52", "name": "正定矩阵的性质与证明"}],

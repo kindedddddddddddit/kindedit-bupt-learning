@@ -512,7 +512,7 @@ window.LA_EXAMPLES = (window.LA_EXAMPLES || []).concat([
     source: "2023–2024 学年第一学期期末 B 卷七",
     title: "正定矩阵的性质与证明",
     question: "<p>设$A$为$m$阶正定矩阵，$C$为$m\\times n$实矩阵，$r(C)=n$．证明：$C^TAC$为正定矩阵．</p>",
-    answer: "",
+    answer: "<p>满列秩保证 $x\\ne0$ 时 $Cx\\ne0$，于是 $x^TC^TACx=(Cx)^TA(Cx)&gt;0$，且 $C^TAC$ 对称。</p>",
     explain: "<p>解先证$C^TAC$实对称，因为其转置等于$C^TA^TC=C^TAC$．再证正定性．任取非零$x\\in \\mathbb{R}^n$．由$r(C)=n$，$C$<br>满列秩，故$Cx\\neq 0$．利用$A$的正定性，<br>$x^TC^TACx=(Cx)^TA(Cx)&gt;0.$<br>这对所有非零$x$成立，所以$C^TAC$正定．反之，若$r(C) &lt; n$，则存在$x \\neq 0$使$Cx = 0$，此时<br>$x^TC^TACx=0$，$C^TAC$不正定，可见满列秩条件不能去掉．<br>证毕</p>",
     lmain: {"code": "L52", "name": "正定矩阵的性质与证明"},
     prereq: ["6.4", "6.5"],

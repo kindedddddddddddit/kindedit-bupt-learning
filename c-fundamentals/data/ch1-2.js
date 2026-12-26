@@ -138,7 +138,7 @@ C / C++    d = a * b;</code></pre>
     <tr><td>栈区</td><td>函数的局部变量、形参、返回地址</td><td>随函数调用产生和消失</td></tr>
   </tbody>
 </table>
-<p>这四区是后面理解“全局变量未初始化为什么是 0、局部变量为什么是随机值”“为什么要 delete”“函数调用靠什么返回”的基础。</p>`
+<p>这四区是后面理解“全局变量未初始化为什么是 0、普通局部整数为什么要先初始化”“为什么要 delete”“函数调用靠什么返回”的基础。</p>`
       },
       {
         id: '1-5',
@@ -237,7 +237,7 @@ int 学生数;     // 取决于编译器，教学环境一般不建议</code></p
 float b = 1.0f;
 char  c;
 cout &lt;&lt; sizeof(a) &lt;&lt; " " &lt;&lt; sizeof(b) &lt;&lt; " " &lt;&lt; sizeof(c);   // 4 4 1
-cout &lt;&lt; sizeof("Hello");        // 6：5 个字符 + 结尾 '\0'
+cout &lt;&lt; sizeof("Hello");        // 6：5 个字符 + 结尾 '\\0'
 cout &lt;&lt; sizeof(int);            // 4：类型名也能算
 cout &lt;&lt; sizeof(a + b);          // 8：a 先提升为 float？见 2.5 类型转换</code></pre>
 <p>字符型存的是 <strong>ASCII 码</strong>：<code>'A'</code> 是 65，<code>'a'</code> 是 97，<code>'0'</code> 是 48。因此 <code>'a' - 'A' == 32</code>，大小写转换就是加减 32。</p>
@@ -269,7 +269,7 @@ cout &lt;&lt; sizeof(a + b);          // 8：a 先提升为 float？见 2.5 类�
 3.14        // double（默认）
 3.14f       // float
 'A'         // 字符常量
-"Hello"     // 字符串常量，末尾隐含 '\0'
+"Hello"     // 字符串常量，末尾隐含 '\\0'
 true        // 布尔常量</code></pre>
 <div class="warn"><b>陷阱</b><code>052</code> 不是五十二，是八进制的 42；<code>0x2A</code> 也是 42。数字前多写一个 0 是最常见的“输出不对”的原因之一。</div>
 <h4>符号常量：const 优于 #define</h4>
@@ -285,7 +285,7 @@ M = 20;             // 错：不能给常量赋值</code></pre>
   <li><strong>初始化</strong>：定义的同时给初值，如 <code>int a = 5;</code>、<code>int a(5);</code>、<code>int a{5};</code>。</li>
   <li><strong>赋值</strong>：定义之后再用 <code>=</code> 改值，如 <code>a = 5;</code>。</li>
 </ul>
-<div class="note"><b>未初始化的后果</b>局部变量不初始化就是<strong>随机值</strong>（栈上残留数据），全局变量和 static 变量不初始化则自动为 <strong>0</strong>。这条规则在第 5 章讲存储类型时会再出现一次。</div>
+<div class="note"><b>未初始化的后果</b>普通局部 int 未初始化时值不确定，在 C++17 中直接读取它是<strong>未定义行为</strong>，全局变量和 static 变量不初始化则自动为 <strong>0</strong>。这条规则在第 5 章讲存储类型时会再出现一次。</div>
 <pre class="code" data-lang="cpp"><code>int a, b, c;            // 都未初始化
 a = b = c = 0;          // 连续赋值，从右往左
 int x = 1, y = 2;       // 一行定义多个变量</code></pre>`
@@ -436,7 +436,7 @@ scanf("%s", str);                  // str 转换成指向首字符的指针</cod
 <pre class="code" data-lang="cpp"><code>int num; char c;
 scanf("%d", &amp;num);      // 用户输入 123abc 回车
 c = getchar();           // 读到 'a'，因为 'a' 还留在缓冲区里
-// 若输入 123 回车，getchar 读到的是回车符 '\n'</code></pre>
+// 若输入 123 回车，getchar 读到的是回车符 '\\n'</code></pre>
 <p><code>cin &gt;&gt;</code> 以空白（空格、制表符、换行）为分隔，读字符串时遇到空格就停；要读整行用 <code>cin.getline(buffer, n)</code> 或 <code>getline(cin, s)</code>。</p>
 <div class="warn"><b>混用 cin 和 getline</b><code>cin &gt;&gt; n;</code> 之后缓冲区里还留着换行符，紧接着的 <code>getline</code> 会读到一个空行。解决办法是先 <code>cin.ignore()</code> 吃掉这个换行。</div>`
       },
@@ -479,7 +479,7 @@ cout &lt;&lt; scientific &lt;&lt; setprecision(5) &lt;&lt; x &lt;&lt; endl;   //
 cout &lt;&lt; fixed &lt;&lt; setw(12) &lt;&lt; setfill('*') &lt;&lt; 12.1 &lt;&lt; endl;</code></pre>
 <div class="warn"><b>两个最常错</b>① 以为 <code>setw</code> 会一直有效——它只影响紧接的一次输出；② <code>setprecision(5)</code> 在默认格式下是<strong>有效数字</strong>位数，加了 <code>fixed</code> 才是<strong>小数位数</strong>。</div>
 <h4>printf 里的宽度与对齐</h4>
-<pre class="code" data-lang="cpp"><code>printf("%7c%c%c\n", 'o', 'o', 'o');   // 第 1 个字符占 7 列，其余紧跟
+<pre class="code" data-lang="cpp"><code>printf("%7c%c%c\\n", 'o', 'o', 'o');   // 第 1 个字符占 7 列，其余紧跟
 printf("%-7d|", 42);                  // 左对齐
 printf("%07d", 42);                   // 0000042，补 0
 printf("%.3f", 3.14159);              // 3.142</code></pre>`
@@ -544,13 +544,13 @@ using namespace std;
 
 int main() {
     // 写
-    ofstream ofile("D:\\data.txt");     // 定义并关联
+    ofstream ofile("D:\\\\data.txt");     // 定义并关联
     int i = 10, j = 20;
     ofile &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;
     ofile.close();
 
     // 读
-    ifstream ifile("D:\\data.txt");
+    ifstream ifile("D:\\\\data.txt");
     int value1, value2, sum;
     ifile &gt;&gt; value1 &gt;&gt; value2;
     sum = value1 + value2;
@@ -559,7 +559,7 @@ int main() {
     ifile.close();
     return 0;
 }</code></pre>
-<div class="warn"><b>路径里的反斜杠要写两个</b><code>"D:\data.txt"</code> 中 <code>\\d</code> 是未定义转义，必须写 <code>"D:\\data.txt"</code>，或者直接用正斜杠 <code>"D:/data.txt"</code>。</div>
+<div class="warn"><b>路径里的反斜杠要写两个</b><code>"D:\\data.txt"</code> 中 <code>\\d</code> 是未定义转义，必须写 <code>"D:\\\\data.txt"</code>，或者直接用正斜杠 <code>"D:/data.txt"</code>。</div>
 <h4>循环读到文件末尾</h4>
 <pre class="code" data-lang="cpp"><code>int score;
 while (ifile &gt;&gt; score) {      // 读到失败（EOF）自动结束

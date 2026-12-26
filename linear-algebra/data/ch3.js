@@ -31,7 +31,7 @@ window.LA_CHAPTERS = (window.LA_CHAPTERS || []).concat([
 </svg>
 <figcaption>左：<span class="m">a·b = |a||b|cos θ</span>，本质是「<span class="m">a</span> 在 <span class="m">b</span> 上的投影乘以 <span class="m">|b|</span>」。垂直时投影为 0，所以 <span class="m">a·b = 0 ⟺ a ⊥ b</span>。右：<span class="m">|a×b|</span> 是以 <span class="m">a, b</span> 为邻边的平行四边形面积，方向由右手法则确定，所以 <span class="m">a×b</span> 同时垂直于 <span class="m">a</span> 和 <span class="m">b</span>——这正是<b>求平面法向量</b>的标准手段。</figcaption>
 </figure>
-<p class="hook-a"><span class="hook-tag">记住这一句</span><b>点 + 方向（法向）确定一切。</b>平面要一个点加一个法向量，直线要一个点加一个方向向量。所以：求平面 → 先找法向量（常靠叉积）；求直线 → 先找方向向量；判垂直 → 点积为 0；判平行 → 叉积为 0。混合积 <span class="m">(a×b)·c</span> 则是平行六面体体积，为 0 就说明三向量共面。</p>
+<p class="hook-a"><span class="hook-tag">记住这一句</span><b>点 + 方向（法向）确定一切。</b>平面要一个点加一个法向量，直线要一个点加一个方向向量。所以：求平面 → 先找法向量（常靠叉积）；求直线 → 先找方向向量；判垂直 → 点积为 0；判平行 → 叉积为 0。混合积 <span class="m">(a×b)·c</span> 的绝对值是平行六面体体积，为 0 就说明三向量共面。</p>
 </div>`,
     topics: [
       {
