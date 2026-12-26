@@ -395,19 +395,58 @@
   /* ---------------- 考点：总览 ---------------- */
   const guide = window.COURSE_GUIDE;
 
+  const traces = window.CPP_TRACES;
+  const bookNumbers = window.CPP_BOOK_NUMBERS;
+  const byId = new Map(EXAMPLES.map(e => [e.id, e]));
+  const bookLabel = e => bookNumbers[e.id]
+    ? `第${e.chapter.slice(2)}章第${bookNumbers[e.id]}题` : '';
+
+  function traceLinks(e) {
+    return Object.entries(traces).filter(([, demo]) => demo.refs.includes(e.id))
+      .map(([id, demo]) => `<a class="trace-link" href="#trace-${id}">看同类推演 · ${esc(demo.title)}</a>`).join('');
+  }
+
+  function trace(id) {
+    const demo = traces[id];
+    if (!demo) return '';
+    const refs = demo.refs.map(key => byId.get(key));
+    return `<section class="trace" id="trace-${id}" aria-labelledby="trace-title-${id}">
+      <div class="lesson-no">场景推演 · C++17</div>
+      <h3 id="trace-title-${id}">${esc(demo.title)}</h3>
+      <p>${esc(demo.context)}</p>
+      <p>${esc(demo.rule)}</p>
+      <pre class="code" data-lang="cpp"><code>${esc(demo.code)}</code></pre>
+      <table aria-label="程序执行过程">
+        <thead><tr><th scope="col">执行到</th><th scope="col">这一刻</th><th scope="col">为什么</th></tr></thead>
+        <tbody>${demo.rows.map(([step, value, why]) => `<tr>
+          <th scope="row">${esc(step)}</th><td>${esc(value)}</td><td>${esc(why)}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div class="trace-result">运行输出 <samp>${esc(demo.output)}</samp></div>
+      <p>${esc(demo.conclusion)}</p>
+      <div class="trace-change">
+        <strong>改一处，自己推</strong>
+        <p>${esc(demo.task)}</p>
+        <details><summary>核对这一步</summary><p>${esc(demo.answer)}</p></details>
+      </div>
+      <div class="trace-refs">同类练习 ${refs.map(e =>
+        `<a href="#e-${e.id}" title="${esc(e.title)}">${esc(e.no)} · ${bookLabel(e)}</a>`).join('')}</div>
+    </section>`;
+  }
+
   function lesson(t, standalone = false) {
     const g = guide.lessons[t.id];
     const body = g.steps.map(step => typeof step === 'string'
       ? `<p>${esc(step)}</p>`
       : `<pre class="code" data-lang="cpp"><code>${esc(step.code)}</code></pre>`).join('');
     const heading = `<h2>${esc(g.title)}</h2>`;
-    if (standalone) return `<section class="walkthrough">${heading}${body}</section>`;
+    if (standalone) return `<section class="walkthrough">${heading}${body}</section>${trace(t.id)}`;
     const ref = `<a class="read-more" href="#t-${t.id}/notes">${esc(t.title)} · 完整笔记 →</a>`;
     if (!g.core) return `<details class="aside-lesson">
       <summary><span>${esc(t.no)}</span> ${esc(g.title)}</summary>${body}${ref}</details>`;
     return `<section class="walkthrough">
       <div class="lesson-no">${esc(t.no)}　${esc(t.title)}</div>${heading}${body}
-      <a class="read-more" href="#t-${t.id}/notes">查看完整笔记 →</a></section>`;
+      <a class="read-more" href="#t-${t.id}/notes">查看完整笔记 →</a></section>${trace(t.id)}`;
   }
 
   function reading(ch) {
@@ -415,6 +454,11 @@
     const exam = EXAMPLES.find(e => e.id === g.example);
     return `<div class="reading">
       <div class="lesson-intro"><h2>${esc(g.title)}</h2><p>${esc(g.start)}</p></div>
+      <nav class="trace-menu" aria-label="本章场景推演">
+        <strong>本章推演</strong>
+        ${ch.topics.filter(t => traces[t.id]).map(t =>
+          `<a href="#trace-${t.id}">${esc(traces[t.id].title)}</a>`).join('')}
+      </nav>
       ${ch.topics.map(t => lesson(t)).join('')}
       ${ch.intro?.includes('<svg') ? `<details class="aside-lesson">
         <summary>图解补充 · ${esc(ch.title)}</summary>${ch.intro}</details>` : ''}
@@ -566,7 +610,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">EXAMPLES · ${EXAMPLES.length} 道</div>
         <h1>例题库</h1>
-        <p>按章查阅课件例题和历年真题，或到 <a href="#practice">编程训练</a> 连着做推演、补全和编写。</p>
+        <p>按《C++ 期末题目整理》的章内序号搜索，如「第7章第2题」，也可以搜「例22」「真44」。想自己写代码，可到 <a href="#practice">编程训练</a> 连着做推演、补全和编写。</p>
       </div>
       <div class="chapter-board">${cards}</div>`;
   }
@@ -587,7 +631,7 @@
           <span class="ex-no">${esc(e.no)}</span>
           <h3>${esc(e.title)}</h3>
         </div>
-        ${e.source ? `<div class="ex-source">${esc(e.source)}</div>` : ''}
+        ${bookNumbers[e.id] ? `<div class="ex-source">题集 ${bookLabel(e)} · ${esc(e.source || '课件例题')}</div>` : ''}
         <div class="example-body">
           <div class="example-q">${e.question}</div>
           ${e.kind === 'practice' ? '' : `<details>
@@ -599,6 +643,7 @@
                 : `${e.answer}${e.explain ? `<div class="ans-row"><span class="ans-tag why">解析</span><div class="ans-text">${e.explain}</div></div>` : ''}`
             }</div>
           </details>`}
+          ${traceLinks(e)}
           ${reviewLinks(exampleTopics(e))}
         </div>
       </article>`).join('');
@@ -1360,17 +1405,22 @@
         meta: `第 ${ch.no} 章`, text: `${(t.tags || []).join(' ')} ${plain(t.html) + ' ' + guide.lessons[t.id].title + ' ' + guide.lessons[t.id].steps.map(s => s.code || s).join(' ')}`
       }));
     });
+    Object.entries(traces).forEach(([id, demo]) => items.push({
+      kind: '推演', title: demo.title, href: '#trace-' + id,
+      meta: `${id} · 场景推演`, text: [demo.context, demo.rule, demo.code, demo.task].join(' ')
+    }));
     EXAMPLES.forEach((e) => items.push({
       kind: { exam: '真题', practice: '训练' }[e.kind] || '例题', title: `${e.no} ${e.title}`,
       href: `#e-${e.id}`,
-      meta: e.source || '例题库', text: `${plain(e.question)} ${plain(e.answer)} ${plain(e.explain || '')}`
+      meta: [bookLabel(e), e.source].filter(Boolean).join(' · ') || '例题库',
+      no: e.no.replace(/\s+/g, ''), book: bookLabel(e), text: plain(e.question)
     }));
     QUIZ.forEach((q) => {
       const ch = CHAPTERS.find((c) => c.id === q.chapter);
       items.push({
         kind: '自测', title: plain(q.q).slice(0, 60), href: '#quiz',
         meta: ch ? `第 ${ch.no} 章` : '随堂测验',
-        text: `${plain(q.q)} ${plain(q.options.join(' '))} ${plain(q.explain)}`
+        text: `${plain(q.q)} ${plain(q.options.join(' '))}`
       });
     });
     ALGO.forEach((a) => items.push({
@@ -1408,14 +1458,19 @@
   function runSearch(raw) {
     const kw = raw.trim();
     if (!kw) {
-      searchResults.innerHTML = '<p class="search-empty">输入关键词，比如「指针」「构造函数」「悬空」。</p>';
+      searchResults.innerHTML = '<p class="search-empty">搜索考点、场景或题号，如「指针」「积分转账」「第7章第2题」「真44」。</p>';
       return;
     }
     const low = kw.toLowerCase();
+    const compact = kw.replace(/\s+/g, '');
+    const number = compact.match(/^第?([1-8])章第?(\d+)题?$/);
+    const exact = number ? `第${number[1]}章第${Number(number[2])}题` : compact;
     const hits = buildIndex()
+      .filter(it => number ? it.book === exact : !/^(真|例)\d+$/.test(exact) || it.no === exact)
       .map((it) => {
         let score = 0;
-        if (it.title.toLowerCase() === low) score += 30;
+        if (it.no === exact || it.book === exact) score += 50;
+        else if (it.title.toLowerCase() === low) score += 30;
         else if (it.title.toLowerCase().includes(low)) score += 14;
         if (it.meta.toLowerCase().includes(low)) score += 1;
         const body = it.text.toLowerCase();
@@ -1476,6 +1531,12 @@
 
     if (hash === 'topics') { state.view = 'topics'; renderTopics(); }
     else if (/^c-(ch\d+)$/.test(hash)) { state.view = 'topics'; renderChapter(RegExp.$1); }
+    else if (hash.startsWith('trace-') && Object.hasOwn(traces, hash.slice(6))) {
+      const { ch } = findTopic(hash.slice(6));
+      state.view = 'topics';
+      if (!main.querySelector(`.reading #${hash}`)) renderChapter(ch.id);
+      scrollTarget = hash;
+    }
     else if (/^t-/.test(hash)) { state.view = 'topics'; renderTopic(hash.slice(2).split('/')[0], hash.endsWith('/notes')); }
     else if (hash === 'practice') { state.view = 'examples'; renderPractice(); }
     else if (hash === 'examples') { state.view = 'examples'; renderExamples(); }
@@ -1501,7 +1562,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         const el = document.getElementById(scrollTarget);
         if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY - 76;
+        const top = el.getBoundingClientRect().top + window.scrollY - document.querySelector('.topbar').offsetHeight - 12;
         window.scrollTo({ top, behavior: 'auto' });
         el.classList.add('is-flash');
         setTimeout(() => el.classList.remove('is-flash'), 1400);
@@ -1513,7 +1574,7 @@
       }));
     }
 
-    if (state.view === 'topics' && !/^[ct]-/.test(hash)) {
+    if (state.view === 'topics' && !/^(?:c|t|trace)-/.test(hash)) {
       // 总览页不高亮具体章
       chapterNav.querySelectorAll('[data-chapter-link]').forEach((a) => a.removeAttribute('aria-current'));
       markTopic(null);

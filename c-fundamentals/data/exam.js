@@ -236,10 +236,10 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-51', no: '真 27', chapter: 'ch6', kind: 'exam',
-    source: "2022–2023 期末 · 二、单项选择题",
-    title: "下列程序的输出结果是（ ）",
+    source: "2022–2023 期末 · 二、单项选择题 · C++17 格式校订",
+    title: "通过数组指针读取二维数组",
     quiz: {"type": "mcq", "options": ["10, 30, 50", "10, 20, 30", "20, 40, 60", "10, 30, 60"], "answer": 1, "qtype": "程序阅读"},
-    question: "<p>下列程序的输出结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream.h&gt;\nvoid main()\n{int n[][3]={10,20,30,40,50,60};\nint(*p)[3];\np=n;\ncout&lt;&lt;p[0][0]&lt;&lt;\", \"&lt;&lt;*(p[0]+1)&lt;&lt;\", \"&lt;&lt;(*p)[2]&lt;&lt;endl;}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> 10, 30, 50</li><li><b>B.</b> 10, 20, 30</li><li><b>C.</b> 20, 40, 60</li><li><b>D.</b> 10, 30, 60</li></ol>",
+    question: "<p>下列程序的输出结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nint main() {\n    int n[][3] = {10,20,30,40,50,60};\n    int (*p)[3];\n    p = n;\n    std::cout &lt;&lt; p[0][0] &lt;&lt; \", \"\n              &lt;&lt; *(p[0]+1) &lt;&lt; \", \"\n              &lt;&lt; (*p)[2];\n}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> 10, 30, 50</li><li><b>B.</b> 10, 20, 30</li><li><b>C.</b> 20, 40, 60</li><li><b>D.</b> 10, 30, 60</li></ol>",
     answer: "<p>B．10, 20, 30</p>",
     explain: "<p>p 是指向「含 3 个 int 的数组」的指针，p[0] 就是第一行；p[0][0]=10，*(p[0]+1)=20，(*p)[2]=30。</p>"
   },
@@ -389,33 +389,33 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-68', no: '真 44', chapter: 'ch2', kind: 'exam',
-    source: "2022–2023 期末 · 四、程序题",
+    source: "2022–2023 期末 · 四、程序题 · C++17 格式校订",
     title: "读下面这段程序，写出运行结果",
-    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nint _tmain()\n{\nint x=1,y=2,z=3;\nx+=y+=z;\ncout&lt;&lt;(x&lt;y?y:x)&lt;&lt;\", \";\ncout&lt;&lt;(x&lt;y?x++:y++)&lt;&lt;\", \";\ncout&lt;&lt;y&lt;&lt;endl;\nreturn 0;\n}</code></pre>",
+    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nint main()\n{\nint x=1,y=2,z=3;\nx+=y+=z;\ncout&lt;&lt;(x&lt;y?y:x)&lt;&lt;\", \";\ncout&lt;&lt;(x&lt;y?x++:y++)&lt;&lt;\", \";\ncout&lt;&lt;y&lt;&lt;endl;\nreturn 0;\n}</code></pre>",
     answer: "<p>6, 5, 6</p>",
     explain: "<p>x+=y+=z 先算 y=y+z=5，再算 x=x+5=6；6&lt;5 不成立，条件表达式取 x 得 6；第二个条件表达式同样取 y++ 的原值 5，y 变为 6。</p>"
   },
   {
     id: 'ex-69', no: '真 45', chapter: 'ch6', kind: 'exam',
-    source: "2022–2023 期末 · 四、程序题",
+    source: "2022–2023 期末 · 四、程序题 · C++17 格式校订",
     title: "读下面这段程序，写出运行结果",
-    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nvoid func( int b[ ] );\nvoid main()\n{\nint a[ ]={ 5,6,7,8 },i;\nfunc(a);\nfor( i=0; i&lt;4; i++ )\ncout&lt;&lt;a[i]&lt;&lt;\" \";\n}\nvoid func( int b[ ] )\n{\nint j;\nfor( j=0; j&lt;4; j++ )\nb[j] = 2*j;\n}</code></pre>",
+    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nvoid func( int b[ ] );\nint main()\n{\nint a[ ]={ 5,6,7,8 },i;\nfunc(a);\nfor( i=0; i&lt;4; i++ )\ncout&lt;&lt;a[i]&lt;&lt;\" \";\n}\nvoid func( int b[ ] )\n{\nint j;\nfor( j=0; j&lt;4; j++ )\nb[j] = 2*j;\n}</code></pre>",
     answer: "<p>0 2 4 6</p>",
     explain: "<p>数组名作实参等价于传首地址，func 里 b[j]=2*j 直接改写实参数组，输出 a[0]~a[3] 即 0 2 4 6。</p>"
   },
   {
     id: 'ex-70', no: '真 46', chapter: 'ch7', kind: 'exam',
-    source: "2022–2023 期末 · 四、程序题",
+    source: "2022–2023 期末 · 四、程序题 · C++17 格式校订",
     title: "读下面这段程序，写出运行结果",
-    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass CSample\n{\nint i;\npublic:\nCSample(void);\n~CSample(void);\nCSample(int val);\nvoid Print(void);\n};\nCSample::CSample(void)\n{\ncout&lt;&lt;\"Constructor1\"&lt;&lt;endl;\ni=0;\n}\nCSample::CSample(int val)\n{\ncout&lt;&lt;\"Constructor2\"&lt;&lt;endl;\ni=val;\n}\nvoid CSample::Print(void)\n{\ncout&lt;&lt;\"i=\"&lt;&lt;i&lt;&lt;endl;\n}\nCSample::~CSample(void)\n{\ncout&lt;&lt;\"Destructor\"&lt;&lt;endl;\n}\nint _tmain()\n{\n    CSample a,b(10);\na.Print();\nb.Print();\nreturn 0;\n}</code></pre>",
+    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass CSample\n{\nint i;\npublic:\nCSample(void);\n~CSample(void);\nCSample(int val);\nvoid Print(void);\n};\nCSample::CSample(void)\n{\ncout&lt;&lt;\"Constructor1\"&lt;&lt;endl;\ni=0;\n}\nCSample::CSample(int val)\n{\ncout&lt;&lt;\"Constructor2\"&lt;&lt;endl;\ni=val;\n}\nvoid CSample::Print(void)\n{\ncout&lt;&lt;\"i=\"&lt;&lt;i&lt;&lt;endl;\n}\nCSample::~CSample(void)\n{\ncout&lt;&lt;\"Destructor\"&lt;&lt;endl;\n}\nint main()\n{\n    CSample a,b(10);\na.Print();\nb.Print();\nreturn 0;\n}</code></pre>",
     answer: "<p>Constructor1<br>Constructor2<br>i=0<br>i=10<br>Destructor<br>Destructor</p>",
     explain: "<p>a 用无参构造输出 Constructor1，b(10) 用有参构造输出 Constructor2；先 Print 再逆序析构，两个对象各输出一次 Destructor。</p>"
   },
   {
     id: 'ex-71', no: '真 47', chapter: 'ch8', kind: 'exam',
-    source: "2022–2023 期末 · 四、程序题",
+    source: "2022–2023 期末 · 四、程序题 · C++17 格式校订",
     title: "读下面这段程序，写出运行结果",
-    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass CData\n{\nprotected:\nint nInteger;\npublic:\nCData( int Integer );\n~CData( void );\nvoid Print(void);\n};\nCData::CData( int Integer )\n: nInteger(Integer)\n{\ncout&lt;&lt;\"Constructing a data\"&lt;&lt;endl;\n}\nCData::~CData( void )\n{\ncout&lt;&lt;\"Destructing a data\"&lt;&lt;endl;\n}\nvoid CData::Print(void)\n{\ncout&lt;&lt;\"The data is \"&lt;&lt;nInteger&lt;&lt;endl;\n}\nclass CNumber :\npublic CData\n{\nprotected:\ndouble fNumber;\npublic:\nCNumber(int Integer, double Number);\n~CNumber(void);\nvoid Print(void);\n};\nCNumber::CNumber( int Integer, double Number )\n: CData( Integer ) , fNumber(Number)\n{\ncout&lt;&lt;\"Constructing a number\"&lt;&lt;endl;\n}\nCNumber::~CNumber( void )\n{\ncout&lt;&lt;\"Destructing a number\"&lt;&lt;endl;\n}\nvoid CNumber::Print(void)\n{\nCData::Print();\ncout&lt;&lt;\"The number is \"&lt;&lt;fNumber&lt;&lt;endl;\n}\nint _tmain()\n{\nCNumber Number(1,3.8);\nNumber.Print();\nreturn 0;\n}</code></pre>",
+    question: "<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass CData\n{\nprotected:\nint nInteger;\npublic:\nCData( int Integer );\n~CData( void );\nvoid Print(void);\n};\nCData::CData( int Integer )\n: nInteger(Integer)\n{\ncout&lt;&lt;\"Constructing a data\"&lt;&lt;endl;\n}\nCData::~CData( void )\n{\ncout&lt;&lt;\"Destructing a data\"&lt;&lt;endl;\n}\nvoid CData::Print(void)\n{\ncout&lt;&lt;\"The data is \"&lt;&lt;nInteger&lt;&lt;endl;\n}\nclass CNumber :\npublic CData\n{\nprotected:\ndouble fNumber;\npublic:\nCNumber(int Integer, double Number);\n~CNumber(void);\nvoid Print(void);\n};\nCNumber::CNumber( int Integer, double Number )\n: CData( Integer ) , fNumber(Number)\n{\ncout&lt;&lt;\"Constructing a number\"&lt;&lt;endl;\n}\nCNumber::~CNumber( void )\n{\ncout&lt;&lt;\"Destructing a number\"&lt;&lt;endl;\n}\nvoid CNumber::Print(void)\n{\nCData::Print();\ncout&lt;&lt;\"The number is \"&lt;&lt;fNumber&lt;&lt;endl;\n}\nint main()\n{\nCNumber Number(1,3.8);\nNumber.Print();\nreturn 0;\n}</code></pre>",
     answer: "<p>Constructing a data<br>Constructing a number<br>The data is 1<br>The number is 3.8<br>Destructing a number<br>Destructing a data</p>",
     explain: "<p>构造 CNumber 时先执行基类 CData 的构造函数（输出 data 行），再执行派生类构造体；Print 先调基类版本再输出派生部分；析构顺序相反。</p>"
   },
@@ -607,12 +607,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-93', no: '真 69', chapter: 'ch3', kind: 'exam',
-    source: "2021–2022 期末 · 二、选择题",
-    title: "下面程序运行结果是（ ）",
+    source: "2021–2022 期末 · 二、选择题 · C++17 格式校订",
+    title: "循环中哪些编号会被累加？",
     quiz: {"type": "mcq", "options": ["suma=30", "suma=32", "suma=35", "suma=38"], "answer": 3, "qtype": "选择"},
-    question: "<p>下面程序运行结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>int suma=0;\nfor (int i=0; i&lt;20; i++)\nif(i%5!=2)\n        continue;</code></pre>\n<p>else</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>        suma+=i;\ncout&lt;&lt;\"suma=\"&lt;&lt;suma&lt;&lt;endl;</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> suma=30</li><li><b>B.</b> suma=32</li><li><b>C.</b> suma=35</li><li><b>D.</b> suma=38</li></ol>",
+    question: "<p>下面程序运行结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nint main() {\n    int suma = 0;\n    for (int i = 0; i &lt; 20; i++) {\n        if (i % 5 != 2)\n            continue;\n        else\n            suma += i;\n    }\n    std::cout &lt;&lt; \"suma=\" &lt;&lt; suma;\n}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> suma=30</li><li><b>B.</b> suma=32</li><li><b>C.</b> suma=35</li><li><b>D.</b> suma=38</li></ol>",
     answer: "<p>D．suma=38</p>",
-    explain: "<p>i%5==2 时累加：i 取 2、7、12、17，和为 38；其余情况执行 continue 跳过累加。</p>"
+    explain: "<p>遇到 continue 就跳过本轮余下语句，仍会执行 i++。只有 i 除以 5 余 2 时才累加。第一次是 2，以后每隔 5 取一次，依次为 2、7、12、17。和从 0 变成 2、9、21、38，下一项 22 已超出范围。</p>"
   },
   {
     id: 'ex-94', no: '真 70', chapter: 'ch4', kind: 'exam',
@@ -688,12 +688,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-104', no: '真 78', chapter: 'ch7', kind: 'exam',
-    source: "2021–2022 期末 · 二、选择题",
-    title: "下列那个条件下不调用复制构造函数",
-    quiz: {"type": "mcq", "options": ["定义对象时，用常量赋初值。", "定义对象时，用同类对象赋初值。", "对象作为形参，在函数调用时。", "函数返回对象时"], "answer": 0, "qtype": "选择"},
-    question: "<p>下列那个条件下不调用复制构造函数？（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> 定义对象时，用常量赋初值。</li><li><b>B.</b> 定义对象时，用同类对象赋初值。</li><li><b>C.</b> 对象作为形参，在函数调用时。</li><li><b>D.</b> 函数返回对象时</li></ol>",
-    answer: "<p>A．定义对象时用常量赋初值</p>",
-    explain: "<p>复制构造发生在用同类对象初始化、对象作形参传值、函数返回对象时；用常量或普通值初始化调用的是普通构造函数。</p>"
+    source: "2021–2022 期末 · 二、选择题 · 条件校订",
+    title: "辨别普通构造与复制构造",
+    quiz: {"type": "mcq", "options": ["用 A b(3); 创建 b", "用 A b = a; 创建 b", "执行 f(a); 时初始化形参", "用 A b(a); 创建 b"], "answer": 0, "qtype": "选择"},
+    question: "<p>类 A 只有公开的 A(int) 和 A(const A&amp;) 两个构造函数。已知 A a(1); 以及 void f(A); 的定义，以下哪项在构造所述对象时不调用复制构造函数？</p>\n<ol class=\"opt-list\"><li><b>A.</b> 用 A b(3); 创建 b</li><li><b>B.</b> 用 A b = a; 创建 b</li><li><b>C.</b> 执行 f(a); 时初始化形参</li><li><b>D.</b> 用 A b(a); 创建 b</li></ol>",
+    answer: "<p>A．用 A b(3); 创建 b</p>",
+    explain: "<p>A 传入整数，匹配 A(int)。B、D 用已有对象 a 初始化 b，C 用 a 初始化按值形参，三者都复制。原题中的“函数返回对象”还受返回表达式及复制省略影响，不能据此断言一定会复制。</p>"
   },
   {
     id: 'ex-105', no: '真 79', chapter: 'ch7', kind: 'exam',
@@ -869,8 +869,8 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     source: "2021–2022 期末 · 五、读程序题",
     title: "要求：读程序，把代码补充完整，并写出程序的运行结…",
     question: "<p>要求：读程序，把代码补充完整，并写出程序的运行结果：</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass Shape\n{\npublic: Shape(){} ~Shape(){}\n    float GetArea(){return -1;}\n};\n\nclass Rectangle:____//①使类 Rectangle 以 public 的方式继承类 Shape\n{\npublic: Rectangle(float len,float width):m_len(len),m_width(width){}\n    ~Rectangle(){};\n    float GetArea(){return m_len*m_width;}\n    float GetLength(){return m_len;}\n    float GetWidth(){return m_width;}\nprivate:\n    float m_len,m_width;\n};\nclass Square:____//②使类 Square 以 public 的方式继承类 Rectangle\n{\npublic:\nSquare(float len);\n    ____;//③ Square 类的析构函数\n};\nSquare::Square(float len):Rectangle(len,len)\n{\n}\n\nint main()\n{\n    ____;//④创建 len 为 6、width 为 4 的 Rectangle 类对象\n    cout&lt;&lt;\"The len of the rectangle is \"&lt;&lt;rp-&gt;GetLength()&lt;&lt;endl;\n    cout&lt;&lt;\"The width of the rectangle is \"&lt;&lt;rp-&gt;GetWidth()&lt;&lt;endl;\n    cout&lt;&lt;\"The area of the rectangle is \"&lt;&lt;⑤____&lt;&lt;endl;\n    delete rp;\n    ____;//⑥创建 len 为 5 的 Square 类对象\n    cout&lt;&lt;\"The area of the Square is \"&lt;&lt;sp-&gt;GetArea()&lt;&lt;endl;\n    delete sp;\n    return 0;\n}</code></pre>\n<p>写出程序的运行结果： ⑦<b class=\"blank\">____</b> ⑧<b class=\"blank\">____</b> ⑨<b class=\"blank\">____</b> ⑩<b class=\"blank\">____</b></p>",
-    answer: "<p>① : public Shape ② : public Rectangle ③ ~Square(){} ④ Rectangle *rp = new Rectangle(6,4); ⑤ rp-&gt;GetArea() ⑥ Square *sp = new Square(5); ⑦ The len of the rectangle is 6 ⑧ The width of the rectangle is 4 ⑨ The area of the rectangle is 24 ⑩ The area of the Square is 25</p>",
-    explain: "<p>公有继承写作 class 派生类 : public 基类；rp 是 Rectangle*，调用 GetArea 得 6×4=24；Square 用边长 5 构造，面积为 25。</p>"
+    answer: "<p>① public Shape ② public Rectangle ③ ~Square(){} ④ Rectangle *rp = new Rectangle(6,4); ⑤ rp-&gt;GetArea() ⑥ Square *sp = new Square(5); ⑦ The len of the rectangle is 6 ⑧ The width of the rectangle is 4 ⑨ The area of the rectangle is 24 ⑩ The area of the Square is 25</p>",
+    explain: "<p>两处冒号都已在题干中给出，空内从 public 开始。公有继承写作 class 派生类 : public 基类；rp 是 Rectangle*，调用 GetArea 得 6×4=24；Square 用边长 5 构造，面积为 25。</p>"
   },
   {
     id: 'ex-125', no: '真 99', chapter: 'ch2', kind: 'exam',
@@ -1470,12 +1470,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-192', no: '真 166', chapter: 'ch5', kind: 'exam',
-    source: "2020–2021 期末 · 二、 单项选择题 · 自解",
-    title: "以下程序的输出结果是（ ）",
+    source: "2020–2021 期末 · 二、 单项选择题 · 自解 · C++17 格式校订",
+    title: "递归函数的返回值",
     quiz: {"type": "mcq", "options": ["1", "3", "5", "8"], "answer": 1, "qtype": "选择"},
-    question: "<p>以下程序的输出结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include&lt;iostream&gt;\nusing namespace std;\nint func(int a)\n{\nif (a==1)\n        return 1;</code></pre>\n<p>else</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>        return func(a-1)+1;\n}\nvoid main()\n{\n    cout&lt;&lt;func(3)&lt;&lt;endl;\n}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> 1</li><li><b>B.</b> 3</li><li><b>C.</b> 5</li><li><b>D.</b> 8</li></ol>",
+    question: "<p>以下程序的输出结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nint func(int a) {\n    if (a == 1)\n        return 1;\n    else\n        return func(a - 1) + 1;\n}\nint main() {\n    std::cout &lt;&lt; func(3);\n}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> 1</li><li><b>B.</b> 3</li><li><b>C.</b> 5</li><li><b>D.</b> 8</li></ol>",
     answer: "<p>B．3</p>",
-    explain: "<p>func(3)=func(2)+1=func(1)+2=1+2=3。</p>"
+    explain: "<p>进入 func(3) 时要等 func(2) 返回后再加 1。func(2) 同样等 func(1)。到 a=1 直接返回 1，随后两层各加 1，依次得到 2 和 3。</p>"
   },
   {
     id: 'ex-193', no: '真 167', chapter: 'ch5', kind: 'exam',
@@ -1488,12 +1488,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-194', no: '真 168', chapter: 'ch5', kind: 'exam',
-    source: "2020–2021 期末 · 二、 单项选择题 · 自解",
-    title: "以下能正确构成重载的是（ ）",
+    source: "2020–2021 期末 · 二、 单项选择题 · 自解 · 条件校订",
+    title: "以下哪组函数既能构成重载，又能在不传实参时唯一选中一个版本（ ）",
     quiz: {"type": "mcq", "options": ["int max(int x, int y);\nint max(int y, int x);", "double fun(int x);\nint fun(int x);", "void show();\nvoid show(int n);", "double fun();\ndouble fun(int n=0);"], "answer": 2, "qtype": "选择"},
-    question: "<p>以下能正确构成重载的是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> int max(int x, int y);\nint max(int y, int x);</li><li><b>B.</b> double fun(int x);\nint fun(int x);</li><li><b>C.</b> void show();\nvoid show(int n);</li><li><b>D.</b> double fun();\ndouble fun(int n=0);</li></ol>",
-    answer: "<p>C．void show(); void show(int…</p>",
-    explain: "<p>A 只是参数名不同，是同一个函数；B、D 只改了返回类型或默认参数，不能重载；C 的参数个数不同，构成重载。</p>"
+    question: "<p>以下哪组函数既能构成重载，又能在不传实参时唯一选中一个版本（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> int max(int x, int y);\nint max(int y, int x);</li><li><b>B.</b> double fun(int x);\nint fun(int x);</li><li><b>C.</b> void show();\nvoid show(int n);</li><li><b>D.</b> double fun();\ndouble fun(int n=0);</li></ol>",
+    answer: "<p>C．void show(); 与 void show(int n);</p>",
+    explain: "<p>A 只交换了形参名字，两个声明指向同一函数。B 只改返回类型，不能区分重载。C 允许两个声明，show() 只匹配无参版本。D 的两个声明也能构成重载，但 fun() 可以匹配两个版本，调用有二义性。原题若只问能否构成重载，C、D 都符合。</p>"
   },
   {
     id: 'ex-195', no: '真 169', chapter: 'ch6', kind: 'exam',
@@ -1880,10 +1880,10 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-239', no: '真 213', chapter: 'ch5', kind: 'exam',
-    source: "2020–2021 期末 · 二、选择题 · 自解",
+    source: "2020–2021 期末 · 二、选择题 · 自解 · C++17 格式校订",
     title: "下面程序的运行结果是（ ）",
     quiz: {"type": "mcq", "options": ["20,20", "10,10", "10,20", "20,10"], "answer": 1, "qtype": "选择"},
-    question: "<p>下面程序的运行结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>void fun(int x, int &amp;y) { int t = x; x = y; y = t; }\nint main()\n{  int a[2] = { 10, 20 };\n   fun(a[0], a[1]);\n   cout &lt;&lt; a[0] &lt;&lt; \",\" &lt;&lt; a[1] &lt;&lt; endl;\n}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> 20,20</li><li><b>B.</b> 10,10</li><li><b>C.</b> 10,20</li><li><b>D.</b> 20,10</li></ol>",
+    question: "<p>下面程序的运行结果是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nvoid fun(int x, int &amp;y) { int t = x; x = y; y = t; }\nint main()\n{  int a[2] = { 10, 20 };\n   fun(a[0], a[1]);\n   cout &lt;&lt; a[0] &lt;&lt; \",\" &lt;&lt; a[1] &lt;&lt; endl;\n}</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> 20,20</li><li><b>B.</b> 10,10</li><li><b>C.</b> 10,20</li><li><b>D.</b> 20,10</li></ol>",
     answer: "<p>B．10,10</p>",
     explain: "<p>x 是值传递，函数内交换的是副本，a[0] 不变；y 是引用，t=10 被写入 a[1]，a[1] 由 20 变 10。</p>"
   },
@@ -1912,7 +1912,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     quiz: {"type": "mcq", "options": ["*(++p)", "&p[1]", "*p[1]", "p + 1"], "answer": 0, "qtype": "选择"},
     question: "<p>已知 char a[]={\"abcd\"}; char* p = a; 能够正确输出字符 b 的是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> *(++p)</li><li><b>B.</b> &amp;p[1]</li><li><b>C.</b> *p[1]</li><li><b>D.</b> p + 1</li></ol>",
     answer: "<p>A．*(++p)</p>",
-    explain: "<p>先让 p 指向 a[1]，再解引用得 'b'；B、D 得到的是地址，C 的 *p[1] 等价于 *(p[1])，语法错误。</p>"
+    explain: "<p>先让 p 指向 a[1]，再解引用得 'b'；用 cout 输出 B、D 的字符指针会从第二个字符开始打印 bcd，并非只打印 b。C 的 *p[1] 等价于 *(p[1])，语法错误。</p>"
   },
   {
     id: 'ex-243', no: '真 217', chapter: 'ch4', kind: 'exam',
@@ -2143,34 +2143,34 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-269', no: '真 243', chapter: 'ch8', kind: 'exam',
-    source: "2021–2022 期末 · 一、单项选择题",
-    title: "下列关于纯虚函数和抽象类的描述中",
-    quiz: {"type": "mcq", "options": ["纯虚函数是一个没有具体实现的虚函数", "抽象类是包括纯虚函数的类", "抽象类只能作为基类，其纯虚函数的实现在派生类中给出", "可以定义一个抽象类的对象"], "answer": 3, "qtype": "选择"},
-    question: "<p>下列关于纯虚函数和抽象类的描述中，不正确的是<b class=\"blank\">____</b><b class=\"blank\">____</b></p>\n<ol class=\"opt-list\"><li><b>A.</b> 纯虚函数是一个没有具体实现的虚函数</li><li><b>B.</b> 抽象类是包括纯虚函数的类</li><li><b>C.</b> 抽象类只能作为基类，其纯虚函数的实现在派生类中给出</li><li><b>D.</b> 可以定义一个抽象类的对象</li></ol>",
-    answer: "<p>D．可以定义一个抽象类的对象</p>",
-    explain: "<p>含纯虚函数的类是抽象类，不能实例化，只能作基类，所以 D 错。</p>"
+    source: "2021–2022 期末 · 一、单项选择题 · 条件校订",
+    title: "纯虚函数和抽象类",
+    quiz: {"type": "mcq", "options": ["纯虚函数可以在类外提供定义", "Shape 是抽象类", "可以声明 Shape 类型的指针或引用", "可以直接创建 Shape 类型的独立对象"], "answer": 3, "qtype": "选择"},
+    question: "<p>已知 Shape 有纯虚函数 virtual void draw() = 0;。以下说法错误的是哪一项？</p>\n<ol class=\"opt-list\"><li><b>A.</b> 纯虚函数可以在类外提供定义</li><li><b>B.</b> Shape 是抽象类</li><li><b>C.</b> 可以声明 Shape 类型的指针或引用</li><li><b>D.</b> 可以直接创建 Shape 类型的独立对象</li></ol>",
+    answer: "<p>D．可以直接创建 Shape 类型的独立对象</p>",
+    explain: "<p>纯虚声明使 Shape 成为抽象类，不能直接创建它的独立对象。指针或引用仍可指向实际的派生对象。即使在类外为 draw 提供定义，它在 Shape 中仍是纯虚函数。</p>"
   },
   {
     id: 'ex-270', no: '真 244', chapter: 'ch8', kind: 'exam',
-    source: "2021–2022 期末 · 三、根据如下所示程序，回答下列问题",
-    title: "三、根据如下所示程序",
-    question: "<p>三、根据如下所示程序，回答下列问题（共 10 分）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream.h&gt;\nclass CJournal\n{\npublic:\n    CJournal() { cout &lt;&lt; “Journal default constructor” &lt;&lt; endl; }\n    virtual void subscribe() = 0;\n    void read() { cout &lt;&lt; “Read paper” &lt;&lt; endl; }\n    ~CJournal() { cout &lt;&lt; “Journal default destructor” &lt;&lt; endl; }\n};\nclass CComputerDesign : public CJournal\n{\npublic:\n    CComputerDesign () {cout &lt;&lt; “《Computer Design》default constructor” &lt;&lt; endl; }\n    virtual void subscribe() { cout &lt;&lt; “Subscribing 《Computer Design》 ” &lt;&lt; endl; }\n    void read() {cout &lt;&lt; “Reading 《Computer Design》” &lt;&lt; endl; }\n    ~CComputerDesign() { cout &lt;&lt; “《Computer Design》default destructor” &lt;&lt; endl; }\n};\nvoid main()\n{\nCComputerDesign  journal1;\nCJournal *p_journal;\n    journal1.subscribe();\n    journal1.read();\n// ①\n    p_journal = &amp;journal1;\n    p_journal-&gt;subscribe();\n    p_journal-&gt;read();</code></pre>\n<p>1. 当程序运行到①处时，写出程序运行的输出结果（3 分）</p>",
+    source: "2021–2022 期末 · 三、根据如下所示程序，回答下列问题 · C++17 格式校订",
+    title: "期刊订阅（1）构造和直接调用",
+    question: "<p>三、根据如下所示程序，回答下列问题（共 10 分）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream&gt;\nusing namespace std;\nclass CJournal\n{\npublic:\n    CJournal() { cout &lt;&lt; \"Journal default constructor\" &lt;&lt; endl; }\n    virtual void subscribe() = 0;\n    void read() { cout &lt;&lt; \"Read paper\" &lt;&lt; endl; }\n    ~CJournal() { cout &lt;&lt; \"Journal default destructor\" &lt;&lt; endl; }\n};\nclass CComputerDesign : public CJournal\n{\npublic:\n    CComputerDesign () {cout &lt;&lt; \"《Computer Design》default constructor\" &lt;&lt; endl; }\n    virtual void subscribe() { cout &lt;&lt; \"Subscribing 《Computer Design》\" &lt;&lt; endl; }\n    void read() {cout &lt;&lt; \"Reading 《Computer Design》\" &lt;&lt; endl; }\n    ~CComputerDesign() { cout &lt;&lt; \"《Computer Design》default destructor\" &lt;&lt; endl; }\n};\nint main()\n{\nCComputerDesign  journal1;\nCJournal *p_journal;\n    journal1.subscribe();\n    journal1.read();\n// ①\n    p_journal = &amp;journal1;\n    p_journal-&gt;subscribe();\n    p_journal-&gt;read();\n}</code></pre>\n<p>1. 当程序运行到①处时，写出程序运行的输出结果（3 分）</p>",
     answer: "<p>Journal default constructor<br>《Computer Design》default constructor<br>Subscribing 《Computer Design》<br>Reading 《Computer Design》</p>",
     explain: "<p>先构造基类再构造派生类；journal1.read() 中 read 非虚函数，调用的是 CComputerDesign 自己的版本。</p>"
   },
   {
     id: 'ex-271', no: '真 245', chapter: 'ch8', kind: 'exam',
     source: "2021–2022 期末 · 三、根据如下所示程序，回答下列问题",
-    title: "2. 当程序结束时",
-    question: "<p>2. 当程序结束时，程序会在第 1 问的基础上增加哪些输出。（4 分）</p>",
-    answer: "<p>Subscribing 《Computer Design》<br>Reading paper<br>《Computer Design》default destructor<br>Journal default destructor</p>",
-    explain: "<p>p_journal 是基类指针：subscribe 为虚函数调用派生类版本，read 非虚调用基类版本；析构先派生后基类。</p>"
+    title: "期刊订阅（2）通过基类指针调用与析构",
+    question: "<p>承接 <a href=\"#e-ex-270\">真 244 的程序</a>。当程序结束时，程序会在第 1 问的基础上增加哪些输出。（4 分）</p>",
+    answer: "<p>Subscribing 《Computer Design》<br>Read paper<br>《Computer Design》default destructor<br>Journal default destructor</p>",
+    explain: "<p>p_journal 是基类指针：subscribe 为虚函数调用派生类版本，read 非虚，调用基类版本，按函数体原样输出 Read paper；析构先派生后基类。</p>"
   },
   {
     id: 'ex-272', no: '真 246', chapter: 'ch8', kind: 'exam',
     source: "2021–2022 期末 · 三、根据如下所示程序，回答下列问题",
-    title: "3. 若在主函数中定义一个对象 CJournal…",
-    question: "<p>3. 若在主函数中定义一个对象 CJournal journal;程序编译时是否会出错？为什么？（3 分）</p>",
+    title: "期刊订阅（3）能否创建基类对象？",
+    question: "<p>承接 <a href=\"#e-ex-270\">真 244 的程序</a>。若在主函数中定义一个对象 CJournal journal;程序编译时是否会出错？为什么？（3 分）</p>",
     answer: "<p>会出错：CJournal 含纯虚函数，是抽象类，不能定义对象</p>",
     explain: "<p>抽象类只能作基类，纯虚函数要在派生类中实现后才能实例化派生类对象。</p>"
   },

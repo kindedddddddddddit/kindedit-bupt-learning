@@ -186,11 +186,11 @@ public:
         cout &lt;&lt; "Copy Constructor called" &lt;&lt; endl;
     }
 };</code></pre>
-<h4>三种调用时机</h4>
+<h4>哪些地方会发生复制？</h4>
 <ol>
   <li>用一个对象初始化另一个对象：<code>Complex c2 = c1;</code> 或 <code>Complex c2(c1);</code></li>
   <li>对象作为函数参数<strong>按值传递</strong>：调用 <code>f(c1)</code> 时，形参由 c1 复制构造；</li>
-  <li>函数<strong>返回对象</strong>（按值返回）：返回时用 return 的对象复制构造一个临时对象。</li>
+  <li>函数<strong>按值返回</strong>要看返回表达式。在 C++17 中，返回同类型的纯右值（如 <code>return Complex(1, 1);</code>）直接构造结果。返回同类型的具名局部变量时也允许省去复制。未省略时优先考虑可用的移动构造，再看复制构造。</li>
 </ol>
 <pre class="code" data-lang="cpp"><code>Complex c1(1, 2);
 Complex c2 = c1;        // ① 初始化 → 调复制构造
@@ -199,7 +199,7 @@ Complex c3(c1);         // ① 同上
 void f(Complex c);      // ② 形参是对象 → 值传递时调复制构造
 f(c1);
 
-Complex g() { Complex t(1,1); return t; }   // ③ 返回对象 → 调复制构造</code></pre>
+Complex g() { Complex t(1,1); return t; }   // ③ 允许直接在结果位置构造 t</code></pre>
 <div class="note"><b>赋值不等于复制构造</b><code>c1 = c3;</code> 是<strong>赋值运算</strong>，c1 已经存在，不会调用复制构造函数，而是逐成员赋值（默认赋值运算符）。只有“用对象<strong>初始化</strong>新对象”才调复制构造。</div>
 <h4>浅拷贝的问题</h4>
 <pre class="code" data-lang="cpp"><code>class student {
