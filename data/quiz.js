@@ -322,41 +322,41 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
   },
   {
     id: 'q405', chapter: 'ch4',
-    q: '枚举类型 <code>enum weekday {sun, mon, tue, wed, thu, fri, sat};</code> 定义变量 <code>weekday day;</code> 时，day 占几个字节？',
+    q: '本题中 <code>sizeof(int) == 4</code>。已知 <code>enum weekday : int {sun, mon, tue, wed, thu, fri, sat};</code>，定义 <code>weekday day = mon;</code> 后，<code>sizeof(day)</code> 为多少字节？',
     options: ['1', '2', '4', '7'],
     answer: 2,
-    explain: '<p>枚举元素在机器内部按整型（int）存取，所以枚举变量占 4 个字节，与枚举表里元素个数无关。</p>'
+    explain: '<p><code>: int</code> 指定底层类型为 int，因此本题中 <code>sizeof(day) == sizeof(int) == 4</code>。变量只保存一个枚举值。若未指定底层类型，也未给定平台规则，单凭枚举项数无法确定字节数。</p>'
   },
   {
     id: 'q406', chapter: 'ch4',
-    q: '下列语句中<strong>错误</strong>的是：',
+    q: '已知 <code>enum weekday {sun, mon, tue, wed, thu, fri, sat}; weekday day = sun;</code>。各选项独立判断，哪条语句<strong>不能通过编译</strong>？',
     options: [
       '<code>sat = 6;</code>',
       '<code>day = sat;</code>',
-      '<code>day = (weekday)3;</code>',
-      '<code>if (day == sun) ...</code>'
+      '<code>day = static_cast&lt;weekday&gt;(3);</code>',
+      '<code>int n = day + 1;</code>'
     ],
     answer: 0,
-    explain: '<p>枚举元素是符号常量，定义之后不能赋值；整数值要赋给枚举变量必须强制类型转换；枚举值可以参与关系运算（比较）。</p>'
+    explain: '<p><code>sat</code> 是常量，不能给它赋值。<code>day</code> 是变量，可以接收 sat，也可以接收显式转换得到的 wed。D 中普通枚举值先提升为 int，算出 0 + 1 = 1。反过来直接写 <code>day = 1;</code> 则不合法。</p>'
   },
   {
     id: 'q407', chapter: 'ch4',
-    q: '联合类型 <code>union u {char c; short s; long l;};</code> 的变量占多少字节？',
+    q: '已知 <code>union u {char c; short s; long l;};</code>。设三个成员依次占 1、2、4 字节，联合体按 4 字节对齐且仅作必要填充。<code>sizeof(u)</code> 为多少字节？',
     options: ['1', '2', '4', '7'],
     answer: 2,
-    explain: '<p>联合的所有成员共用同一段内存，大小取<strong>最大成员</strong>的大小（并按对齐规则补齐）。long 占 4 字节，所以是 4。</p>'
+    explain: '<p>三个成员都从偏移 0 开始，最大的 long 需要 4 字节。4 已是对齐要求的整数倍，无需再补。选 7 是把共用的空间重复相加了。</p>'
   },
   {
     id: 'q408', chapter: 'ch4',
-    q: '关于结构变量，正确的是：',
+    q: '已知 <code>struct S { int n; char name[8]; }; S a{}, b{};</code>。关于这类结构变量，下列说法正确的是哪一项？',
     options: [
-      '同一结构类型的变量可以整体赋值',
+      '可以执行 <code>a = b;</code>，包括复制 name 的各个元素',
       '结构变量名是地址常量，不能赋值',
       '不同结构类型的变量只要成员相同就能互相赋值',
       '结构体定义末尾不需要分号'
     ],
     answer: 0,
-    explain: '<p>同类型结构变量之间可以整体赋值（逐成员拷贝），这与数组不同（数组名是常量）。类型不同即使成员一样也不能赋值；结构定义末尾必须有分号。</p>'
+    explain: '<p>这里 a 是对象，<code>&amp;a</code> 才是它的地址。<code>a = b;</code> 逐成员复制，数组成员逐项复制。单独写 <code>a.name = b.name;</code> 则不合法。字段相同的两种结构体不能仅靠字段一致就互相赋值。单独定义结构体时末尾要写分号。</p>'
   },
   {
     id: 'q409', chapter: 'ch4',
@@ -629,7 +629,7 @@ window.CPP_QUIZ = (window.CPP_QUIZ || []).concat([
       '必须显式调用才能执行'
     ],
     answer: 3,
-    explain: '<p>构造函数在创建对象时由系统<strong>自动调用</strong>，不能像普通函数那样手工调用。它有名字与类相同、无返回类型、可重载、一定是公有函数等特点。</p>'
+    explain: '<p>假设 Box 有可访问的默认构造函数，写 <code>Box b;</code> 就会自动调用它。构造函数可重载、可带默认参数，也可以声明为 protected 或 private，此时只有具备相应访问权限的代码才能使用它。</p>'
   },
   {
     id: 'q703', chapter: 'ch7',

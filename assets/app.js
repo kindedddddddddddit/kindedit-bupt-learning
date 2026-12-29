@@ -68,6 +68,67 @@
   const chapterOfExample = (e) => findChapter(e.chapter) || CHAPTERS[0];
   const exampleTopics = e => e.topics;
 
+  const scope = window.CPP_SCOPE;
+  const special = new Map(scope.deep.map(m => [m.id, m]));
+  const scopeLink = '<a class="scope-link" href="#scope">考试范围与刨根问底专项 →</a>';
+  const outlineNote = id => scope.topics[id]?.aside ? null : scope.topics[id];
+  const topicSuffix = id => outlineNote(id) ? ' · ' + outlineNote(id).label : '';
+  const flag = note => note ? `<span class="scope-flag">${esc(note.label)}</span>` : '';
+  const scopeNote = note => note ? `<div class="scope-note">${flag(note)}${esc(note.reason)}</div>` : '';
+  const questionFlag = id => special.has(id)
+    ? '<span class="scope-flag deep">刨根问底</span>' : flag(scope.questions[id]);
+  const deepLink = m => `<a href="#e-${m.id}">${bank.levels[m.level]} · ${esc(bank.byId.get(m.id).no)} →</a>`;
+
+  function topicScope(id) {
+    const links = scope.deep.filter(m => m.section === id);
+    if (!links.length) return scopeNote(scope.topics[id]);
+    return `<div class="topic-deep">${links.map(m => `
+      <div><strong>刨根问底 · ${esc(m.deep)}</strong> <small>教材第 ${m.page} 页</small>
+      <p>${esc(m.method)}</p>${deepLink(m)}
+      ${m.id === 'mock-58' ? '<a href="#t-1-4">编译和链接详解 →</a>' : ''}</div>`).join('')}</div>`;
+  }
+
+  function renderScope() {
+    const groups = CHAPTERS.slice(0, 5).map(ch => {
+      const rows = scope.deep.filter(m => bank.byId.get(m.id).chapter === ch.id);
+      return `<section class="scope-group">
+        <h2><a href="#c-${ch.id}">第 ${Number(ch.no)} 章　${esc(ch.title)}</a></h2>
+        ${rows.map(m => `<div class="scope-row">
+          <div><a class="scope-topic" href="#t-${m.section}">${esc(m.deep)}</a>
+            <small>教材第 ${m.page} 页</small></div>
+          <p>${esc(m.method)}</p>${deepLink(m)}
+        </div>`).join('')}
+      </section>`;
+    }).join('');
+    main.innerHTML = `
+      ${crumb([{ label: '考点笔记', href: '#topics' }, { label: '考试范围' }])}
+      <div class="chapter-head scope-head">
+        <div class="ch-kicker">课堂范围说明 · 教材第 1–8 章</div>
+        <h1>这次期末考什么？</h1>
+        <p>第 1–5 章的「刨根问底」要考。第 6–8 章的「刨根问底」不考，常规知识与编程技能继续复习。</p>
+        <div class="scope-exclusions">
+          <strong>老师另列的不考内容</strong>
+          <p>指针函数、函数指针、指针数组、指针数组作 main 的形参、虚基类。</p>
+          <p><a href="#t-6-4">int *a[5]</a> 是指针数组。<a href="#trace-6-4">int (*p)[5]</a> 是数组指针，仍要会按行移动。普通指针传参也要会。</p>
+        </div>
+        <details><summary>第 6–8 章具体跳过哪些内容？</summary>
+          <ul>
+            <li>第 6 章（185–187 页）　<a href="#t-6-5">void* 指针</a>、<a href="#t-6-10">内存泄漏和指针悬挂</a>。保留动态内存的申请和释放。</li>
+            <li>第 7 章（219–222 页）　<a href="#t-7-8">this 指针</a>、<a href="#t-7-5">复制构造函数</a>、<a href="#t-7-9">内部类和命名空间</a>。保留对象数组、对象传参和堆对象。</li>
+            <li>第 8 章（245–246 页）　<a href="#t-8-3">同名覆盖与重载</a>、<a href="#t-8-6">转换与继承</a>。第 5 章的普通函数重载仍要复习。</li>
+          </ul>
+          <p>站内按课件编号。<a href="#t-7-10">类的特殊成员</a>、<a href="#t-5-13">模板</a>、<a href="#t-8-8">运行时多态</a>和 STL 容器等在教材第 9 章及以后，按目录标为拓展。</p>
+        </details>
+        <p class="scope-source">依据课堂「考试范围」第 50 页和教材目录整理。所有笔记都可查看，标注不考的题仍参与抽题。</p>
+      </div>
+      <div class="scope-action"><h2>刨根问底 · 13 个专题</h2>
+        <button type="button" class="btn-mini" data-deep-start>逐题练习 · 13 题 →</button></div>
+      <p class="scope-caption">点专题名回看笔记，点题号打开对应的原创模拟题。整组练习从基础到提高，一次一题。</p>
+      ${groups}`;
+  }
+
+
+
   function reviewLinks(ids) {
     const topics = ids.map(findTopic).filter(Boolean);
     if (!topics.length) return '';
@@ -192,7 +253,7 @@
   }
 
   /* 正文里每个关键字只在首次出现时标成可点，避免满屏下划线 */
-  const KW_SKIP = 'select, option, .bank-tools, summary, a, code, pre, button, kbd, h1, h2, h3, .tag, .crumb, .ch-kicker, .ans-tag, .tr-no, .q-no';
+  const KW_SKIP = 'select, option, .bank-tools, .scope-note, .scope-flag, summary, a, code, pre, button, kbd, h1, h2, h3, .tag, .crumb, .ch-kicker, .ans-tag, .tr-no, .q-no';
   function markProseKeywords(root) {
     if (!AUTO_KEYS.length) return;
 
@@ -261,7 +322,7 @@
           <span class="ch-no">${esc(ch.no)}</span><span>${esc(ch.title)}</span>
         </a>
         <div class="topics">
-          ${ch.topics.map((t) => `<a href="#t-${t.id}" data-topic-link="${t.id}">${esc(t.no)} ${esc(t.title)}</a>`).join('')}
+          ${ch.topics.map((t) => `<a href="#t-${t.id}" data-topic-link="${t.id}">${esc(t.no)} ${esc(t.title)}${flag(outlineNote(t.id))}</a>`).join('')}
         </div>
       </div>`).join('');
 
@@ -335,7 +396,7 @@
       <section class="hero">
         <p class="hero-eyebrow">Programming Language Basics / C++</p>
         <h1>C++ 程序设计语言基础 · 考点复习簿</h1>
-        <p>把课件拆成 ${CHAPTERS.length} 章、${totalTopics} 个独立考点的短页面：一次只读一节，看完就用例题和自测验收。笔记按课程章节组织，编程训练把有关的规则串成推演、改错和编写任务。</p>
+        <p>本次期末覆盖教材第 1–8 章。前五章的「刨根问底」要考，每个专题都配了一道原创模拟题。</p>
         <div class="hero-stats">
           <div class="hero-stat"><b>${CHAPTERS.length}</b><span>章</span></div>
           <div class="hero-stat"><b>${totalTopics}</b><span>个考点</span></div>
@@ -345,6 +406,11 @@
         <p class="hero-note">含 ${examCount} 道历年真题。例题库与逐题练习共用同一批题目，可按考点、来源和难度组合筛选。</p>
       </section>
 
+      <a class="scope-entry" href="#scope">
+        <span><strong>考试范围与专项练习</strong>
+        <span>第 6–8 章的「刨根问底」不考。指针数组、函数指针、虚基类等也已标注。</span></span>
+        <b>查看范围 · 练 13 题 →</b>
+      </a>
       <div class="section-head">
         <h2>五种用法</h2>
         <span class="section-note">按“缺什么补什么”选入口</span>
@@ -412,7 +478,7 @@
     if (!demo) return '';
     const refs = demo.refs.map(key => byId.get(key));
     return `<section class="trace" id="trace-${id}" aria-labelledby="trace-title-${id}">
-      <div class="lesson-no">场景推演 · C++17</div>
+      <div class="lesson-no">场景推演 · C++17 ${id === '7-6' ? '' : flag(scope.questions['change-' + id])}</div>
       <h3 id="trace-title-${id}">${esc(demo.title)}</h3>
       <p>${esc(demo.context)}</p>
       <p>${esc(demo.rule)}</p>
@@ -426,12 +492,12 @@
       <div class="trace-result">运行输出 <samp>${esc(demo.output)}</samp></div>
       <p>${esc(demo.conclusion)}</p>
       <div class="trace-change">
-        <strong>改一处，自己推</strong>
+        <strong>改一处，自己推</strong>${id === '7-6' ? flag(scope.questions['change-7-6']) : ''}
         <p>${esc(demo.task)}</p>
         <details><summary>核对这一步</summary><p>${esc(demo.answer)}</p></details>
       </div>
       <div class="trace-refs">同类练习 ${refs.map(e =>
-        `<a href="#e-${e.id}" title="${esc(e.title)}">${esc(e.no)} · ${bookLabel(e)}</a>`).join('')}</div>
+        `<a href="#e-${e.id}" title="${esc(e.title)}">${esc(e.no)} · ${bookLabel(e)}${questionFlag(e.id)}</a>`).join('')}</div>
     </section>`;
   }
 
@@ -443,10 +509,10 @@
     const heading = `<h2>${esc(g.title)}</h2>`;
     if (standalone) return `<section class="walkthrough">${heading}${body}</section>${trace(t.id)}`;
     const ref = `<a class="read-more" href="#t-${t.id}/notes">${esc(t.title)} · 完整笔记 →</a>`;
-    if (!g.core) return `<details class="aside-lesson">
-      <summary><span>${esc(t.no)}</span> ${esc(g.title)}</summary>${body}${ref}</details>`;
+    if (!g.core && !scope.deep.some(m => m.section === t.id)) return `<details class="aside-lesson">
+      <summary><span>${esc(t.no)}</span> ${esc(g.title)}${flag(outlineNote(t.id))}</summary>${topicScope(t.id)}${body}${ref}</details>`;
     return `<section class="walkthrough">
-      <div class="lesson-no">${esc(t.no)}　${esc(t.title)}</div>${heading}${body}
+      <div class="lesson-no">${esc(t.no)}　${esc(t.title)}</div>${heading}${topicScope(t.id)}${body}
       <a class="read-more" href="#t-${t.id}/notes">查看完整笔记 →</a></section>${trace(t.id)}`;
   }
 
@@ -454,23 +520,25 @@
     const g = guide.chapters[ch.id];
     const exam = EXAMPLES.find(e => e.id === g.example);
     return `<div class="reading">
+      ${scope.chapters[ch.id] ? `<div class="chapter-range"><strong>本章范围</strong> ${esc(scope.chapters[ch.id])} ${scopeLink}</div>` : ''}
       <div class="lesson-intro"><h2>${esc(g.title)}</h2><p>${esc(g.start)}</p></div>
       <nav class="trace-menu" aria-label="本章场景推演">
         <strong>本章推演</strong>
         ${ch.topics.filter(t => traces[t.id]).map(t =>
-          `<a href="#trace-${t.id}">${esc(traces[t.id].title)}</a>`).join('')}
+          `<a href="#trace-${t.id}">${esc(traces[t.id].title)}${t.id === '7-6' ? '' : flag(scope.questions['change-' + t.id])}</a>`).join('')}
       </nav>
       ${ch.topics.map(t => lesson(t)).join('')}
       ${ch.intro?.includes('<svg') ? `<details class="aside-lesson">
         <summary>图解补充 · ${esc(ch.title)}</summary>${ch.intro}</details>` : ''}
       <section class="check-work">
         <div class="lesson-no">章末自测 · ${esc(g.focus)}</div>
+        ${scopeNote(scope.questions['end-' + ch.id])}
         <h2>先独立做一遍</h2><p>${esc(g.task)}</p>
         <details><summary>卡住了，看一步提示</summary><p>${esc(g.hint)}</p></details>
         <details><summary>核对解题过程</summary><p>${esc(g.solution)}</p></details>
         <div class="lesson-links">
           <a href="#quiz" data-chapter-quiz="${ch.id}">练本章题目 →</a>
-          <a href="#e-${exam.id}">${esc(exam.source.slice(0,9))} 真题 · ${esc(g.focus)} →</a>
+          <a href="#e-${exam.id}">${esc(exam.source.slice(0,9))} 真题 · ${esc(g.focus)}${questionFlag(exam.id)} →</a>
         </div>
         ${g.evidence ? `<small>${esc(g.evidence)}</small>` : ''}
       </section>
@@ -501,7 +569,7 @@
         </div>
         <p>${esc(guide.chapters[ch.id].lead)}</p>
         <ol class="cc-list">
-          ${ch.topics.slice(0, 3).map((t) => `<li>${esc(t.no)} ${esc(t.title)}</li>`).join('')}
+          ${ch.topics.slice(0, 3).map((t) => `<li>${esc(t.no)} ${esc(t.title)}${flag(outlineNote(t.id))}</li>`).join('')}
           ${ch.topics.length > 3 ? `<li class="more">… 还有 ${ch.topics.length - 3} 个考点</li>` : ''}
         </ol>
         <span class="cc-foot">${ch.topics.length} 个考点</span>
@@ -511,7 +579,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">NOTES · ${CHAPTERS.length} 章 ${totalTopics} 节</div>
         <h1>考点笔记</h1>
-        <p>主线直接读，熟悉的补充内容可跳过。每章最后先独立做一道题，再对照真题。</p><p>知识顺序以课件为主。现有真题来自 2019–20 至 2022–23 学年，用来熟悉题型，未推断近三年考频。代码片段默认按 C++17 阅读。</p>
+        <p>主线直接读，熟悉的补充内容可跳过。每章最后先独立做一道题，再对照真题。</p><p>知识顺序以课件为主。现有真题来自 2019–20 至 2022–23 学年，用来熟悉题型，未推断近三年考频。代码片段默认按 C++17 阅读。</p>${scopeLink}
       </div>
       <div class="chapter-board">${cards}</div>`;
   }
@@ -561,15 +629,15 @@
         <div class="topic-head">
           <span class="topic-no">${esc(t.no)}</span>
           <h1>${esc(t.title)}</h1>
-          <div class="topics-tags">${(t.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+          <div class="topics-tags">${(t.tags || []).filter(x => !x.startsWith('必考')).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>
         </div>
-        <div class="topic-body">${notesOnly ? `<a class="read-more" href="#t-${t.id}">← 回看引导例题</a>` : lesson(t, true)}
+        <div class="topic-body">${topicScope(t.id)}${notesOnly ? `<a class="read-more" href="#t-${t.id}">← 回看引导例题</a>` : lesson(t, true)}
           ${t.html}
           <h4>练这一节</h4>
           <div class="lesson-links">${drillLink(f, '逐题练习')}
             <a href="${esc(bankAddress(ch.id, f))}">查看本节 ${primary.length} 道题 →</a></div>
           <details><summary>相关题目（含跨节考点）</summary><ul>${related.map(e =>
-            `<li><a href="#e-${e.id}">${bank.levels[e.level]} · ${esc(e.no)} · ${esc(e.title)}</a></li>`).join('')}</ul></details>
+            `<li><a href="#e-${e.id}">${bank.levels[e.level]} · ${esc(e.no)} · ${esc(e.title)}${questionFlag(e.id)}</a></li>`).join('')}</ul></details>
         </div>
       </article>
       ${pager(
@@ -590,7 +658,7 @@
       </div>
       <div class="chapter-board">${PRACTICE.map((e) => `
         <a class="chapter-card" href="#e-${e.id}">
-          <h3>${esc(e.title)}</h3>
+          <h3>${esc(e.title)}${questionFlag(e.id)}</h3>
           <p>${esc(e.summary)}</p>
         </a>`).join('')}</div>`;
   }
@@ -629,7 +697,7 @@
       }).join('')}</nav>
       <div class="bank-row">
         <select aria-label="题目来源" data-bank="origin"><option value="">全部来源</option>${options(bank.origins, 'origin')}</select>
-        ${ch ? `<select aria-label="考点小节" data-bank="section"><option value="">全部小节</option>${options(Object.fromEntries(ch.topics.map(t => [t.id, t.no + ' ' + t.title])), 'section')}</select>` : ''}
+        ${ch ? `<select aria-label="考点小节" data-bank="section"><option value="">全部小节</option>${options(Object.fromEntries(ch.topics.map(t => [t.id, t.no + ' ' + t.title + topicSuffix(t.id)])), 'section')}</select>` : ''}
         ${list.length ? drillLink(f, '逐题练习') : ''}
       </div>
       ${!list.length ? `<p>当前组合没有收录题目。<a href="${bankAddress(ch?.id)}">查看全部来源和难度</a></p>` : ''}
@@ -662,7 +730,7 @@
         <div class="ch-kicker">EXAMPLES · ${bank.items.length} 道</div>
         <h1>例题库</h1>
         <p>${bankSummary()}。可搜「第7章第2题」「真44」「模拟16」。</p>
-        <div class="lesson-links"><a href="#examples?origin=mock">只看模拟题</a><a href="#practice">按组练编程</a></div>
+        <div class="lesson-links"><a href="#examples?origin=mock">只看模拟题</a><a href="#practice">按组练编程</a>${scopeLink}</div>
         <details class="rating-tip"><summary>难度怎么分？</summary>${levelTip}</details>
       </div>
       ${html}<div class="chapter-board">${cards}</div>`;
@@ -680,7 +748,7 @@
       <div class="chapter-head">
         <div class="ch-kicker">第 ${esc(ch.no)} 章 · 当前 ${list.length} 道</div>
         <h1>${esc(ch.title)}</h1>
-        <p>按主考点筛选，每道题只计一次。题卡下方可回看关联知识点。</p>
+        <p>按主考点筛选，每道题只计一次。题卡下方可回看关联知识点。</p>${scopeLink}
       </div>
       ${html}
       ${list.map(q => exampleCard(q.example)).join('')}
@@ -700,11 +768,12 @@
         <span class="grade" data-level="${e.level}">${bank.levels[e.level]}</span>
         <span class="ex-no">${esc(e.no)}</span><h3>${esc(e.title)}</h3>
       </div>
-      <div class="ex-source">${esc(src)} · ${QUIZ_LABEL[q.kind]}</div>
+      <div class="ex-source">${esc(src)} · ${QUIZ_LABEL[q.kind]} ${questionFlag(e.id)}
+        ${special.has(e.id) ? `<a href="#scope">${esc(special.get(e.id).deep)} · 教材第 ${special.get(e.id).page} 页</a>` : ''}</div>
       <div class="example-body">
         <div class="example-q">${e.question}</div>
         <details><summary>展开答案与解析</summary>
-          <div class="answer">${e.answer}${e.explain ? `<div class="ex-why">${e.explain}</div>` : ''}</div>
+          <div class="answer">${scopeNote(scope.questions[e.id])}${e.answer}${e.explain ? `<div class="ex-why">${e.explain}</div>` : ''}</div>
         </details>
         ${e.trace ? `<a class="trace-link" href="#trace-${e.trace}">回看原场景</a>` : traceLinks(e)}
         ${reviewLinks(exampleTopics(e))}
@@ -738,14 +807,19 @@
   }
 
   const practice = createPractice({
-    key: 'cpp-review-wrong-v1', chapters: CHAPTERS, kinds: QUIZ_LABEL, shuffle: shuffled, bank
+    key: 'cpp-review-wrong-v1', chapters: CHAPTERS, kinds: QUIZ_LABEL, shuffle: shuffled, bank, topicSuffix
   });
 
-  function startQuiz(retry) {
+  function startDeepQuiz() {
+    const items = scope.deep.map(m => bank.byId.get(m.id)).sort((a, b) => a.level - b.level);
+    startQuiz(items, true);
+  }
+
+  function startQuiz(retry, deep = false) {
     const items = Array.isArray(retry) ? retry : practice.draw(quizPool());
     if (!items.length) { state.quiz = null; renderQuizHome(); return; }
     state.quiz = {
-      items,
+      items, deep,
       idx: 0,
       marks: items.map(() => null),
       startedAt: Date.now(),
@@ -831,7 +905,7 @@
       <section class="chapter-head quiz-intro">
         <div class="ch-kicker">QUIZ · ${pool.length} 道可练</div>
         <h1>随堂测验</h1>
-        <p>选择章节，再选知识点。混合难度从简单题开始，想专练新题可选「原创模拟」。</p>
+        <p>选择章节，再选知识点。混合难度从简单题开始，想专练新题可选「原创模拟」。标注不考的题仍参与抽题。</p>${scopeLink}
       </section>
       <div id="practice-controls"><button class="btn-start" type="button" id="quiz-start">开始练习</button></div>
       <p class="quiz-rules">选择、判断和填空自动判分（${pool.length-selfCount} 道）。解答题（${selfCount} 道）先独立完成，再对照步骤自核。</p>
@@ -894,7 +968,7 @@
         <div class="q-tags">
           <span class="grade" data-level="${q.level}">${bank.levels[q.level]}</span>
           <span class="q-type">${QUIZ_LABEL[q.kind]}</span>
-          <span class="q-src">${esc(q.source)}</span>
+          <span class="q-src">${esc(q.source)}</span>${questionFlag(q.id)}
         </div>
         <div class="q-body">${q.html}</div>
         ${inputs}
@@ -959,7 +1033,7 @@
     const box = document.getElementById('q-explain');
     if (box) {
       box.hidden = false;
-      box.innerHTML = explainHtml(q, m) + reviewLinks(q.topics);
+      box.innerHTML = explainHtml(q, m) + scopeNote(scope.questions[q.id]) + reviewLinks(q.topics);
       applyHighlight(box);
       main.querySelector('.self-prompt')?.remove();
     }
@@ -1043,7 +1117,7 @@
           </p>`}
           <p class="rv-tags">
             <span>${QUIZ_LABEL[q.kind]}</span>
-            <span>${esc(q.source)}</span>
+            <span>${esc(q.source)}</span>${questionFlag(q.id)}
             <a href="#e-${q.id}">看原题</a>
           </p>
           <details><summary>完整题目与解析</summary>${q.html}${explainHtml(q, { ...m, manual: true })}</details>
@@ -1071,7 +1145,7 @@
       <ol class="review">${rows}</ol>
       <p class="res-again"><button class="btn-start sm" type="button" id="quiz-again-2">按原条件再练</button></p>`;
     applyHighlight(main);
-    practice.review(s.items.filter((q, i) => !s.marks[i].ok), startQuiz);
+    practice.review(s.items.filter((q, i) => !s.marks[i].ok), items => startQuiz(items, s.deep));
   }
 
   /* ---------------- 拓展：洛谷算法 / STL / 关键字 ---------------- */
@@ -1399,7 +1473,10 @@
   let searchIndex = null;
   function buildIndex() {
     if (searchIndex) return searchIndex;
-    const items = [];
+    const items = [{
+      kind: '复习范围', title: '考试范围与刨根问底专项', href: '#scope', meta: '第 1–8 章',
+      text: '本次不考 部分不考 ' + scope.deep.map(m => m.deep).join(' ')
+    }];
     CHAPTERS.forEach((ch) => {
       items.push({
         kind: '章节', title: `第 ${ch.no} 章 ${ch.title}`, href: `#c-${ch.id}`,
@@ -1407,17 +1484,17 @@
       });
       ch.topics.forEach((t) => items.push({
         kind: '考点', title: `${t.no} ${t.title}`, href: `#t-${t.id}`,
-        meta: `第 ${ch.no} 章`, text: `${(t.tags || []).join(' ')} ${plain(t.html) + ' ' + guide.lessons[t.id].title + ' ' + guide.lessons[t.id].steps.map(s => s.code || s).join(' ')}`
+        meta: `第 ${ch.no} 章${topicSuffix(t.id)}`, text: `${(t.tags || []).filter(x => !x.startsWith('必考')).join(' ')} ${plain(t.html) + ' ' + guide.lessons[t.id].title + ' ' + guide.lessons[t.id].steps.map(s => s.code || s).join(' ')}`
       }));
     });
     Object.entries(traces).forEach(([id, demo]) => items.push({
       kind: '推演', title: demo.title, href: '#trace-' + id,
-      meta: `${id} · 场景推演`, text: [demo.context, demo.rule, demo.code, demo.task].join(' ')
+      meta: `${id} · 场景推演${scope.questions['change-' + id] ? ' · ' + (id === '7-6' ? '变式不考' : scope.questions['change-' + id].label) : ''}`, text: [demo.context, demo.rule, demo.code, demo.task].join(' ')
     }));
     EXAMPLES.forEach((e) => items.push({
       kind: bank.origins[e.origin], title: `${e.no} ${e.title}`,
       href: `#e-${e.id}`,
-      meta: [bookLabel(e), e.source].filter(Boolean).join(' · ') || '例题库',
+      meta: [bookLabel(e), e.source, scope.questions[e.id]?.label, special.get(e.id)?.deep].filter(Boolean).join(' · ') || '例题库',
       no: e.no.replace(/\s+/g, ''), book: bookLabel(e), text: plain(e.question)
     }));
     ALGO.forEach((a) => items.push({
@@ -1526,7 +1603,8 @@
       return;
     }
 
-    if (hash === 'topics') { state.view = 'topics'; renderTopics(); }
+    if (hash === 'scope') { state.view = 'topics'; renderScope(); }
+    else if (hash === 'topics') { state.view = 'topics'; renderTopics(); }
     else if (/^c-(ch\d+)$/.test(hash)) { state.view = 'topics'; renderChapter(RegExp.$1); }
     else if (hash.startsWith('trace-') && Object.hasOwn(traces, hash.slice(6))) {
       const { ch } = findTopic(hash.slice(6));
@@ -1600,8 +1678,15 @@
       return;
     }
 
-    if (e.target.closest('#quiz-start') || e.target.closest('#quiz-again') || e.target.closest('#quiz-again-2')) {
-      startQuiz();
+    if (e.target.closest('[data-deep-start]')) {
+      if (state.quiz && !state.quiz.finishedAt && !window.confirm('还有一轮未完成，退出并开始刨根问底专项？')) return;
+      location.hash = 'quiz';
+      startDeepQuiz();
+      return;
+    }
+    if (e.target.closest('#quiz-start, #quiz-again, #quiz-again-2')) {
+      if (state.quiz?.deep) startDeepQuiz();
+      else startQuiz();
       return;
     }
 

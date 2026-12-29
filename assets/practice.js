@@ -1,5 +1,5 @@
 /* Each course keeps its own queue. Only question IDs are persisted. */
-function createPractice({ key, chapters, kinds, shuffle, bank }) {
+function createPractice({ key, chapters, kinds, shuffle, bank, topicSuffix }) {
   const filter = { chapter: '', section: '', level: '', origin: '', kind: '', size: '20', mode: 'all' };
   let previous = new Set();
   let saved = true;
@@ -102,7 +102,7 @@ function createPractice({ key, chapters, kinds, shuffle, bank }) {
       section.replaceChildren(new Option('全部小节', ''));
       const chapter = chapters.find(c => c.id === filter.chapter);
       section.disabled = !chapter;
-      for (const t of chapter?.topics || []) section.add(new Option(t.no + ' ' + t.title, t.id));
+      for (const t of chapter?.topics || []) section.add(new Option(t.no + ' ' + t.title + topicSuffix(t.id), t.id));
       section.value = filter.section;
     }
     updateSections();

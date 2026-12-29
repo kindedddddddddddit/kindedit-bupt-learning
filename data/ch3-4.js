@@ -364,7 +364,7 @@ for (int i = 0; i &lt; 10; i++) cin &gt;&gt; score[i];
 
 int sum = 0;
 for (int i = 0; i &lt; 10; i++) sum += score[i];</code></pre>
-<div class="warn"><b>越界不报错，这才是最危险的</b>编译器<strong>不检查</strong>下标越界，<code>score[10]</code> 会悄悄写到数组后面的内存，可能改掉别的变量，也可能直接崩溃。C++ 里想“下标不能越界”要用 <code>vector</code>。</div>`
+<div class="warn"><b>越界可能没有报错</b>长度为 10 的数组只有下标 0 到 9。读写 <code>score[10]</code> 是未定义行为，先检查循环上界。拓展用法中 <code>vector</code> 的下标运算同样不保证检查边界，<code>at()</code> 会检查。</div>`
       },
       {
         id: '4-2',
@@ -504,35 +504,16 @@ if (allone[j].salary &gt; allone[j+1].salary) {
         html: `
 <p>枚举把一组相关的<strong>符号常量</strong>组织成一个类型，适合表示星期、月份、状态这类“取值有限且可数”的量。</p>
 <pre class="code" data-lang="cpp"><code>enum weekday { sun, mon, tue, wed, thu, fri, sat };
-weekday day;        // 定义一个 weekday 类型的变量
-day = sat;          // 只能取枚举表里列出的标识符</code></pre>
-<h4>五条使用规则</h4>
-<ul>
-  <li>枚举元素按<strong>常量</strong>处理，定义之后不能赋值：<code>sat = 6;</code> 是错的；</li>
-  <li>默认值依次为 0、1、2……；</li>
-  <li>可以在声明时指定值，后面的元素依次加 1：</li>
-</ul>
-<pre class="code" data-lang="cpp"><code>enum weekday { sun = 7, mon = 1, tue, wed, thu = 30, fri, sat };
-// mon=1, tue=2, wed=3, thu=30, fri=31, sat=32</code></pre>
-<ul>
-  <li>枚举值可以参与<strong>关系运算</strong>（比较大小），不能做其他算术运算；</li>
-  <li>整数不能直接赋给枚举变量，必须<strong>强制类型转换</strong>。</li>
-</ul>
-<pre class="code" data-lang="cpp"><code>int x = 2;
-weekday day;
-day = x;              // 错
-day = (weekday)x;     // 对</code></pre>
-<div class="note"><b>占几个字节</b>枚举元素在机器内部按整型（int）存取，所以 <code>weekday day;</code> 给 day 分配 <strong>4 个字节</strong>，不管枚举表里只有 3 个还是 30 个元素。</div>
-<h4>典型用法：算十天后的星期</h4>
-<pre class="code" data-lang="cpp"><code>enum weekday { sun, mon, tue, wed, thu, fri, sat };
-int n; cin &gt;&gt; n;
-weekday today   = (weekday)n;
-weekday thatday = (weekday)((today + 10) % 7);
-switch (thatday) {
-    case sun: cout &lt;&lt; "Sunday";  break;
-    case mon: cout &lt;&lt; "Monday";  break;
-    // ...
-}</code></pre>`
+weekday day = mon;   // day 是可改的变量
+day = sat;           // sat 是固定的常量，不能写 sat = 6</code></pre>
+<p>第一个枚举项未指定值时从 0 开始，以后每个未指定值的项都比前一项大 1。上面 <code>sun</code> 到 <code>sat</code> 依次为 0 到 6。若另写 <code>enum State { idle, error = 5, retry };</code>，则三项依次为 0、5、6。</p>
+<h4>从周六起，再过十天是星期几？</h4>
+<p>这里的普通枚举可以参与比较，也能先提升为整数再做算术。每 7 天重复一次，除以 7 的余数就是新的星期编号。</p>
+<pre class="code" data-lang="cpp"><code>int n = (day + 10) % 7;                // (6 + 10) % 7 = 2
+weekday next = static_cast&lt;weekday&gt;(n);
+bool isTuesday = (next == tue);        // true</code></pre>
+<p>算出的 2 是 <code>int</code>，不能直接写 <code>day = n;</code>。这里已知结果在 0 到 6 内，用 <code>static_cast&lt;weekday&gt;</code> 显式转回星期。若编号来自输入，先检查是否在约定的范围内。</p>
+<div class="note"><b>占几个字节</b>枚举的底层类型是用来表示它的整数类型，两者大小相同。<code>enum Code : unsigned char { ok, busy };</code> 明确指定了底层类型，因此 <code>sizeof(Code)</code> 为 1。上面的 <code>weekday</code> 没指定底层类型，不能仅凭 7 个名称确定字节数。若题设指定底层类型为 4 字节的 int，才据此答 4。</div>`
       },
       {
         id: '4-6',
@@ -551,32 +532,33 @@ switch (thatday) {
 };                    // 这个分号不能少！</code></pre>
 <div class="warn"><b>最常见的语法错误</b>结构定义结尾漏写分号。编译器报的错往往出现在下一个函数上，很容易看错位置。</div>
 <h4>定义变量、访问成员、初始化</h4>
-<pre class="code" data-lang="cpp"><code>student s1;                 // 定义结构变量
+<pre class="code" data-lang="cpp"><code>student s1{};               // 各成员先初始化为零
 s1.num = 1;                 // 用 . 访问成员
 cout &lt;&lt; s1.num &lt;&lt; endl;
 
 student s2 = {20041118, "Li Li", 'F', 18, 90, "Beijing"};   // 定义时初始化
 strcpy(s1.name, "Li Li");   // 字符数组成员不能用 = 赋值</code></pre>
 <h4>结构变量可以整体赋值</h4>
-<pre class="code" data-lang="cpp"><code>student a, b;
-b = a;                 // 对：同类型结构变量可整体赋值（逐成员拷贝）
-// 内置数组不能直接整体赋值</code></pre>
-<div class="note"><b>但不同类型的结构不能互赋</b>即使两个结构的成员长得一模一样，只要类型名不同就不允许赋值——类型系统认的是“名字”，不是“结构”。</div>
+<pre class="code" data-lang="cpp"><code>s1 = s2;              // 连同姓名数组一起逐成员复制
+s1.name[0] = 'X';     // s2.name 仍然是 "Li Li"</code></pre>
+<div class="note"><b>赋值的对象是谁？</b>单独写 <code>s1.name = s2.name;</code> 会出错，内置数组不能整体赋值。这里给整个 student 赋值，编译器生成的赋值操作会逐项复制数组成员。分别定义的两种普通结构体即使字段相同，也不会自动获得相互赋值的能力。</div>
 <h4>内存大小与对齐</h4>
-<p>结构变量占的总空间是<strong>所有成员之和，并按 4 字节对齐补齐</strong>。以上面的 <code>student</code> 为例：</p>
+<p>对齐要求决定一个成员能从哪个位置开始。假设本题中 <code>long</code>、<code>int</code>、<code>float</code> 都占 4 字节并按 4 字节对齐，<code>char</code> 占 1 字节并按 1 字节对齐。成员按声明顺序放在最早满足对齐要求的位置，结构体整体按最严格的成员对齐。</p>
+<p>从结构体起点数，第一字节的偏移是 0。写完每一项，先看下一个可用偏移能否被下一项的对齐值整除，不能就向后补到最近的倍数。</p>
 <table class="tbl">
-  <thead><tr><th>成员</th><th>原大小</th><th>对齐后</th></tr></thead>
+  <thead><tr><th>成员或填充</th><th>字节数</th><th>偏移范围</th></tr></thead>
   <tbody>
-    <tr><td><code>long num</code></td><td>4</td><td>4</td></tr>
-    <tr><td><code>char name[20]</code></td><td>20</td><td>20</td></tr>
-    <tr><td><code>char sex</code></td><td>1</td><td><strong>4</strong></td></tr>
-    <tr><td><code>int age</code></td><td>4</td><td>4</td></tr>
-    <tr><td><code>float score</code></td><td>4</td><td>4</td></tr>
-    <tr><td><code>char addr[30]</code></td><td>30</td><td><strong>32</strong></td></tr>
-    <tr><td colspan="2"><strong>合计</strong></td><td><strong>68</strong></td></tr>
+    <tr><td><code>long num</code></td><td>4</td><td>0–3</td></tr>
+    <tr><td><code>char name[20]</code></td><td>20</td><td>4–23</td></tr>
+    <tr><td><code>char sex</code></td><td>1</td><td>24</td></tr>
+    <tr><td>为 age 填充</td><td>3</td><td>25–27</td></tr>
+    <tr><td><code>int age</code></td><td>4</td><td>28–31</td></tr>
+    <tr><td><code>float score</code></td><td>4</td><td>32–35</td></tr>
+    <tr><td><code>char addr[30]</code></td><td>30</td><td>36–65</td></tr>
+    <tr><td>末尾填充</td><td>2</td><td>66–67</td></tr>
   </tbody>
 </table>
-<p>所以 <code>sizeof(student) == 68</code>，而不是 4+20+1+4+4+30 = 63。填充的 5 个字节是为了让每个成员都落在 4 的倍数地址上，CPU 取数更快。</p>`
+<p>写完 sex 后偏移是 25，age 要从 28 开始，中间补 3 字节。写完 addr 后偏移是 66，末尾再补 2 字节，数组中下一名学生的 num 就能从 68 开始。因此在这些假设下，<strong>sizeof(student) = 63 + 3 + 2 = 68</strong>。换平台时要重新核对类型大小与对齐要求。</p>`
       },
       {
         id: '4-7',
@@ -589,20 +571,21 @@ b = a;                 // 对：同类型结构变量可整体赋值（逐成员
     char  c_data;
     short s_data;
     long  l_data;
-} ux;
-
-// 大小 = 最大成员的大小（并按 4 字节对齐）
-sizeof(ux);      // 4</code></pre>
-<h4>五条特点</h4>
-<ol>
-  <li>同一段内存存放不同类型的成员，但<strong>某一时刻只能存一种</strong>；</li>
-  <li>起作用的是<strong>最后一次存入</strong>的成员，存入新成员后旧成员失去意义；</li>
-  <li>联合变量的地址与各成员的地址<strong>相同</strong>；</li>
-  <li>不能对联合变量名赋值，也不能在定义时初始化；</li>
-  <li>不能把联合变量作为函数参数或返回值。</li>
-</ol>
-<pre class="code" data-lang="cpp"><code>ux.c_data = 'A';
-cout &lt;&lt; ux.l_data;      // 结果无意义：读的是同一块内存按 long 解释的值</code></pre>
+};</code></pre>
+<h4>先找最大成员，再检查对齐</h4>
+<p>成员都从偏移 0 开始，联合体至少要容纳最大的成员。假设这里 <code>char</code>、<code>short</code>、<code>long</code> 的大小分别是 1、2、4 字节，联合体按 4 字节对齐且仅作必要填充，则 <code>sizeof(uarea)</code> 为 4。若再加一个 <code>char text[5]</code>，最大成员变为 5 字节，在相同对齐规则下要补到 8 字节。</p>
+<h4>能否初始化、整体赋值和传参？</h4>
+<p>下面的成员都是简单整数类型。这种联合体可以按值传入函数、作为返回值，也能整体赋给同类型变量。当前正在保存值的成员叫<strong>活动成员</strong>，同一时刻至多有一个。</p>
+<pre class="code" data-lang="cpp"><code>uarea update(uarea x) {
+    x.l_data = 20;       // 副本改用 l_data
+    return x;
+}
+// 在 main 中
+uarea first{'A'};        // 初始化第一个成员 c_data
+uarea second{'B'};
+second = update(first);
+cout &lt;&lt; first.c_data &lt;&lt; ' ' &lt;&lt; second.l_data;  // A 20</code></pre>
+<div class="warn"><b>只读当前有效的成员</b>函数修改的是副本，first 仍保存字符 A。赋值后 second 的活动成员变为 l_data。此时读取 second.c_data 在这个例子中会导致未定义行为，不能推算会打印什么字符。</div>
 <h4>无名联合：结构里的“二选一”</h4>
 <p>联合常作为结构的内嵌成员，表示“这个字段在不同情况下含义不同”。最常见的是人员信息：学生存班级，教师存职称。</p>
 <pre class="code" data-lang="cpp"><code>struct person {
@@ -614,10 +597,12 @@ cout &lt;&lt; ux.l_data;      // 结果无意义：读的是同一块内存按 l
         int  classes;             // 学生：班级
         char position[10];        // 教师：职称
     };
-} p[2];
-
-p[i].classes;                     // 不需要写 p[i].someUnion.classes</code></pre>
-<div class="tip"><b>和结构的区别一句话</b>结构是“<strong>加法</strong>”：每个成员各有空间，同时有效；联合是“<strong>复用</strong>”：所有成员共享一块空间，同时只有一个有效。</div>`
+};
+person p{};
+p.job = 's';
+p.classes = 3;
+if (p.job == 's') cout &lt;&lt; p.classes;</code></pre>
+<div class="tip"><b>谁记录当前类型？</b>程序自己维护标记 job。它和联合体各有空间，可以同时保存。联合体内部的 classes 和 position 共用空间，切换身份时须同时更新标记和对应字段。</div>`
       },
       {
         id: '4-8',
@@ -625,21 +610,20 @@ p[i].classes;                     // 不需要写 p[i].someUnion.classes</code><
         title: '四种类型对比表',
         tags: ['总结', '必背'],
         html: `
-<p>课件章末给了一张四种自定义/构造类型的横向对比表，考试非常爱考，直接背下来最省事。</p>
+<p>做题时先看要保存几个值，再看这些值是否需要同时存在。下表按本章示例比较，结构体与联合体只含普通可赋值的数据成员。</p>
 <table class="tbl">
   <thead>
     <tr><th>对比项</th><th>数组</th><th>枚举</th><th>结构</th><th>联合</th></tr>
   </thead>
   <tbody>
-    <tr><td>元素</td><td>相同类型</td><td>相同类型，且是常量</td><td>不同类型</td><td>不同类型</td></tr>
-    <tr><td>内存</td><td>各占独立单元</td><td>按 int 存储</td><td>各占独立单元</td><td>共用同一单元</td></tr>
-    <tr><td>大小</td><td><code>N*sizeof(元素)</code></td><td>4 字节</td><td>成员和，按 4 对齐</td><td><code>max(成员)</code>，按 4 对齐</td></tr>
-    <tr><td>访问</td><td><code>数组名[下标]</code></td><td>变量名</td><td><code>变量.成员</code></td><td><code>变量.成员</code></td></tr>
-    <tr><td>赋值</td><td>不能整体赋值</td><td>需强制类型转换</td><td>同类型可整体赋值</td><td>同变量，不能整体赋值</td></tr>
-    <tr><td>地址</td><td>数组表达式常转换为首元素指针</td><td>变量地址</td><td>变量名是首地址</td><td>与首成员同地址</td></tr>
+    <tr><td>保存什么</td><td>同类型的多项值</td><td>一个枚举值</td><td>多个字段同时有效</td><td>多个字段中至多一个有效</td></tr>
+    <tr><td>大小</td><td>项数 × 每项大小</td><td>与底层整数类型相同</td><td>成员大小之和加填充</td><td>至少能容纳最大成员，考虑对齐</td></tr>
+    <tr><td>访问</td><td><code>a[i]</code></td><td><code>day</code></td><td><code>s.age</code></td><td><code>ux.l_data</code>（活动时）</td></tr>
+    <tr><td>赋值</td><td>内置数组逐项写入</td><td>同类型可直接赋值</td><td>同类型整体赋值，逐成员复制</td><td>同类型整体赋值，活动成员随之更新</td></tr>
+    <tr><td>地址</td><td>元素连续排列</td><td><code>&amp;day</code> 取变量地址</td><td><code>&amp;s</code> 取对象地址</td><td>各成员起始地址相同</td></tr>
   </tbody>
 </table>
-<div class="warn"><b>三个易错点</b>① 内置数组不能整体赋值或自增；② 枚举变量占 4 字节，不是 1 字节；③ 结构大小要考虑<strong>对齐</strong>，不是简单相加。</div>
+<div class="warn"><b>先核对题设</b>枚举看底层类型。结构体按声明顺序安排成员，检查中间和末尾的填充。联合体从同一位置放各成员，最大成员的大小只给出了下限。</div>
 <h4>选择建议</h4>
 <ul>
   <li>一批同类型数据 → <strong>数组</strong>；</li>

@@ -260,11 +260,11 @@ double d[10] = {1.0, 2.0};</code></pre>`,
   {
     id: 'ex-15', no: '例 15', chapter: 'ch4',
     title: '结构体占多少字节',
-    question: `<p><code>struct student { long num; char name[20]; char sex; int age; float score; char addr[30]; };</code>，求 <code>sizeof(student)</code>。</p>`,
+    question: `<p><code>struct student { long num; char name[20]; char sex; int age; float score; char addr[30]; };</code>。假设 long、int、float 均占 4 字节并按 4 字节自然对齐，char 按 1 字节对齐，结构按 4 字节对齐，求 <code>sizeof(student)</code>。</p>`,
     answer: `
       <p><strong>68 字节</strong>，不是 63。</p>
       <table class="tbl">
-        <thead><tr><th>成员</th><th>原大小</th><th>对齐后</th></tr></thead>
+        <thead><tr><th>成员</th><th>成员大小</th><th>含后续填充</th></tr></thead>
         <tbody>
           <tr><td>long num</td><td>4</td><td>4</td></tr>
           <tr><td>char name[20]</td><td>20</td><td>20</td></tr>
@@ -275,8 +275,8 @@ double d[10] = {1.0, 2.0};</code></pre>`,
           <tr><td><strong>合计</strong></td><td>63</td><td><strong>68</strong></td></tr>
         </tbody>
       </table>
-      <p>系统会把占空间不是 4 的倍数的成员调整到 4 的倍数：<code>sex</code> 补 3 字节变 4，<code>addr</code> 补 2 字节变 32。这样每个成员都落在 4 的倍数地址上，CPU 取数更快。</p>
-      <div class="warn"><b>注意</b>对齐规则依赖编译器和平台（有的按 8 对齐）。考试若无说明，按课件这种“4 字节对齐”算。</div>`,
+      <p>前两个成员共占 24 字节，sex 只占偏移 24 的一个字节。为了让 age 从 28 开始，需要空出 25～27。最后 addr 占偏移 36～65，尾部再补 2 字节，下一条记录才能从 68 开始。填充不属于成员本身。</p>
+      <div class="warn"><b>注意</b>对齐规则依赖编译器和平台（有的按 8 对齐）。做题时先确认题设或课程约定的大小和对齐规则。</div>`,
     explain: `考点是结构体的内存对齐：每个成员按自身对齐边界补齐，结构体总大小再补成最大对齐数的整数倍，所以 sizeof 往往大于各成员大小之和。`,
   },
   {
@@ -365,8 +365,8 @@ cout &lt;&lt; **ptrptr;</code></pre>`,
         </tbody>
       </table>
       <p>画图最清楚：<code>ptrptr → ptr → value(5)</code>。每加一个 <code>*</code> 就沿箭头走一步。</p>
-      <div class="note"><b>为什么要二级指针</b>当函数需要修改“指针本身”的值时（例如给指针重新分配内存），必须传指针的地址，也就是 <code>int **</code>。</div>`,
-    explain: `考点是「* 的个数等于沿指针链走的步数」：ptrptr→ptr→value，每多一个 * 就多解引用一层。要让函数修改「指针本身」的值，必须传二级指针。`,
+      <div class="note"><b>为什么要二级指针</b>当函数需要修改“指针本身”的值时（例如给指针重新分配内存），可以传指针的地址，用 <code>int **</code> 接收，也可以传指针的引用 <code>int *&amp;</code>。</div>`,
+    explain: `考点是「* 的个数等于沿指针链走的步数」：ptrptr→ptr→value，每多一个 * 就多解引用一层。要让函数修改「指针本身」的值，可传二级指针或指针的引用。`,
   },
   {
     id: 'ex-20', no: '例 20', chapter: 'ch6',

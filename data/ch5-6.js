@@ -582,12 +582,12 @@ for (int *q = k; q &lt; k + 10; q++) cout &lt;&lt; *q &lt;&lt; " ";</code></pre>
         title: '指针与字符串',
         tags: ['字符串', '指针'],
         html: `
-<p>字符串常量本身就放在全局区，用字符指针指向它就可以逐字符访问。</p>
-<pre class="code" data-lang="cpp"><code>char *p = "Hello C++";       // p 指向字符串常量的首字符
+<p>字符串字面量具有静态存储期。用指向常量的字符指针读取它，不能通过指针修改字符。</p>
+<pre class="code" data-lang="cpp"><code>const char *p = "Hello C++";       // p 指向字符串常量的首字符
 cout &lt;&lt; p;                    // 输出整个字符串 Hello C++
 cout &lt;&lt; *p;                   // 只输出 H
 cout &lt;&lt; p + 6;                // 从第 7 个字符开始：C++</code></pre>
-<div class="warn"><b>cout 对 char* 有特殊处理</b>输出字符指针时，<code>cout</code> 会一直输出到 <code>'\\0'</code> 为止，而不是打印地址。想打印地址要转成 <code>void*</code>：<code>cout &lt;&lt; (void*)p;</code></div>
+<div class="warn"><b>cout 对 char* 有特殊处理</b>输出字符指针时，<code>cout</code> 会一直输出到 <code>'\\0'</code> 为止，而不是打印地址。打印地址可写 <code>cout &lt;&lt; static_cast&lt;const void*&gt;(p);</code>（本次不考）</div>
 <h4>用指针遍历字符串</h4>
 <pre class="code" data-lang="cpp"><code>char buffer[1024] = {0};
 cin.getline(buffer, 80);
@@ -607,11 +607,11 @@ while (*temp != '\\0') {
 <div class="note"><b>为什么不能写 buffer++</b><code>buffer</code> 是数组，自增会报错。先用 <code>char *p = buffer;</code> 取得首元素指针，再移动 <code>p</code>。循环可以用 <code>*p != 0</code> 判断是否到达字符串末尾。</div>
 <h4>字符指针 vs 字符数组</h4>
 <table class="tbl">
-  <thead><tr><th></th><th><code>char s[] = "hello"</code></th><th><code>char *p = "hello"</code></th></tr></thead>
+  <thead><tr><th></th><th><code>char s[] = "hello"</code></th><th><code>const char *p = "hello"</code></th></tr></thead>
   <tbody>
     <tr><td>存储位置</td><td>栈（局部）或全局区，内容可改</td><td>指向只读的字符串常量</td></tr>
-    <tr><td>能否修改内容</td><td>能：<code>s[0]='H'</code></td><td><strong>不能</strong>，属未定义行为</td></tr>
-    <tr><td>能否重新指向</td><td>不能，s 是常量</td><td>能：<code>p = "world"</code></td></tr>
+    <tr><td>能否修改内容</td><td>能：<code>s[0]='H'</code></td><td><strong>不能</strong>，通过 p 写入无法编译</td></tr>
+    <tr><td>能否重新指向</td><td>不能，s 是数组</td><td>能：<code>p = "world"</code></td></tr>
   </tbody>
 </table>
 <h4>手写 atoi：字符串转整数</h4>
@@ -757,7 +757,7 @@ const int &amp;ra = a;
 ra = 1;      // 错：不能通过常引用改变原变量
 a = 1;       // 对：原变量自己可以改</code></pre>
 <p>常引用等价于 <code>const int * const</code>：既不能换绑定的对象，也不能通过它改值。它做形参时既有引用的效率（不复制），又有值传递的安全性（不能改）。</p>
-<div class="warn"><b>四个词别混</b>常指针（<code>const int*</code>）、指针常量（<code>int* const</code>）、指针函数（返回指针的<strong>函数</strong>）、函数指针（指向<strong>函数</strong>的指针）。考试最爱在这里设选项。</div>`
+<div class="warn"><b>四个词别混</b>常指针（<code>const int*</code>）、指针常量（<code>int* const</code>）、指针函数（返回指针的<strong>函数</strong>）、函数指针（指向<strong>函数</strong>的指针）。本次只需分清前两种 const 写法。</div>`
       },
       {
         id: '6-7',

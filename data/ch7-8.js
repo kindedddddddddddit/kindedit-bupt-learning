@@ -135,7 +135,7 @@ r.ShowTime();      // 引用</code></pre>
 <ul>
   <li>函数名<strong>与类名相同</strong>；</li>
   <li><strong>没有返回类型</strong>，也不能 return 值；</li>
-  <li>一定是<strong>公有</strong>函数（否则无法创建对象）；</li>
+  <li>若要让类外普通代码直接构造对象，相应的构造函数通常要设为 <strong>public</strong>。也可以限制访问，只让有权限的代码构造对象；</li>
   <li>可以带默认参数，也<strong>可以重载</strong>；</li>
   <li>创建对象时由系统<strong>自动调用</strong>，不能手工调用。</li>
 </ul>

@@ -646,9 +646,9 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     source: "2021–2022 期末 · 二、选择题",
     title: "若有以下定义：",
     quiz: {"type": "mcq", "options": ["20, 20", "4, 20", "4, 4", "20, 4"], "answer": 3, "qtype": "选择"},
-    question: "<p>若有以下定义： union undata {</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>    char pos[20];\n    int num;   } *pu;</code></pre>\n<p>则 sizeof(undata) 和 sizeof(pu) 的值分别是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> 20, 20</li><li><b>B.</b> 4, 20</li><li><b>C.</b> 4, 4</li><li><b>D.</b> 20, 4</li></ol>",
+    question: "<p>假设 int 和指针各占 4 字节，联合体按 4 字节自然对齐。若有以下定义： union undata {</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>    char pos[20];\n    int num;   } *pu;</code></pre>\n<p>则 sizeof(undata) 和 sizeof(pu) 的值分别是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> 20, 20</li><li><b>B.</b> 4, 20</li><li><b>C.</b> 4, 4</li><li><b>D.</b> 20, 4</li></ol>",
     answer: "<p>D．20, 4</p>",
-    explain: "<p>共用体大小等于最长成员 char[20]，即 20 字节；pu 是指针，32 位下 4 字节，sizeof(pu) 求的是指针本身。</p>"
+    explain: "<p>最长成员 char[20] 占 20 字节，已经是对齐量 4 的倍数。pu 是指针，sizeof(pu) 求的是指针本身的大小，按题设为 4 字节。</p>"
   },
   {
     id: 'ex-99', no: '真 74', chapter: 'ch5', kind: 'exam',
@@ -670,12 +670,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-102', no: '真 76', chapter: 'ch6', kind: 'exam',
-    source: "2021–2022 期末 · 二、选择题",
+    source: "2021–2022 期末 · 二、选择题 · 按 C++17 校订选项",
     title: "若有以下定义，则下列语句执行后能显示 42 的是…",
-    quiz: {"type": "mcq", "options": ["cout<<*p+5<<endl;", "cout<<*(p+5)<<endl;", "cout<<taba[2][2]<<endl;", "cout<<p[0][1]<<endl;"], "answer": 1, "qtype": "选择"},
-    question: "<p>若有以下定义，则下列语句执行后能显示 42 的是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>int taba[2][4]={ {6,5},{35,42,21,19} } , *p=&amp;taba[0][0];</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> cout&lt;&lt;*p+5&lt;&lt;endl;</li><li><b>B.</b> cout&lt;&lt;*(p+5)&lt;&lt;endl;</li><li><b>C.</b> cout&lt;&lt;taba[2][2]&lt;&lt;endl;</li><li><b>D.</b> cout&lt;&lt;p[0][1]&lt;&lt;endl;</li></ol>",
-    answer: "<p>B．*(p+5)</p>",
-    explain: "<p>p 指向 taba[0][0]，二维数组按行连续存放，p+5 指向 taba[1][1]，其值为 42。</p>"
+    quiz: {"type": "mcq", "options": ["cout<<*p+5<<endl;", "cout<<*(p+5)<<endl;", "cout<<taba[2][2]<<endl;", "cout<<*(*(taba+1)+1)<<endl;"], "answer": 3, "qtype": "选择"},
+    question: "<p>按 C++17，哪条语句能合法输出 42？</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>int taba[2][4]={ {6,5},{35,42,21,19} } , *p=&amp;taba[0][0];</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> cout&lt;&lt;*p+5&lt;&lt;endl;</li><li><b>B.</b> cout&lt;&lt;*(p+5)&lt;&lt;endl;</li><li><b>C.</b> cout&lt;&lt;taba[2][2]&lt;&lt;endl;</li><li><b>D.</b> cout&lt;&lt;*(*(taba+1)+1)&lt;&lt;endl;</li></ol>",
+    answer: "<p>D．<code>*(*(taba+1)+1)</code></p>",
+    explain: "<p>taba 转换为行指针，taba+1 指向第二行。取出这一行再向右移一格，就得到 taba[1][1]，值为 42。A 计算 6+5，C 的行下标 2 越界。</p><p>原题按连续布局选 B，但 p 只指向第一行内的元素。这一行只有 4 项，p+4 已是尾后位置，p+5 超出允许范围。按 C++17，原 D 的 p[0][1] 也不合法，本站将 D 改为行指针写法。</p>"
   },
   {
     id: 'ex-103', no: '真 77', chapter: 'ch5', kind: 'exam',
@@ -720,7 +720,7 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     quiz: {"type": "mcq", "options": ["A1 是基类，B1 是派生类；B1 继承了 sub1、sub2、sub3、A1 成员函数。", "B1 类的对象可以直接访问 sub1 成员函数", "B1 类的对象不能直接访问 ax 数据成员", "派生方式是公有继承，即 A1 类中的成员属性不变的继承到 B1（无法继承的除外）"], "answer": 0, "qtype": "选择"},
     question: "<p>分析下列代码，类 A1 和类 B1 的关系描述错误的是（ ）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>class A1 {\npublic:\n    void sub1();\n    A1 ( );\nprotected:\n    void sub2();\nprivate:\n    int ax;\n    void sub3();\n};\n\nclass B1: public A1 {\n};</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> A1 是基类，B1 是派生类；B1 继承了 sub1、sub2、sub3、A1 成员函数。</li><li><b>B.</b> B1 类的对象可以直接访问 sub1 成员函数</li><li><b>C.</b> B1 类的对象不能直接访问 ax 数据成员</li><li><b>D.</b> 派生方式是公有继承，即 A1 类中的成员属性不变的继承到 B1（无法继承的除外）</li></ol>",
     answer: "<p>A．A1 是基类，B1 是派生类；B1 继承了 sub1…</p>",
-    explain: "<p>基类的私有成员 sub3、ax 会被继承但派生类不可访问，A 却把 sub3 说成可继承使用的成员函数，描述错误；B、C、D 都正确。</p>"
+    explain: "<p>A 把构造函数 A1() 也列入了自动继承的函数。这里没有用 using A1::A1 引入基类构造函数，创建 B1 时会先初始化它的 A1 基类部分。公有继承保留了 sub1 的公有访问权限，但不能从类外直接访问私有成员 ax。</p>"
   },
   {
     id: 'ex-108', no: '真 82', chapter: 'ch8', kind: 'exam',
@@ -733,12 +733,12 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   },
   {
     id: 'ex-109', no: '真 83', chapter: 'ch8', kind: 'exam',
-    source: "2021–2022 期末 · 二、选择题",
+    source: "2021–2022 期末 · 二、选择题 · 校订单选歧义",
     title: "假定有基类 A 和基于 A 的派生类 B",
-    quiz: {"type": "mcq", "options": ["A 类必须有析构函数", "B 类对象消亡前，先执行 A 类的析构函数，再执行 B 类的析构函数", "A 类和 B 类的析构函数都只能有一个，且必需是 public 属性", "A 类对象消亡前，无需执行 B 类的析构函数；"], "answer": 1, "qtype": "选择"},
-    question: "<p>假定有基类 A 和基于 A 的派生类 B，继承方式为 public，则下列关于析构函数的描述那个是错误的（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> A 类必须有析构函数</li><li><b>B.</b> B 类对象消亡前，先执行 A 类的析构函数，再执行 B 类的析构函数</li><li><b>C.</b> A 类和 B 类的析构函数都只能有一个，且必需是 public 属性</li><li><b>D.</b> A 类对象消亡前，无需执行 B 类的析构函数；</li></ol>",
-    answer: "<p>B．B 类对象消亡前，先执行 A 类的析构函数，再执行 …</p>",
-    explain: "<p>析构顺序应先派生类后基类，B 说反了。C 的表述也不严谨（析构函数可以是 protected），但题目按最明显的一处错误取 B。</p>"
+    quiz: {"type": "mcq", "options": ["若 A 未声明析构函数，编译器会隐式声明一个", "B 类对象消亡前，先执行 A 类的析构函数，再执行 B 类的析构函数", "两类都可以声明公有的无参析构函数", "销毁单独创建的 A 对象时，无需执行 B 的析构函数"], "answer": 1, "qtype": "选择"},
+    question: "<p>B 公有继承 A。两类均可在 main 中创建并正常销毁局部对象。按 C++17，以下关于析构函数的说法哪项错误？</p>\n<ol class=\"opt-list\"><li><b>A.</b> 若 A 未声明析构函数，编译器会隐式声明一个</li><li><b>B.</b> B 类对象消亡前，先执行 A 类的析构函数，再执行 B 类的析构函数</li><li><b>C.</b> 两类都可以声明公有的无参析构函数</li><li><b>D.</b> 销毁单独创建的 A 对象时，无需执行 B 的析构函数</li></ol>",
+    answer: "<p>B．先执行 B 的析构函数体，后执行 A 的析构函数体。</p>",
+    explain: "<p>创建 B 时先建 A 基类部分，再建派生部分。销毁时顺序相反，所以 B 项颠倒了先后。原 C 项还要求析构函数必须公有，这在一般情况下也不成立。这里把 C 改成“可以声明”，保留唯一错项。</p>"
   },
   {
     id: 'ex-110', no: '真 84', chapter: 'ch2', kind: 'exam',
@@ -1890,11 +1890,11 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
   {
     id: 'ex-240', no: '真 214', chapter: 'ch4', kind: 'exam',
     source: "2020–2021 期末 · 二、选择题 · 自解",
-    title: "已知 char *name[]={\"Merry\"…",
+    title: "已知 const char *name[]={\"Merry\"…",
     quiz: {"type": "mcq", "options": ["Merry", "John", "5", "M"], "answer": 1, "qtype": "选择"},
-    question: "<pre class=\"code\" data-lang=\"cpp\"><code>已知 char *name[]={\"Merry\", \"John\", \"Hill\"}; cout&lt;&lt;name[1]&lt;&lt;endl; 输出结果是（  ）</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> Merry</li><li><b>B.</b> John</li><li><b>C.</b> 5</li><li><b>D.</b> M</li></ol>",
+    question: "<pre class=\"code\" data-lang=\"cpp\"><code>已知 const char *name[]={\"Merry\", \"John\", \"Hill\"}; cout&lt;&lt;name[1]&lt;&lt;endl; 输出结果是（  ）</code></pre>\n<ol class=\"opt-list\"><li><b>A.</b> Merry</li><li><b>B.</b> John</li><li><b>C.</b> 5</li><li><b>D.</b> M</li></ol>",
     answer: "<p>B．John</p>",
-    explain: "<p>name 是指针数组，name[1] 指向字符串 \"John\"，cout 输出整个字符串。</p>"
+    explain: "<p>按 C++17 已为原题的字符串指针补上 const。name 是指针数组，name[1] 指向字符串 \"John\"，cout 输出整个字符串。</p>"
   },
   {
     id: 'ex-241', no: '真 215', chapter: 'ch3', kind: 'exam',
@@ -1927,8 +1927,8 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     id: 'ex-244', no: '真 218', chapter: 'ch7', kind: 'exam',
     source: "2020–2021 期末 · 二、选择题 · 自解",
     title: "在类声明中，三种访问控制属性下列描述不正确的是（…",
-    quiz: {"type": "mcq", "options": ["private 成员只允许本类的成员函数来访问；", "protected 成员不可以被本类的对象访问；", "public 成员可以被本类的对象访问", "protected 成员只允许本类的成员函数来访问；"], "answer": 3, "qtype": "选择"},
-    question: "<p>在类声明中，三种访问控制属性下列描述不正确的是（ ）</p>\n<ol class=\"opt-list\"><li><b>A.</b> private 成员只允许本类的成员函数来访问；</li><li><b>B.</b> protected 成员不可以被本类的对象访问；</li><li><b>C.</b> public 成员可以被本类的对象访问</li><li><b>D.</b> protected 成员只允许本类的成员函数来访问；</li></ol>",
+    quiz: {"type": "mcq", "options": ["private 成员只允许本类的成员函数来访问；", "类外普通函数不能用本类对象直接访问 protected 成员", "类外普通函数可用本类对象直接访问 public 成员", "protected 成员只允许本类的成员函数来访问；"], "answer": 3, "qtype": "选择"},
+    question: "<p>不考虑友元和嵌套类，下列关于访问控制的描述哪项不正确？</p>\n<ol class=\"opt-list\"><li><b>A.</b> private 成员只允许本类的成员函数来访问；</li><li><b>B.</b> 类外普通函数不能用本类对象直接访问 protected 成员</li><li><b>C.</b> 类外普通函数可用本类对象直接访问 public 成员</li><li><b>D.</b> protected 成员只允许本类的成员函数来访问；</li></ol>",
     answer: "<p>D．protected 成员只允许本类的成员函数来访问；</p>",
     explain: "<p>protected 成员除了本类成员函数，还允许派生类成员访问，所以 D 的描述不完整、不正确。</p>"
   },
@@ -2102,8 +2102,8 @@ window.CPP_EXAMPLES = (window.CPP_EXAMPLES || []).concat([
     source: "2021–2022 期末 · 二",
     title: "二、下面的程序是关于 CBook 类的一个定义",
     question: "<p>二、下面的程序是关于 CBook 类的一个定义，试改正程序中的错误。（共 10 分）</p>\n<pre class=\"code\" data-lang=\"cpp\"><code>#include &lt;iostream.h&gt;\n#include &lt;math.h&gt; #include &lt;string&gt;\nclass CBook\n{\nprivate:\n    char *p_book;\npublic: p_book=new char[strlen(p_val)+1] CBook(const char *p_val) { p_book = new char[strlen(p_val)]; strcpy(p_book, p_val); }\n    void print() const { cout &lt;&lt; p_book &lt;&lt; endl; }\n~CBook() { delete [] p_book; }\n};\nvoid main()\n{\nchar book_title[60];\nCBook *p_book_obj;\n    cout &lt;&lt; “Enter book title: ”;\n    cin &gt;&gt; p;\nCBook abook(p);\n    p_book_obj = &amp;abook;\n    p_book_obj.print();\n}</code></pre>",
-    answer: "<p>① &lt;math.h&gt; 改为 &lt;string.h&gt; ② strlen(p_val) 改为 strlen(p_val)+1 ③ 删去类体中裸露的赋值语句 ④ p_book_obj.print() 改为 p_book_obj-&gt;print() ⑤ cin&gt;&gt;p 改为 cin&gt;&gt;book_title</p>",
-    explain: "<p>strlen、strcpy 声明在 &lt;cstring&gt;；new 要为结尾 '\\0' 多留 1 字节；类体内不能直接写赋值语句；指针对象用 -&gt; 访问成员；p 未定义，应输入到 book_title。</p>"
+    answer: "<p>① 分两行包含 &lt;iostream&gt;、&lt;cstring&gt;，使用 std 命名空间。② 去掉 public: 后面多出的赋值语句，在构造函数内写 <code>p_book = new char[strlen(p_val)+1];</code> 再复制。③ 入口写成 <code>int main()</code>，提示字符串使用英文双引号。④ 读入和构造都使用 book_title。⑤ 指针访问成员使用 -&gt;。</p>",
+    explain: "<p>strlen 不计末尾空字符，所以要多分配一格。p 没有定义，只改输入语句仍会在构造时出错。可用下面几行读入含空格的书名，再调用成员函数。</p><pre class=\"code\" data-lang=\"cpp\"><code>if (!cin.getline(book_title, sizeof book_title)) return 1;\nCBook abook(book_title);\np_book_obj = &amp;abook;\np_book_obj-&gt;print();</code></pre><p>离开 main 时，局部对象 abook 的析构函数用 delete[] 释放字符数组。</p>"
   },
   {
     id: 'ex-265', no: '真 239', chapter: 'ch7', kind: 'exam',
